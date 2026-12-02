@@ -1,0 +1,5 @@
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../i18n.jsx';
+import { siteConfig } from '../data/siteConfig.js';
+import Meta from '../components/Meta.jsx';
+export default function Support(){const {t,lang}=useLanguage();const options=[['buyMeACoffee','Buy Me a Coffee'],['paypal','PayPal'],['other',lang==='fa'?'روش پرداخت دیگر':'Other support link']];return <main className="wrap-wide interior-page"><Meta title={t.navSupport}/><div className="page-intro"><p className="eyebrow">BARDIDEV / SUPPORT</p><h1>{t.supportTitlePage}</h1><p>{t.supportTextPage}</p></div><div className="support-options">{options.map(([key,label],i)=>{const url=siteConfig.donationLinks[key];return <div className="support-option" key={key}><span className="support-number">0{i+1}</span><div><h2>{label}</h2><p>{url?t.donate:t.supportNotConfigured}</p></div>{url?<a className="button button-accent" href={url} target="_blank" rel="noreferrer">{t.donate} ↗</a>:<span className="disabled-action">—</span>}</div>;})}</div><div className="page-back"><Link className="inline-link" to="/">← {t.backHome}</Link></div></main>}

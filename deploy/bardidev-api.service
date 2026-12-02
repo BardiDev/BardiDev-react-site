@@ -1,0 +1,23 @@
+[Unit]
+Description=BardiDev private contact API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/bardidev
+Environment=NODE_ENV=production
+Environment=API_PORT=3001
+EnvironmentFile=-/etc/bardidev/bardidev.env
+ExecStart=/usr/bin/node /opt/bardidev/server/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/bardidev/server/data
+
+[Install]
+WantedBy=multi-user.target
