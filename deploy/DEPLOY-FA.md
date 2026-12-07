@@ -1,153 +1,65 @@
-# استقرار نسخه جدید BardiDev روی Kali + Nginx + Cloudflare Tunnel
+# راه‌اندازی BardiDev روی GitHub Pages
 
-این نسخه همان معماری قبلی را نگه می‌دارد: Cloudflare Tunnel به Nginx روی `http://localhost:80` متصل است؛ Nginx فایل‌های React را سرو می‌کند و مسیر `/api/` را به Node روی `127.0.0.1:3001` می‌فرستد. برای انتشار سایت، نیازی به حذف یا ساخت دوباره Tunnel نیست.
+فایل‌های عمومی روی GitHub Pages منتشر می‌شوند. Cloudflare Worker ورود مدیر، انتشار محتوا و انتخاب پخش‌کننده بر اساس IP را انجام می‌دهد. برای فرم تماس خصوصی هم می‌توانی از Cloudflare Email استفاده کنی. فروشگاه در این نسخه دانلود رایگان ارائه می‌کند. [شرایط GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [سقف Workers Free](https://developers.cloudflare.com/workers/platform/limits/) · [سقف D1](https://developers.cloudflare.com/d1/platform/limits/)
 
-## ۱) ساخت خروجی روی سیستم توسعه یا Kali
+## ۱. میزبانی و اتصال دامنه
 
-```bash
-node -v
-npm -v
-npm install
-npm run build
+1. در حساب نهایی GitHub یک مخزن عمومی بساز و سورس را طبق [راهنمای آپلود](../README.md#آپلود-روی-حساب-github-خودت) منتقل کن. از **Settings → Pages** منبع را روی **GitHub Actions** بگذار و جریان **Publish GitHub Pages** را اجرا کن. اگر ابتدا با نشانی پیش‌فرض آزمایش می‌کنی، نشانی دقیق خود Pages را از تنظیمات بردار.
+2. برای `BardiDev.ir`، ابتدا دامنه را در **Settings → Pages** حساب GitHub تأیید کن. GitHub رکورد TXT برای اثبات مالکیت می‌دهد. سپس در **Settings → Pages** خود مخزن، در **Custom domain** مقدار `bardidev.ir` را ذخیره کن.
+3. در سرویس DNS دامنه، چهار رکورد A برای `@` با مقادیر `185.199.108.153`، `185.199.109.153`، `185.199.110.153` و `185.199.111.153` بساز. اگر `www` را هم می‌خواهی، CNAME آن را روی `ACCOUNT.github.io` بگذار. اگر DNS دامنه در Cloudflare است، این رکوردهای Pages را روی **DNS only** بگذار و رکوردهای ایمیل یا سرویس‌هایی را که هنوز استفاده می‌کنی حفظ کن. برای پنل به انتخاب یک زیر‌دامنهٔ آزاد مانند `studio.bardidev.ir` نیاز داری. Cloudflare هنگام اتصال Worker رکورد و گواهی زیر‌دامنه را می‌سازد.
+4. وقتی گواهی GitHub آماده شد، **Enforce HTTPS** را فعال کن و جریان Pages را دوباره اجرا کن. سپس `https://bardidev.ir/` و نشانی مستقیم یک پروژه را باز کن. اگر سایت به آدرس پیش‌فرض منتقل شد یا فایل‌هایش باز نشدند، مقدار Custom domain و خروجیِ آخرین جریان Pages را بررسی کن.
+
+[تأیید دامنه در GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) · [DNS و دامنهٔ Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) · [HTTPS روی Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
+
+## ۲. ورود و انتشار از پنل
+
+1. برای استفاده از `studio.bardidev.ir`، دامنه را به‌عنوان یک Zone فعال به Cloudflare اضافه کن. مسیر **Custom Domain** در فایل نمونه تنظیم شده است. اگر فعلاً DNS دامنه را جابه‌جا نمی‌کنی، می‌توانی از نشانی `workers.dev` استفاده کنی. در آن حالت مقدار `workers_dev` را `true` کن، ورودی `routes` را بردار و نشانی واقعی `workers.dev` را در `WORKER_ORIGIN`، Callback و متغیر GitHub وارد کن. [دامنهٔ اختصاصی Worker](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+2. در حساب نهایی GitHub از **Settings → Developer settings → GitHub Apps → New GitHub App** یک App خصوصی بساز. Homepage را نشانی Pages و Callback را `https://studio.bardidev.ir/auth/callback` بگذار. Webhook را غیرفعال کن و دسترسی **Repository permissions → Contents → Read & write** بده. App را روی همان مخزن نصب کن. **Client ID** و یک **Client secret** لازم‌اند. برای حساب مدیر یک passkey یا کلید امنیتی در GitHub فعال کن. [ورود با GitHub App](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app) · [Passkey در GitHub](https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys)
+3. شناسهٔ عددی حساب مدیر و شناسهٔ عددی مخزن را بردار. با GitHub CLI و حساب مقصد می‌توانی این دو مقدار را با `gh api user --jq .id` و `gh api repos/ACCOUNT/REPO --jq .id` بخوانی. `worker/wrangler.example.jsonc` را با نام `worker/wrangler.jsonc` کپی کن. `ADMIN_GITHUB_ID`، `GITHUB_REPOSITORY_ID`، `GITHUB_CLIENT_ID`، نام مخزن و شاخهٔ اصلی را وارد کن. `SITE_URL` نشانی دقیق HTTPS سایت با اسلش پایانی و `WORKER_ORIGIN` نشانی HTTPS پنل بدون اسلش پایانی است.
+4. از ریشهٔ پروژه وارد Cloudflare شو و پایگاه D1 را بساز. UUID خروجی را در فیلد `database_id` فایل تنظیمات جایگزین کن.
+
+```sh
+npm ci
+npx wrangler@4 login
+npx wrangler@4 d1 create bardidev-sessions
 ```
 
-خروجی در `dist/` ساخته می‌شود.
+5. جدول نشست را بساز و Worker را مستقر کن. **Client secret** را در ورودی مخفی Wrangler وارد کن. مقدار تازه‌ای که فرمان Node می‌سازد را برای `SESSION_KEY` وارد کن. هر دو مقدار در Secrets خود Worker ذخیره می‌شوند.
 
-## ۲) پشتیبان‌گیری قبل از جایگزینی نسخه فعلی
-
-روی Kali:
-
-```bash
-sudo mkdir -p /opt/backups
-sudo tar -czf /opt/backups/bardidev-before-update-$(date +%F-%H%M).tar.gz \
-  /opt/bardidev /var/www/bardidev/dist /etc/nginx/sites-available/bardidev 2>/dev/null
+```sh
+npx wrangler@4 d1 migrations apply SESSION_DB --remote --config worker/wrangler.jsonc
+npx wrangler@4 deploy --minify --config worker/wrangler.jsonc
+npx wrangler@4 secret put GITHUB_CLIENT_SECRET --config worker/wrangler.jsonc
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+npx wrangler@4 secret put SESSION_KEY --config worker/wrangler.jsonc
 ```
 
-اگر مسیر یا فایل Nginx شما نام دیگری دارد، همان مسیر واقعی را در دستور پشتیبان وارد کن.
+6. در تنظیمات مخزن GitHub از **Secrets and variables → Actions → Variables** مقدار `VITE_API_ORIGIN` را روی `https://studio.bardidev.ir` بگذار و جریان Pages را دوباره اجرا کن.
+7. روی «مدیریت سایت» بزن یا مستقیم `https://studio.bardidev.ir/studio/` را باز کن. با حساب مجاز وارد شو و یک تغییر کوچک منتشر کن. ثبت commit و اجرای موفق Actions را بررسی کن. برای جلوگیری از درج ایمیل شخصی در تاریخچه، **Keep my email addresses private** را در حساب GitHub بررسی کن. [تنظیم ایمیل commit](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 
-## ۳) انتقال و نصب نسخه جدید
+### امنیت پنل
 
-ZIP را به Kali منتقل و استخراج کن. سپس از داخل پوشه `bardidev-react-site`:
+Worker شناسهٔ عددی کاربر و مخزن را در سمت سرور تأیید می‌کند. توکن GitHub با AES‑256‑GCM در D1 رمز می‌شود. مرورگر فقط شناسهٔ تصادفی نشست را با کوکی امن دریافت می‌کند. نشست حداکثر یک ساعت اعتبار دارد و ورود جدید یا خروج، نشست قبلی را در پایگاه غیرفعال می‌کند. در صورت تعویض `SESSION_KEY`، دوباره وارد پنل شو.
 
-```bash
-cd /path/to/bardidev-react-site
-npm install
-npm run build
-```
+Cloudflare در اتصال TLS 1.3 مرورگرهای سازگار به دامنهٔ Worker از توافق کلید ترکیبی `X25519MLKEM768` پشتیبانی می‌کند. این پوشش به همان مرحلهٔ ارتباطی محدود است. امنیت کل سامانه همچنان به GitHub، گواهی، حساب‌ها و دستگاه مدیر وابسته است. [پوشش پساکوانتومی Cloudflare](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/)
 
-کپی نسخه جدید به محل برنامه:
+## ۳. ایمیل و فرم تماس خصوصی
 
-```bash
-sudo mkdir -p /opt/bardidev
-sudo rsync -a --delete ./ /opt/bardidev/ \
-  --exclude node_modules --exclude dist
-```
+برای دکمهٔ «ارسال ایمیل»، در پنل از **صفحه‌های سایت → ارتباط** آدرس عمومی دلخواهت را وارد و تغییر را منتشر کن. این دکمه برنامهٔ ایمیل بازدیدکننده را باز می‌کند و آدرس مقصد در لینک قابل مشاهده است.
 
-ساخت خروجی نهایی در مسیر برنامه:
+برای دریافت پیام از فرم خصوصی، این مراحل را انجام بده.
 
-```bash
-cd /opt/bardidev
-sudo npm install
-sudo npm run build
-```
+1. یک **Turnstile widget** برای میزبان عمومی سایت مانند `bardidev.ir` بساز. Site key را در متغیر عمومی Actions به نام `VITE_TURNSTILE_SITE_KEY` وارد کن.
+2. در Cloudflare Email Service دامنهٔ فرستنده را ثبت و نشانی مقصد را تأیید کن. در طرح رایگان، ارسال به مقصدهای تأییدشده انجام می‌شود.
+3. به `worker/wrangler.jsonc` اتصال `"send_email": [{"name": "EMAIL"}]` را اضافه کن و Worker را دوباره مستقر کن.
+4. `TURNSTILE_SECRET`، `CONTACT_FROM` و `CONTACT_TO` را با `wrangler secret put` در Secrets خود Worker وارد کن. `CONTACT_FROM` روی دامنهٔ ثبت‌شده و `CONTACT_TO` همان مقصد تأییدشده است.
+5. Pages را دوباره بساز و تحویل آزمایشی را بررسی کن. پاسخ به پیام باید به نشانی بازدیدکننده برود.
 
-کپی خروجی برای Nginx:
+[Cloudflare Email](https://developers.cloudflare.com/email-service/) · [Send binding](https://developers.cloudflare.com/email-service/configuration/send-bindings/) · [Turnstile](https://developers.cloudflare.com/turnstile/get-started/)
 
-```bash
-sudo mkdir -p /var/www/bardidev/dist
-sudo rsync -a --delete /opt/bardidev/dist/ /var/www/bardidev/dist/
-```
+## ۴. آزمون پس از انتقال
 
-دقت کن `--delete` فقط فایل‌های پوشه مقصد `dist` را با خروجی جدید همسان می‌کند. مسیر مقصد را قبل از اجرا بررسی کن.
-
-## ۴) اطمینان از دسترسی ذخیره پیام‌ها
-
-```bash
-sudo mkdir -p /opt/bardidev/server/data
-sudo chown -R www-data:www-data /opt/bardidev/server/data
-sudo chmod 700 /opt/bardidev/server/data
-```
-
-## ۵) سرویس API
-
-اگر سرویس API قبلاً ساخته شده، لازم نیست دوباره ایجادش کنی. فایل نمونه در `deploy/bardidev-api.service` است. برای نصب یا به‌روزرسانی:
-
-```bash
-sudo cp /opt/bardidev/deploy/bardidev-api.service /etc/systemd/system/bardidev-api.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now bardidev-api
-sudo systemctl restart bardidev-api
-sudo systemctl status bardidev-api --no-pager
-```
-
-تست API:
-
-```bash
-curl -sS http://127.0.0.1:3001/api/health
-curl -sS http://127.0.0.1:3001/api/video-source
-```
-
-در تست مستقیم محلی، چون هدر Cloudflare وجود ندارد، پاسخ `video-source` باید به‌صورت پیش‌فرض `youtube` باشد.
-
-## ۶) Nginx
-
-نسخه نمونه در `deploy/nginx-bardidev.conf` مسیر API را به `127.0.0.1:3001` می‌فرستد و هدر `CF-IPCountry` را هم عبور می‌دهد. قبل از جایگزینی فایل فعال، بکاپ بگیر:
-
-```bash
-sudo cp /etc/nginx/sites-available/bardidev /etc/nginx/sites-available/bardidev.backup
-sudo cp /opt/bardidev/deploy/nginx-bardidev.conf /etc/nginx/sites-available/bardidev
-sudo nginx -t
-```
-
-فقط اگر تست موفق بود:
-
-```bash
-sudo systemctl reload nginx
-```
-
-اگر در حال حاضر فایل فعال Nginx تنظیمات اضافه‌ای دارد، آن‌ها را از نسخه پشتیبان به فایل جدید منتقل کن؛ بی‌دلیل تنظیمات قبلی را حذف نکن.
-
-## ۷) فعال‌سازی تشخیص کشور در Cloudflare
-
-برای اینکه سایت بداند بازدیدکننده از ایران است یا کشور دیگر:
-
-1. در پنل Cloudflare دامنه `bardidev.ir` را باز کن.
-2. به **Network** برو.
-3. **IP Geolocation** را روشن کن؛ یا Managed Transform با عنوان **Add visitor location headers** را فعال کن.
-4. پس از آن درخواست‌های ورودی باید هدر `CF-IPCountry` داشته باشند.
-
-Nginx هدر را به API عبور می‌دهد و API مقدار `IR` را به Aparat و باقی مقادیر را به YouTube نگاشت می‌کند.
-
-## ۸) ویدئوها
-
-در فایل پروژه یا مقاله، هر ویدئو باید شامل `youtubeUrl` یا `youtubeId` و `aparatEmbedUrl` باشد. نسخه‌ها را جداگانه در هر دو سرویس بارگذاری کن و آدرس Embed رسمی آپارات را از تنظیمات اشتراک‌گذاری/Embed همان ویدئو قرار بده. برای کشور ناشناخته یا خطای سرویس منطقه‌ای، سایت YouTube را به‌عنوان fallback انتخاب می‌کند.
-
-موقعیت IP دقیق و قطعی نیست. VPN با IP خروجی خارج از ایران معمولاً به عنوان کشور خروجی دیده می‌شود؛ بنابراین YouTube انتخاب خواهد شد.
-
-## ۹) تست نهایی
-
-```bash
-curl -I http://127.0.0.1/
-curl -sS http://127.0.0.1/api/health
-curl -sS http://127.0.0.1/api/video-source
-sudo nginx -t
-sudo systemctl is-active nginx bardidev-api
-```
-
-سپس در مرورگر بررسی کن:
-
-- `https://bardidev.ir/`
-- `https://www.bardidev.ir/`
-- `https://bardidev.ir/work`
-- `https://bardidev.ir/journal`
-- `https://bardidev.ir/store`
-- `https://bardidev.ir/contact`
-
-مسیر صفحه‌های جزئیات را با یک پروژه/مقاله/محصول منتشرشده تست کن و همان URL را مستقیم refresh کن.
-
-## نکات امنیت و نگهداری
-
-- فایل `server/data/messages.jsonl` عمومی نیست؛ آن را داخل `public/` یا `dist/` قرار نده.
-- فایل تنظیمات SMTP را فقط در `/etc/bardidev/bardidev.env` نگه دار و دسترسی آن را محدود کن.
-- اطلاعات محرمانه، توکن Cloudflare یا رمز ایمیل را داخل فایل‌های frontend یا مخزن عمومی قرار نده.
-- قبل از تغییرهای بزرگ بعدی، از `/opt/bardidev`، `dist` و فایل‌های Nginx بکاپ بگیر.
+- خانه، یک صفحهٔ دسته، یک پروژه، دانلود نمونه، ۴۰۴ و پنل را با نشانی مستقیم باز کن.
+- فارسی و انگلیسی را امتحان کن. برای پروژه‌ای با هر دو لینک واقعی، پخش از ایران و خارج از ایران را بررسی کن.
+- ورود با حساب مدیر و رد شدن حساب دیگر را بررسی کن. بعد از خروج، عملیات تغییر محتوا باید دوباره ورود بخواهد.
+- محتوا و رسانهٔ منتشرشده در مخزن عمومی قرار می‌گیرند. پیش‌نویس‌ها در مرورگر و روی دستگاهی می‌مانند که با آن ویرایش می‌کنی.

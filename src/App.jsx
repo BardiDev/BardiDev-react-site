@@ -3,15 +3,37 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
-import Work from './pages/Work.jsx';
-import ProjectDetail from './pages/ProjectDetail.jsx';
-import Journal from './pages/Journal.jsx';
-import ArticleDetail from './pages/ArticleDetail.jsx';
-import Store from './pages/Store.jsx';
-import ProductDetail from './pages/ProductDetail.jsx';
-import Contact from './pages/Contact.jsx';
-import Support from './pages/Support.jsx';
-import NotFound from './pages/NotFound.jsx';
+import SitePage from './pages/SitePage.jsx';
+import { CollectionPage, EntryPage, NotFound, Work } from './pages/Collections.jsx';
 
-function ScrollToTop(){const {pathname,hash}=useLocation();useEffect(()=>{if(hash){window.setTimeout(()=>document.querySelector(hash)?.scrollIntoView({behavior:'smooth',block:'start'}),0);}else{window.scrollTo({top:0,behavior:'auto'});}},[pathname,hash]);return null;}
-export default function App(){return <><ScrollToTop/><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/work" element={<Work/>}/><Route path="/work/:slug" element={<ProjectDetail/>}/><Route path="/journal" element={<Journal/>}/><Route path="/journal/:slug" element={<ArticleDetail/>}/><Route path="/store" element={<Store/>}/><Route path="/store/:slug" element={<ProductDetail/>}/><Route path="/contact" element={<Contact/>}/><Route path="/support" element={<Support/>}/><Route path="*" element={<NotFound/>}/></Routes><Footer/></>}
+function RouteScroll() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash === '#about' || hash === '#disciplines' || hash === '#featured' || hash === '#main-content') {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    } else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
+export default function App() {
+  return <>
+    <RouteScroll />
+    <Header />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/work" element={<Work />} />
+      <Route path="/work/category/:slug" element={<EntryPage type="categories" />} />
+      <Route path="/work/:slug" element={<EntryPage type="projects" />} />
+      <Route path="/journal" element={<CollectionPage name="journal" />} />
+      <Route path="/journal/:slug" element={<EntryPage type="articles" />} />
+      <Route path="/store" element={<CollectionPage name="store" />} />
+      <Route path="/store/games" element={<CollectionPage name="games" />} />
+      <Route path="/store/:slug" element={<EntryPage type="resources" kind="tool" />} />
+      <Route path="/store/games/:slug" element={<EntryPage type="resources" kind="game" />} />
+      {['about', 'contact', 'support'].map(page => <Route path={'/' + page} key={page} element={<SitePage name={page} />} />)}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+    <Footer />
+  </>;
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "bardidev-services",
+  "main": "index.js",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern": "studio.bardidev.ir", "custom_domain": true}],
+  "d1_databases": [{
+    "binding": "SESSION_DB",
+    "database_name": "bardidev-sessions",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "migrations"
+  }],
+  "vars": {
+    "SITE_URL": "https://bardidev.ir/",
+    "WORKER_ORIGIN": "https://studio.bardidev.ir",
+    "GITHUB_REPOSITORY": "YOUR-ACCOUNT/YOUR-REPO",
+    "GITHUB_BRANCH": "main",
+    "GITHUB_REPOSITORY_ID": "REPOSITORY_ID",
+    "ADMIN_GITHUB_ID": "YOUR_NUMERIC_USER_ID",
+    "GITHUB_CLIENT_ID": "YOUR_GITHUB_APP_CLIENT_ID"
+  },
+  "ratelimits": [
+    {"name": "AUTH_LIMIT", "namespace_id": "17001", "simple": {"limit": 12, "period": 60}},
+    {"name": "CONTACT_LIMIT", "namespace_id": "17002", "simple": {"limit": 3, "period": 60}}
+  ]
+  // After onboarding Email Service, add a send_email binding named EMAIL (see the deployment guide).
+}

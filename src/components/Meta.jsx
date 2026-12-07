@@ -1,15 +1,40 @@
 import { useEffect } from 'react';
-import { siteConfig } from '../data/siteConfig.js';
-export default function Meta({ title, description }) {
+import { useLocation } from 'react-router-dom';
+import { useLanguage } from '../i18n.jsx';
+import { siteUrl } from '../runtime.js';
+
+function setTag(selector, tagName, key, name, property, value) {
+  let tag = document.head.querySelector(selector);
+  if (!value) {
+    tag?.remove();
+    return;
+  }
+  if (!tag) {
+    tag = document.createElement(tagName);
+    tag.setAttribute(key, name);
+    document.head.append(tag);
+  }
+  tag.setAttribute(property, value);
+}
+
+export default function Meta({ entry, missing = false }) {
+  const { text, t, preview } = useLanguage();
+  const { pathname } = useLocation();
+  const title = (missing ? t.notFoundTitle : text(entry?.title)) + ' · BardiDev';
+  const description = missing ? t.notFoundText : text(entry?.description);
   useEffect(() => {
-    const fullTitle = title ? `${title} — ${siteConfig.brand}` : `${siteConfig.name} — ${siteConfig.brand}`;
-    document.title = fullTitle;
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = description || 'Portfolio, journal and digital resources by Kaveh Bardi.';
-    let og = document.querySelector('meta[property="og:title"]');
-    if (!og) { og = document.createElement('meta'); og.setAttribute('property', 'og:title'); document.head.appendChild(og); }
-    og.content = fullTitle;
-  }, [title, description]);
+    if (preview) return;
+    const canonical = !missing && siteUrl ? new URL(pathname.replace(/^\//, ''), siteUrl).href : '';
+    document.title = title;
+    setTag('meta[name="description"]', 'meta', 'name', 'description', 'content', description);
+    setTag('meta[property="og:title"]', 'meta', 'property', 'og:title', 'content', title);
+    setTag('meta[property="og:description"]', 'meta', 'property', 'og:description', 'content', description);
+    setTag('meta[property="og:url"]', 'meta', 'property', 'og:url', 'content', canonical);
+    setTag('link[rel="canonical"]', 'link', 'rel', 'canonical', 'href', canonical);
+    const image = entry?.cover?.src;
+    const imageUrl = image && siteUrl ? new URL(image.replace(/^\//, ''), siteUrl).href : '';
+    setTag('meta[property="og:image"]', 'meta', 'property', 'og:image', 'content', imageUrl);
+    setTag('meta[name="robots"]', 'meta', 'name', 'robots', 'content', missing ? 'noindex' : '');
+  }, [title, description, pathname, entry, missing, preview]);
   return null;
 }

@@ -1,0 +1,2104 @@
+{
+  "schemaVersion": 1,
+  "languages": [
+    {
+      "id": "en",
+      "label": "English",
+      "dir": "ltr"
+    },
+    {
+      "id": "fa",
+      "label": "فارسی",
+      "dir": "rtl"
+    }
+  ],
+  "defaultLanguage": "en",
+  "translations": {},
+  "profile": {
+    "name": "Bardi",
+    "role": {
+      "en": "Generalist Artist · Technical Artist · Level Designer · Environment Artist",
+      "fa": "هنرمند جنرالیست · هنرمند فنی · طراح مرحله · هنرمند محیط"
+    },
+    "links": [
+      {
+        "label": {
+          "en": "YouTube",
+          "fa": "یوتیوب"
+        },
+        "url": "https://www.youtube.com/@Bardi_Dev",
+        "iconId": "youtube"
+      },
+      {
+        "label": {
+          "en": "X",
+          "fa": "ایکس"
+        },
+        "url": "https://x.com/BardiDev",
+        "iconId": "x"
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "title": {
+        "en": "Creating worlds,",
+        "fa": "ساخت جهان‌ها،"
+      },
+      "description": {
+        "en": "I design levels and environments, build 3D assets, and develop art workflows for games.",
+        "fa": "برای بازی‌ها مرحله و محیط طراحی می‌کنم، دارایی‌های سه‌بعدی می‌سازم و روی فرایندهای فنی تولید هنر کار می‌کنم."
+      },
+      "eyebrow": {
+        "en": "Game development portfolio",
+        "fa": "پورتفولیوی بازی‌سازی"
+      },
+      "accent": {
+        "en": "assets & experiences.",
+        "fa": "دارایی‌ها و تجربه‌ها."
+      },
+      "cover": {
+        "src": "/images/avatar.png",
+        "alt": {
+          "en": "Bardi’s rock avatar with pixel sunglasses",
+          "fa": "آواتار سنگی باردی با عینک پیکسلی"
+        },
+        "ratio": "1:1",
+        "fit": "contain",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "home-categories",
+          "type": "section",
+          "width": "full",
+          "align": "start",
+          "section": "categories"
+        },
+        {
+          "id": "home-featured",
+          "type": "section",
+          "width": "full",
+          "align": "start",
+          "section": "featured"
+        },
+        {
+          "id": "home-about",
+          "type": "section",
+          "width": "full",
+          "align": "start",
+          "section": "about"
+        },
+        {
+          "id": "home-journal",
+          "type": "section",
+          "width": "full",
+          "align": "start",
+          "section": "journal"
+        },
+        {
+          "id": "home-store",
+          "type": "section",
+          "width": "full",
+          "align": "start",
+          "section": "store"
+        },
+        {
+          "id": "home-contact",
+          "type": "section",
+          "width": "full",
+          "align": "start",
+          "section": "contact"
+        }
+      ],
+      "emptyText": {}
+    },
+    "work": {
+      "title": {
+        "en": "A closer look at the work.",
+        "fa": "نگاهی نزدیک‌تر به کارها."
+      },
+      "description": {
+        "en": "Projects, experiments and production breakdowns, organized by discipline.",
+        "fa": "پروژه‌ها، تجربه‌ها و روند تولید در دسته‌های کاری مختلف."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": null,
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "emptyText": {
+        "en": "Work in this category will appear here.",
+        "fa": "نمونه‌کارهای این دسته به‌زودی اینجا قرار می‌گیرند."
+      }
+    },
+    "journal": {
+      "title": {
+        "en": "Journal & breakdowns",
+        "fa": "مقالات و بررسی پروژه‌ها"
+      },
+      "description": {
+        "en": "Notes, tutorials and practical lessons from making things.",
+        "fa": "یادداشت‌ها، آموزش‌ها و تجربه‌های فرایند ساخت."
+      },
+      "eyebrow": {
+        "en": "Journal",
+        "fa": "مقالات"
+      },
+      "accent": {},
+      "cover": null,
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "emptyText": {
+        "en": "Coming soon",
+        "fa": "به‌زودی"
+      }
+    },
+    "store": {
+      "title": {
+        "en": "Tools and resources",
+        "fa": "ابزارها و منابع"
+      },
+      "description": {
+        "en": "Download tools and templates for game development. Find game releases in the Games section.",
+        "fa": "ابزارها و قالب‌های بازی‌سازی را دانلود کن. بازی‌های منتشرشده در بخش «بازی‌ها» قرار می‌گیرند."
+      },
+      "eyebrow": {
+        "en": "Store",
+        "fa": "فروشگاه"
+      },
+      "accent": {},
+      "cover": null,
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "emptyText": {
+        "en": "Free downloads are coming soon.",
+        "fa": "دانلودهای رایگان به‌زودی اضافه می‌شوند."
+      }
+    },
+    "about": {
+      "title": {
+        "en": "Art meets",
+        "fa": "از هنر تا"
+      },
+      "description": {
+        "en": "I’m a game art generalist, technical artist, level designer and environment artist.",
+        "fa": "هنرمند جنرالیست و هنرمند فنی در بازی‌سازی هستم و در طراحی مرحله و هنر محیط کار می‌کنم."
+      },
+      "eyebrow": {
+        "en": "About Bardi",
+        "fa": "دربارهٔ باردی"
+      },
+      "accent": {
+        "en": "implementation.",
+        "fa": "پیاده‌سازی."
+      },
+      "cover": {
+        "src": "/images/avatar.png",
+        "alt": {
+          "en": "BardiDev avatar",
+          "fa": "آواتار باردی"
+        },
+        "ratio": "1:1",
+        "fit": "contain",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "about-work",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "From visual development to implementation, I shape ideas into purposeful experiences.",
+            "fa": "از توسعهٔ بصری تا پیاده‌سازی، ایده‌ها را به تجربه‌هایی روشن و هدفمند تبدیل می‌کنم."
+          }
+        },
+        {
+          "id": "about-focus",
+          "type": "heading",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "What I work on",
+            "fa": "روی چه چیزهایی کار می‌کنم"
+          }
+        },
+        {
+          "id": "about-focus-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "My work spans level layouts, environment art, props, and the technical steps that get an asset into a game engine.",
+            "fa": "از طراحی مسیر و فضای مرحله تا ساخت پراپ و دارایی محیطی کار می‌کنم. بخش فنی کارم شامل آماده‌سازی مدل، متریال و وارد کردن دارایی به موتور بازی است."
+          }
+        }
+      ],
+      "emptyText": {}
+    },
+    "contact": {
+      "title": {
+        "en": "Let’s talk.",
+        "fa": "با هم در تماس باشیم."
+      },
+      "description": {
+        "en": "Get in touch about game projects, collaboration, or work opportunities.",
+        "fa": "برای همکاری در پروژه‌های بازی‌سازی، فرصت کاری یا پرسش دربارهٔ نمونه‌کارها برایم پیام بفرست."
+      },
+      "eyebrow": {
+        "en": "Contact",
+        "fa": "ارتباط"
+      },
+      "accent": {},
+      "cover": null,
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "emptyText": {}
+    },
+    "support": {
+      "title": {
+        "en": "Support independent work.",
+        "fa": "حمایت از کار مستقل."
+      },
+      "description": {
+        "en": "If my work has been useful to you, you can support future projects here.",
+        "fa": "اگر کارهایم برایت مفید بوده، از اینجا می‌توانی از پروژه‌های بعدی حمایت کنی."
+      },
+      "eyebrow": {
+        "en": "Support",
+        "fa": "حمایت"
+      },
+      "accent": {},
+      "cover": null,
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "support-purpose",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Your support goes toward the time it takes to make independent projects and share practical resources.",
+            "fa": "حمایت تو به من کمک می‌کند برای ساخت پروژه‌های مستقل و آماده‌کردن منابع بازی‌سازی وقت بیشتری بگذارم."
+          }
+        }
+      ],
+      "emptyText": {}
+    },
+    "games": {
+      "title": {
+        "en": "Games",
+        "fa": "بازی‌ها"
+      },
+      "eyebrow": {
+        "en": "Store",
+        "fa": "فروشگاه"
+      },
+      "description": {
+        "en": "Find my games and their release pages on itch.io, Steam, Google Play, and other platforms.",
+        "fa": "بازی‌ها و صفحهٔ انتشارشان در itch.io، استیم، گوگل‌پلی و پلتفرم‌های دیگر اینجا قرار می‌گیرند."
+      },
+      "emptyText": {
+        "en": "Coming soon",
+        "fa": "به‌زودی"
+      },
+      "accent": {},
+      "cover": null,
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": []
+    }
+  },
+  "categories": [
+    {
+      "title": {
+        "en": "Level Design & Environment Art",
+        "fa": "طراحی مرحله و محیط"
+      },
+      "description": {
+        "en": "Spaces, composition and world building.",
+        "fa": "ساخت فضا، چیدمان و جهان‌سازی."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/environment.jpg",
+        "alt": {
+          "en": "",
+          "fa": ""
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "slug": "environment",
+      "published": true,
+      "tags": {
+        "en": [
+          "Level Design",
+          "Environment Art",
+          "Worldbuilding"
+        ],
+        "fa": [
+          "طراحی مرحله",
+          "هنر محیط",
+          "جهان‌سازی"
+        ]
+      },
+      "tools": [
+        "level-design",
+        "environment-art"
+      ]
+    },
+    {
+      "title": {
+        "en": "Rendering & Lighting",
+        "fa": "رندر و نورپردازی"
+      },
+      "description": {
+        "en": "Mood, composition and final presentation.",
+        "fa": "فضاسازی، ترکیب‌بندی، نور و ارائهٔ نهایی."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/lighting.jpg",
+        "alt": {
+          "en": "",
+          "fa": ""
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "slug": "rendering",
+      "published": true,
+      "tags": {
+        "en": [
+          "Rendering",
+          "Lighting",
+          "Composition"
+        ],
+        "fa": [
+          "رندر",
+          "نورپردازی",
+          "ترکیب‌بندی"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Props & Assets",
+        "fa": "پراپ و دارایی‌های بازی"
+      },
+      "description": {
+        "en": "Production-ready objects and asset creation.",
+        "fa": "طراحی اشیا و ساخت دارایی‌هایی که برای استفاده در موتور بازی آماده‌اند."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/props.jpg",
+        "alt": {
+          "en": "",
+          "fa": ""
+        },
+        "ratio": "1:1",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "slug": "props",
+      "published": true,
+      "tags": {
+        "en": [
+          "3D Modeling",
+          "Game Assets",
+          "Props"
+        ],
+        "fa": [
+          "مدل‌سازی سه‌بعدی",
+          "دارایی بازی",
+          "پراپ"
+        ]
+      },
+      "tools": [
+        "3d-modeling"
+      ]
+    },
+    {
+      "title": {
+        "en": "Texturing, Trim Sheets & UV",
+        "fa": "تکسچر، تریم‌شیت و UV"
+      },
+      "description": {
+        "en": "Materials, efficient UVs and reusable detail.",
+        "fa": "ساخت متریال، بهینه‌سازی UV و طراحی جزئیات قابل استفادهٔ مجدد."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/lighting.jpg",
+        "alt": {
+          "en": "",
+          "fa": ""
+        },
+        "ratio": "1:1",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "slug": "texturing",
+      "published": true,
+      "tags": {
+        "en": [
+          "Texturing",
+          "Trim Sheets",
+          "UV Mapping"
+        ],
+        "fa": [
+          "تکسچرینگ",
+          "تریم‌شیت",
+          "UV"
+        ]
+      },
+      "tools": [
+        "substance-3d-painter",
+        "substance-3d-designer"
+      ]
+    },
+    {
+      "title": {
+        "en": "Character & Rigging",
+        "fa": "کاراکتر و ریگ"
+      },
+      "description": {
+        "en": "Character creation, setup and deformation.",
+        "fa": "مدل‌سازی، توپولوژی، اسکینینگ و ریگ کاراکتر."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/character.jpg",
+        "alt": {
+          "en": "",
+          "fa": ""
+        },
+        "ratio": "1:1",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "slug": "characters",
+      "published": true,
+      "tags": {
+        "en": [
+          "Character Art",
+          "Rigging",
+          "Skinning"
+        ],
+        "fa": [
+          "هنر کاراکتر",
+          "ریگ",
+          "اسکینینگ"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Programming & Technical Work",
+        "fa": "برنامه‌نویسی و کارهای فنی"
+      },
+      "description": {
+        "en": "Tools, systems and implementation.",
+        "fa": "ابزارها، سیستم‌ها، اسکریپت و پیاده‌سازی."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/props.jpg",
+        "alt": {
+          "en": "",
+          "fa": ""
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "slug": "technical",
+      "published": true,
+      "tags": {
+        "en": [
+          "Technical Art",
+          "Game Tools",
+          "Scripting"
+        ],
+        "fa": [
+          "هنر فنی",
+          "ابزار بازی‌سازی",
+          "اسکریپت‌نویسی"
+        ]
+      },
+      "tools": [
+        "technical-art",
+        "csharp",
+        "gdscript"
+      ]
+    },
+    {
+      "title": {
+        "en": "2D Vector & 2D Rigging",
+        "fa": "وکتور و ریگ دوبعدی"
+      },
+      "description": {
+        "en": "Graphic artwork and animation-ready rigs.",
+        "fa": "طراحی وکتور، آماده‌سازی دارایی و ریگ برای انیمیشن دوبعدی."
+      },
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/character.jpg",
+        "alt": {
+          "en": "",
+          "fa": ""
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "slug": "two-d",
+      "published": true,
+      "tags": {
+        "en": [
+          "2D Vector",
+          "2D Rigging",
+          "Animation"
+        ],
+        "fa": [
+          "وکتور دوبعدی",
+          "ریگ دوبعدی",
+          "انیمیشن"
+        ]
+      }
+    }
+  ],
+  "projects": [
+    {
+      "title": {
+        "en": "Basalt Crossing",
+        "fa": "گذرگاه بازالت"
+      },
+      "description": {
+        "en": "A sample case-study layout for level design & environment art.",
+        "fa": "نمونهٔ چیدمان برای نمایش طراحی مرحله و محیط."
+      },
+      "eyebrow": {
+        "en": "Level Design & Environment Art",
+        "fa": "طراحی مرحله و محیط"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/environment.jpg",
+        "alt": {
+          "en": "Basalt Crossing illustration",
+          "fa": "تصویر نمایشی گذرگاه بازالت"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "overview",
+          "type": "heading",
+          "width": "full",
+          "align": "start",
+          "text": {
+            "en": "Project overview",
+            "fa": "معرفی پروژه"
+          }
+        },
+        {
+          "id": "overview-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "This sample shows how a project can be presented. Replace this copy with the goals, your role and the outcome of your own work.",
+            "fa": "این صفحه الگوی نمایش پروژه است. هدف، نقش خودت و نتیجهٔ کار را اینجا بنویس."
+          }
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "width": "full",
+          "align": "start",
+          "image": {
+            "src": "/images/demo/environment.jpg",
+            "alt": {
+              "en": "Basalt Crossing detail",
+              "fa": "نمای جزئیات گذرگاه بازالت"
+            },
+            "ratio": "16:9",
+            "fit": "cover",
+            "focus": "center"
+          },
+          "caption": {
+            "en": "Sample image. Replace it with a render or a breakdown from your project.",
+            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+          }
+        }
+      ],
+      "slug": "basalt-crossing",
+      "published": true,
+      "category": "environment",
+      "featured": true,
+      "sample": true,
+      "tools": [
+        "unreal-engine",
+        "level-design",
+        "environment-art"
+      ],
+      "year": "",
+      "tags": {
+        "en": [
+          "Level Design",
+          "Environment Art",
+          "Worldbuilding"
+        ],
+        "fa": [
+          "طراحی مرحله",
+          "هنر محیط",
+          "جهان‌سازی"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Light Well",
+        "fa": "نورگیر"
+      },
+      "description": {
+        "en": "A sample case-study layout for rendering & lighting.",
+        "fa": "نمونهٔ چیدمان برای نمایش رندر و نورپردازی."
+      },
+      "eyebrow": {
+        "en": "Rendering & Lighting",
+        "fa": "رندر و نورپردازی"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/lighting.jpg",
+        "alt": {
+          "en": "Light Well illustration",
+          "fa": "تصویر نمایشی نورگیر"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "overview",
+          "type": "heading",
+          "width": "full",
+          "align": "start",
+          "text": {
+            "en": "Project overview",
+            "fa": "معرفی پروژه"
+          }
+        },
+        {
+          "id": "overview-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "This sample shows how a project can be presented. Replace this copy with the goals, your role and the outcome of your own work.",
+            "fa": "این صفحه الگوی نمایش پروژه است. هدف، نقش خودت و نتیجهٔ کار را اینجا بنویس."
+          }
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "width": "full",
+          "align": "start",
+          "image": {
+            "src": "/images/demo/lighting.jpg",
+            "alt": {
+              "en": "Light Well detail",
+              "fa": "نمای جزئیات نورگیر"
+            },
+            "ratio": "16:9",
+            "fit": "cover",
+            "focus": "center"
+          },
+          "caption": {
+            "en": "Sample image. Replace it with a render or a breakdown from your project.",
+            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+          }
+        },
+        {
+          "id": "rendering-demo-video",
+          "type": "video",
+          "width": "full",
+          "align": "start",
+          "title": {
+            "en": "Player test · Blender 2.83 features",
+            "fa": "آزمون پخش · ویژگی‌های بلندر ۲٫۸۳"
+          },
+          "youtube": "https://www.youtube.com/watch?v=YbL-rJv3BpI",
+          "aparat": "https://www.aparat.com/v/4D3Mg"
+        },
+        {
+          "id": "rendering-demo-credit",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Sample reference video. The YouTube feature showcase comes from Blender and the Aparat copy is shared by Tutline.",
+            "fa": "این ویدئو برای امتحان پخش‌کننده است. نسخهٔ یوتیوب از کانال Blender و نسخهٔ آپارات از توت‌لاین است."
+          }
+        }
+      ],
+      "slug": "light-well",
+      "published": true,
+      "category": "rendering",
+      "featured": true,
+      "sample": true,
+      "tools": [
+        "maya",
+        "v-ray",
+        "arnold"
+      ],
+      "year": "",
+      "tags": {
+        "en": [
+          "Rendering",
+          "Lighting",
+          "Composition"
+        ],
+        "fa": [
+          "رندر",
+          "نورپردازی",
+          "ترکیب‌بندی"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Field Scanner",
+        "fa": "اسکنر میدانی"
+      },
+      "description": {
+        "en": "A sample case-study layout for props & assets.",
+        "fa": "نمونهٔ چیدمان برای نمایش پراپ و دارایی‌های بازی."
+      },
+      "eyebrow": {
+        "en": "Props & Assets",
+        "fa": "پراپ و اَسِت"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/props.jpg",
+        "alt": {
+          "en": "Field Scanner illustration",
+          "fa": "تصویر نمایشی اسکنر میدانی"
+        },
+        "ratio": "1:1",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "overview",
+          "type": "heading",
+          "width": "full",
+          "align": "start",
+          "text": {
+            "en": "Project overview",
+            "fa": "معرفی پروژه"
+          }
+        },
+        {
+          "id": "overview-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "This sample shows how a project can be presented. Replace this copy with the goals, your role and the outcome of your own work.",
+            "fa": "این صفحه الگوی نمایش پروژه است. هدف، نقش خودت و نتیجهٔ کار را اینجا بنویس."
+          }
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "width": "full",
+          "align": "start",
+          "image": {
+            "src": "/images/demo/props.jpg",
+            "alt": {
+              "en": "Field Scanner detail",
+              "fa": "نمای جزئیات اسکنر میدانی"
+            },
+            "ratio": "1:1",
+            "fit": "cover",
+            "focus": "center"
+          },
+          "caption": {
+            "en": "Sample image. Replace it with a render or a breakdown from your project.",
+            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+          }
+        }
+      ],
+      "slug": "field-scanner",
+      "published": true,
+      "category": "props",
+      "featured": true,
+      "sample": true,
+      "tools": [
+        "maya",
+        "blender",
+        "substance-3d-painter"
+      ],
+      "year": "",
+      "tags": {
+        "en": [
+          "3D Modeling",
+          "Game Assets",
+          "Props"
+        ],
+        "fa": [
+          "مدل‌سازی سه‌بعدی",
+          "دارایی بازی",
+          "پراپ"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Weathered Copper",
+        "fa": "مس فرسوده"
+      },
+      "description": {
+        "en": "A sample case-study layout for texturing, trim sheets & uv.",
+        "fa": "نمونهٔ چیدمان برای نمایش تکسچر، تریم‌شیت و UV."
+      },
+      "eyebrow": {
+        "en": "Texturing, Trim Sheets & UV",
+        "fa": "تکسچر، تریم‌شیت و UV"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/lighting.jpg",
+        "alt": {
+          "en": "Weathered Copper illustration",
+          "fa": "تصویر نمایشی مس فرسوده"
+        },
+        "ratio": "1:1",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "overview",
+          "type": "heading",
+          "width": "full",
+          "align": "start",
+          "text": {
+            "en": "Project overview",
+            "fa": "معرفی پروژه"
+          }
+        },
+        {
+          "id": "overview-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "This sample shows how a project can be presented. Replace this copy with the goals, your role and the outcome of your own work.",
+            "fa": "این صفحه الگوی نمایش پروژه است. هدف، نقش خودت و نتیجهٔ کار را اینجا بنویس."
+          }
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "width": "full",
+          "align": "start",
+          "image": {
+            "src": "/images/demo/lighting.jpg",
+            "alt": {
+              "en": "Weathered Copper detail",
+              "fa": "نمای جزئیات مس فرسوده"
+            },
+            "ratio": "1:1",
+            "fit": "cover",
+            "focus": "center"
+          },
+          "caption": {
+            "en": "Sample image. Replace it with a render or a breakdown from your project.",
+            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+          }
+        }
+      ],
+      "slug": "weathered-copper",
+      "published": true,
+      "category": "texturing",
+      "featured": false,
+      "sample": true,
+      "tools": [
+        "substance-3d-designer",
+        "substance-3d-painter",
+        "technical-art"
+      ],
+      "year": "",
+      "tags": {
+        "en": [
+          "Texturing",
+          "Trim Sheets",
+          "UV Mapping"
+        ],
+        "fa": [
+          "تکسچرینگ",
+          "تریم‌شیت",
+          "UV"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Slate Portrait",
+        "fa": "پرترهٔ سنگی"
+      },
+      "description": {
+        "en": "A sample case-study layout for character & rigging.",
+        "fa": "نمونهٔ چیدمان برای نمایش کاراکتر و ریگ."
+      },
+      "eyebrow": {
+        "en": "Character & Rigging",
+        "fa": "کاراکتر و ریگ"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/character.jpg",
+        "alt": {
+          "en": "Slate Portrait illustration",
+          "fa": "تصویر نمایشی پرترهٔ سنگی"
+        },
+        "ratio": "1:1",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "overview",
+          "type": "heading",
+          "width": "full",
+          "align": "start",
+          "text": {
+            "en": "Project overview",
+            "fa": "معرفی پروژه"
+          }
+        },
+        {
+          "id": "overview-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "This sample shows how a project can be presented. Replace this copy with the goals, your role and the outcome of your own work.",
+            "fa": "این صفحه الگوی نمایش پروژه است. هدف، نقش خودت و نتیجهٔ کار را اینجا بنویس."
+          }
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "width": "full",
+          "align": "start",
+          "image": {
+            "src": "/images/demo/character.jpg",
+            "alt": {
+              "en": "Slate Portrait detail",
+              "fa": "نمای جزئیات پرترهٔ سنگی"
+            },
+            "ratio": "1:1",
+            "fit": "cover",
+            "focus": "center"
+          },
+          "caption": {
+            "en": "Sample image. Replace it with a render or a breakdown from your project.",
+            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+          }
+        }
+      ],
+      "slug": "slate-portrait",
+      "published": true,
+      "category": "characters",
+      "featured": false,
+      "sample": true,
+      "tools": [
+        "zbrush",
+        "maya",
+        "marvelous-designer"
+      ],
+      "year": "",
+      "tags": {
+        "en": [
+          "Character Art",
+          "Rigging",
+          "Skinning"
+        ],
+        "fa": [
+          "هنر کاراکتر",
+          "ریگ",
+          "اسکینینگ"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Tool Prototype",
+        "fa": "نمونهٔ اولیهٔ ابزار"
+      },
+      "description": {
+        "en": "A sample case-study layout for programming & technical work.",
+        "fa": "نمونهٔ چیدمان برای نمایش برنامه‌نویسی و کارهای فنی."
+      },
+      "eyebrow": {
+        "en": "Programming & Technical Work",
+        "fa": "برنامه‌نویسی و کارهای فنی"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/props.jpg",
+        "alt": {
+          "en": "Tool Prototype illustration",
+          "fa": "تصویر نمایشی نمونهٔ اولیهٔ ابزار"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "overview",
+          "type": "heading",
+          "width": "full",
+          "align": "start",
+          "text": {
+            "en": "Project overview",
+            "fa": "معرفی پروژه"
+          }
+        },
+        {
+          "id": "overview-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "This sample shows how a project can be presented. Replace this copy with the goals, your role and the outcome of your own work.",
+            "fa": "این صفحه الگوی نمایش پروژه است. هدف، نقش خودت و نتیجهٔ کار را اینجا بنویس."
+          }
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "width": "full",
+          "align": "start",
+          "image": {
+            "src": "/images/demo/props.jpg",
+            "alt": {
+              "en": "Tool Prototype detail",
+              "fa": "نمای جزئیات نمونهٔ اولیهٔ ابزار"
+            },
+            "ratio": "16:9",
+            "fit": "cover",
+            "focus": "center"
+          },
+          "caption": {
+            "en": "Sample image. Replace it with a render or a breakdown from your project.",
+            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+          }
+        }
+      ],
+      "slug": "tool-prototype",
+      "published": true,
+      "category": "technical",
+      "featured": false,
+      "sample": true,
+      "tools": [
+        "godot",
+        "gdscript",
+        "csharp"
+      ],
+      "year": "",
+      "tags": {
+        "en": [
+          "Technical Art",
+          "Game Tools",
+          "Scripting"
+        ],
+        "fa": [
+          "هنر فنی",
+          "ابزار بازی‌سازی",
+          "اسکریپت‌نویسی"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Silhouette Study",
+        "fa": "مطالعهٔ سیلوئت"
+      },
+      "description": {
+        "en": "A sample case-study layout for 2d vector & 2d rigging.",
+        "fa": "نمونهٔ چیدمان برای نمایش وکتور و ریگ دوبعدی."
+      },
+      "eyebrow": {
+        "en": "2D Vector & 2D Rigging",
+        "fa": "وکتور و ریگ دوبعدی"
+      },
+      "accent": {},
+      "cover": {
+        "src": "/images/demo/character.jpg",
+        "alt": {
+          "en": "Silhouette Study illustration",
+          "fa": "تصویر نمایشی مطالعهٔ سیلوئت"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [
+        {
+          "id": "overview",
+          "type": "heading",
+          "width": "full",
+          "align": "start",
+          "text": {
+            "en": "Project overview",
+            "fa": "معرفی پروژه"
+          }
+        },
+        {
+          "id": "overview-text",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "This sample shows how a project can be presented. Replace this copy with the goals, your role and the outcome of your own work.",
+            "fa": "این صفحه الگوی نمایش پروژه است. هدف، نقش خودت و نتیجهٔ کار را اینجا بنویس."
+          }
+        },
+        {
+          "id": "detail",
+          "type": "image",
+          "width": "full",
+          "align": "start",
+          "image": {
+            "src": "/images/demo/character.jpg",
+            "alt": {
+              "en": "Silhouette Study detail",
+              "fa": "نمای جزئیات مطالعهٔ سیلوئت"
+            },
+            "ratio": "16:9",
+            "fit": "cover",
+            "focus": "center"
+          },
+          "caption": {
+            "en": "Sample image. Replace it with a render or a breakdown from your project.",
+            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+          }
+        }
+      ],
+      "slug": "silhouette-study",
+      "published": true,
+      "category": "two-d",
+      "featured": false,
+      "sample": true,
+      "tools": [
+        "illustrator",
+        "moho",
+        "toon-boom-harmony"
+      ],
+      "year": "",
+      "tags": {
+        "en": [
+          "2D Vector",
+          "2D Rigging",
+          "Animation"
+        ],
+        "fa": [
+          "وکتور دوبعدی",
+          "ریگ دوبعدی",
+          "انیمیشن"
+        ]
+      }
+    }
+  ],
+  "articles": [
+    {
+      "slug": "blender-scene-check",
+      "published": true,
+      "featured": true,
+      "sample": true,
+      "date": "2026-12-07",
+      "readingTime": 3,
+      "tools": [
+        "blender",
+        "3d-modeling"
+      ],
+      "tags": {
+        "en": [
+          "Scene setup",
+          "Viewport",
+          "Game assets"
+        ],
+        "fa": [
+          "آماده‌سازی صحنه",
+          "نمای سه‌بعدی",
+          "دارایی بازی"
+        ]
+      },
+      "title": {
+        "en": "Check a Blender scene before export",
+        "fa": "پیش از خروجی گرفتن، صحنهٔ بلندر را بررسی کن"
+      },
+      "description": {
+        "en": "A short checklist for scene scale, pivots and material slots, with a two-platform viewport reference.",
+        "fa": "چک‌لیستی کوتاه برای مقیاس صحنه، محور مدل و جایگاه متریال، همراه با ویدئوی نمونه در دو پلتفرم."
+      },
+      "topic": {
+        "en": "Production workflow",
+        "fa": "فرایند تولید"
+      },
+      "eyebrow": {},
+      "accent": {},
+      "align": "start",
+      "titlePosition": "above",
+      "cover": {
+        "src": "/images/demo/props.jpg",
+        "alt": {
+          "en": "A hard-surface prop in a sample scene",
+          "fa": "یک پراپ هاردسرفیس در صحنهٔ نمونه"
+        },
+        "ratio": "1:1",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "blocks": [
+        {
+          "id": "scene-scale",
+          "type": "heading",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Start with scale and direction",
+            "fa": "از مقیاس و جهت شروع کن"
+          }
+        },
+        {
+          "id": "scene-notes",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Place the object next to a reference of known size. Verify that the transform and origin match how the asset should behave when it is imported. Check world orientation and the export collection before writing the file.",
+            "fa": "مدل را کنار یک مرجع با اندازهٔ معلوم بگذار. موقعیت مبدأ و تبدیل‌های مدل را بررسی کن تا در موتور بازی درست رفتار کند. پیش از ذخیرهٔ فایل خروجی، جهت محورها و مجموعهٔ اشیای انتخاب‌شده را هم بررسی کن."
+          }
+        },
+        {
+          "id": "scene-demo-video",
+          "type": "video",
+          "width": "full",
+          "align": "start",
+          "title": {
+            "en": "Player test · Getting around Blender",
+            "fa": "آزمون پخش · آشنایی با محیط بلندر"
+          },
+          "youtube": "https://www.youtube.com/watch?v=8XyIYRW_2xk",
+          "aparat": "https://www.aparat.com/v/25j4C"
+        },
+        {
+          "id": "scene-credit",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "The YouTube reference is from Blender Fundamentals. The Persian Aparat introduction is from the Tutline series by Morteza Tahmasebi.",
+            "fa": "ویدئوی یوتیوب از مجموعهٔ Blender Fundamentals است. برای آپارات از معرفی فارسی توت‌لاین، با آموزش مرتضی طهماسبی، استفاده شده است."
+          }
+        },
+        {
+          "id": "scene-material",
+          "type": "heading",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Check material slots",
+            "fa": "جایگاه متریال‌ها را بررسی کن"
+          }
+        },
+        {
+          "id": "scene-material-notes",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Compare material slot names and the number of slots against the project convention. Import one test file into the target engine before exporting the rest of the kit.",
+            "fa": "نام و تعداد جایگاه‌های متریال را با قواعد پروژه تطبیق بده. پیش از خروجی گرفتن از باقی قطعه‌ها، یک فایل آزمایشی در موتور مقصد وارد کن."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "readable-blockout",
+      "published": true,
+      "featured": true,
+      "sample": true,
+      "date": "2026-12-05",
+      "readingTime": 4,
+      "tools": [
+        "unreal-engine",
+        "level-design",
+        "environment-art"
+      ],
+      "tags": {
+        "en": [
+          "Blockout",
+          "Wayfinding",
+          "Environment art"
+        ],
+        "fa": [
+          "بلاک‌اوت",
+          "مسیریابی",
+          "هنر محیط"
+        ]
+      },
+      "title": {
+        "en": "Make the route readable in blockout",
+        "fa": "مسیر را در بلاک‌اوت خوانا کن"
+      },
+      "description": {
+        "en": "Use landmarks, sightlines and contrast to communicate the next decision during a playtest.",
+        "fa": "از نشانه‌های محیطی، خط دید و تضاد بصری برای مشخص کردن تصمیم بعدی بازیکن در پلی‌تست استفاده کن."
+      },
+      "topic": {
+        "en": "Level design",
+        "fa": "طراحی مرحله"
+      },
+      "eyebrow": {},
+      "accent": {},
+      "align": "start",
+      "titlePosition": "above",
+      "cover": {
+        "src": "/images/demo/environment.jpg",
+        "alt": {
+          "en": "A bridge marks the route across a canyon",
+          "fa": "پلی که مسیر عبور از دره را مشخص می‌کند"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "blocks": [
+        {
+          "id": "route-question",
+          "type": "heading",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Give the first room one job",
+            "fa": "برای فضای اول یک هدف مشخص کن"
+          }
+        },
+        {
+          "id": "route-blockout",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Start by asking what the player should see from the spawn point. Use one landmark to connect the first decision to the intended direction. Walk the route without lighting and check whether the silhouettes still communicate where to go.",
+            "fa": "از خودت بپرس بازیکن از نقطهٔ شروع باید چه چیزی را ببیند. با یک نشانهٔ محیطی نخستین تصمیم را به جهت حرکت وصل کن. مسیر را بدون نورپردازی نهایی طی کن و ببین شکل کلی عناصر هنوز مسیر را نشان می‌دهد یا نه."
+          }
+        },
+        {
+          "id": "spring-reference",
+          "type": "video",
+          "width": "full",
+          "align": "start",
+          "title": {
+            "en": "Spring · open movie by Blender Studio",
+            "fa": "Spring · فیلم کوتاه از Blender Studio"
+          },
+          "youtube": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
+          "aparat": ""
+        },
+        {
+          "id": "route-film-note",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Spring is a separate film reference for framing and environmental composition. It is included as a sample YouTube embed.",
+            "fa": "فیلم Spring نمونه‌ای برای بررسی قاب‌بندی و ترکیب‌بندی محیط است. ویدئو به‌عنوان نمونهٔ نمایش یوتیوب در صفحه قرار گرفته است."
+          }
+        },
+        {
+          "id": "route-playtest",
+          "type": "heading",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Watch where the player hesitates",
+            "fa": "ببین بازیکن کجا مکث می‌کند"
+          }
+        },
+        {
+          "id": "route-playtest-note",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "During a playtest, record where players turn, pause or backtrack. Change one landmark or one sightline per iteration so you can link the result to the change.",
+            "fa": "در پلی‌تست ثبت کن بازیکن کجا می‌چرخد، مکث می‌کند یا برمی‌گردد. در هر نوبت یک نشانه یا خط دید را تغییر بده تا بتوانی اثر همان تغییر را بررسی کنی."
+          }
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "slug": "level-design-brief",
+      "published": true,
+      "featured": true,
+      "sample": true,
+      "title": {
+        "en": "Level Design Brief",
+        "fa": "الگوی بریف طراحی مرحله"
+      },
+      "description": {
+        "en": "A Markdown template for defining player goals, routes and playtest questions before blockout.",
+        "fa": "قالب مارک‌داون برای مشخص کردن هدف بازیکن، مسیرها و سؤال‌های پلی‌تست پیش از بلاک‌اوت."
+      },
+      "topic": {
+        "en": "Level Design",
+        "fa": "طراحی مرحله"
+      },
+      "tools": [
+        "level-design",
+        "unreal-engine",
+        "godot"
+      ],
+      "tags": {
+        "en": [
+          "Blockout",
+          "Playtest",
+          "Game Design"
+        ],
+        "fa": [
+          "بلاک‌اوت",
+          "پلی‌تست",
+          "طراحی بازی"
+        ]
+      },
+      "eyebrow": {},
+      "accent": {},
+      "align": "start",
+      "titlePosition": "above",
+      "version": "1.0",
+      "cover": {
+        "src": "/images/demo/environment.jpg",
+        "ratio": "16:9",
+        "alt": {
+          "en": "A stone bridge above a canyon",
+          "fa": "پل سنگی بر فراز یک دره"
+        },
+        "fit": "cover",
+        "focus": "center"
+      },
+      "blocks": [
+        {
+          "id": "level-design-brief-notes",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "The ZIP includes a fillable brief and a playtest log. Make a copy per map and revisit it after the first playtest.",
+            "fa": "فایل ZIP شامل بریف قابل‌ویرایش و جدول ثبت نتیجهٔ پلی‌تست است. برای هر نقشه یک نسخه بساز و بعد از نخستین پلی‌تست آن را مرور کن."
+          }
+        }
+      ],
+      "download": "/downloads/level-design-brief.zip",
+      "kind": "tool",
+      "links": []
+    },
+    {
+      "slug": "trim-sheet-planner",
+      "published": true,
+      "featured": true,
+      "sample": true,
+      "title": {
+        "en": "Trim Sheet Planner",
+        "fa": "جدول برنامه‌ریزی تریم‌شیت"
+      },
+      "description": {
+        "en": "A spreadsheet-ready CSV for allocating UV strips, padding and material regions.",
+        "fa": "جدول CSV برای تقسیم نوارهای UV و تعیین حاشیه و ناحیهٔ هر متریال."
+      },
+      "topic": {
+        "en": "Materials",
+        "fa": "متریال"
+      },
+      "tools": [
+        "blender",
+        "substance-3d-designer",
+        "technical-art"
+      ],
+      "tags": {
+        "en": [
+          "Trim Sheets",
+          "UV",
+          "Texturing"
+        ],
+        "fa": [
+          "تریم‌شیت",
+          "یووی",
+          "تکسچرینگ"
+        ]
+      },
+      "eyebrow": {},
+      "accent": {},
+      "align": "start",
+      "titlePosition": "above",
+      "version": "1.0",
+      "cover": {
+        "src": "/images/demo/lighting.jpg",
+        "ratio": "16:9",
+        "alt": {
+          "en": "Light falling across architectural materials",
+          "fa": "نور روی متریال‌های یک فضای معماری"
+        },
+        "fit": "cover",
+        "focus": "center"
+      },
+      "blocks": [
+        {
+          "id": "trim-sheet-planner-notes",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "The example divides a square sheet into five horizontal strips. Open the CSV in a spreadsheet and adjust the boundaries and padding for your materials.",
+            "fa": "نمونه یک بافت مربعی را به پنج نوار افقی تقسیم می‌کند. فایل CSV را در صفحه‌گسترده باز کن و مرزها و حاشیه‌ها را برای متریال خودت تغییر بده."
+          }
+        }
+      ],
+      "download": "/downloads/trim-sheet-planner.zip",
+      "kind": "tool",
+      "links": []
+    },
+    {
+      "slug": "game-asset-handoff",
+      "published": true,
+      "featured": true,
+      "sample": true,
+      "title": {
+        "en": "Game Asset Handoff",
+        "fa": "چک‌لیست تحویل دارایی بازی"
+      },
+      "description": {
+        "en": "An export and engine-import checklist for props, modular kits and environment art.",
+        "fa": "چک‌لیست خروجی و وارد کردن پراپ، قطعه‌های ماژولار و دارایی‌های محیطی به موتور بازی."
+      },
+      "topic": {
+        "en": "Production",
+        "fa": "فرایند تولید"
+      },
+      "tools": [
+        "maya",
+        "blender",
+        "3d-modeling"
+      ],
+      "tags": {
+        "en": [
+          "Game Assets",
+          "Export",
+          "LOD"
+        ],
+        "fa": [
+          "دارایی بازی",
+          "خروجی",
+          "سطح جزئیات"
+        ]
+      },
+      "eyebrow": {},
+      "accent": {},
+      "align": "start",
+      "titlePosition": "above",
+      "version": "1.0",
+      "cover": {
+        "src": "/images/demo/props.jpg",
+        "ratio": "1:1",
+        "alt": {
+          "en": "A hard-surface prop against a dark background",
+          "fa": "پراپ هاردسرفیس روی زمینهٔ تیره"
+        },
+        "fit": "cover",
+        "focus": "center"
+      },
+      "blocks": [
+        {
+          "id": "game-asset-handoff-notes",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Review naming, scale, materials, collision and LODs before sharing the files. Add the target engine and version at the top of the checklist.",
+            "fa": "نام‌گذاری، مقیاس، متریال، برخورد و LOD را پیش از تحویل بررسی کن. نام و نسخهٔ موتور بازی را بالای چک‌لیست ثبت کن."
+          }
+        }
+      ],
+      "download": "/downloads/game-asset-handoff.zip",
+      "kind": "tool",
+      "links": []
+    },
+    {
+      "slug": "godot-demo-projects",
+      "kind": "tool",
+      "published": true,
+      "sample": true,
+      "version": "",
+      "download": "",
+      "title": {
+        "en": "Godot demo projects",
+        "fa": "پروژه‌های نمونهٔ گودو"
+      },
+      "description": {
+        "en": "A sample external listing for the official Godot demo projects hosted on GitHub.",
+        "fa": "نمونه‌ای از نمایش لینک خارجی برای دسترسی به پروژه‌های نمونهٔ رسمی گودو در گیت‌هاب."
+      },
+      "topic": {
+        "en": "Game engines",
+        "fa": "موتورهای بازی"
+      },
+      "eyebrow": {},
+      "accent": {},
+      "align": "start",
+      "titlePosition": "above",
+      "tools": [
+        "godot",
+        "gdscript"
+      ],
+      "tags": {
+        "en": [
+          "Samples",
+          "Godot",
+          "GDScript"
+        ],
+        "fa": [
+          "نمونه",
+          "گودو",
+          "جی‌دی‌اسکریپت"
+        ]
+      },
+      "cover": {
+        "src": "/images/demo/environment.jpg",
+        "alt": {
+          "en": "Environment art used as a sample cover",
+          "fa": "تصویر محیط به‌عنوان کاور نمونه"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "links": [
+        {
+          "label": {
+            "en": "Godot demos on GitHub",
+            "fa": "پروژه‌های گودو در گیت‌هاب"
+          },
+          "url": "https://github.com/godotengine/godot-demo-projects",
+          "iconId": "github",
+          "action": "view"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "godot-examples",
+          "type": "text",
+          "width": "narrow",
+          "align": "start",
+          "text": {
+            "en": "Choose an example for the version of Godot you use. The source files and instructions are on the project page.",
+            "fa": "نمونه‌ای متناسب با نسخهٔ گودوی خودت انتخاب کن. فایل‌های سورس و راهنما در صفحهٔ پروژه قرار دارند."
+          }
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "publicEmail": "Bardi.Dev0@gmail.com",
+    "links": []
+  },
+  "support": {
+    "wallets": [],
+    "links": []
+  },
+  "toolCatalog": [
+    {
+      "id": "maya",
+      "kind": "software",
+      "name": {
+        "en": "Autodesk Maya",
+        "fa": "مایا"
+      },
+      "icon": "/images/tools/maya.png"
+    },
+    {
+      "id": "blender",
+      "kind": "software",
+      "name": {
+        "en": "Blender",
+        "fa": "بلندر"
+      },
+      "icon": "/images/tools/blender.png"
+    },
+    {
+      "id": "substance-3d-painter",
+      "kind": "software",
+      "name": {
+        "en": "Substance 3D Painter",
+        "fa": "سابستنس پینتر"
+      },
+      "icon": "/images/tools/substance-3d-painter.png"
+    },
+    {
+      "id": "level-design",
+      "kind": "skill",
+      "name": {
+        "en": "Level Design",
+        "fa": "طراحی مرحله"
+      },
+      "icon": ""
+    },
+    {
+      "id": "environment-art",
+      "kind": "skill",
+      "name": {
+        "en": "Environment Art",
+        "fa": "هنر محیط"
+      },
+      "icon": ""
+    },
+    {
+      "id": "technical-art",
+      "kind": "skill",
+      "name": {
+        "en": "Technical Art",
+        "fa": "هنر فنی"
+      },
+      "icon": ""
+    },
+    {
+      "id": "3d-modeling",
+      "kind": "skill",
+      "name": {
+        "en": "3D Modeling",
+        "fa": "مدل‌سازی سه‌بعدی"
+      },
+      "icon": ""
+    },
+    {
+      "id": "zbrush",
+      "kind": "software",
+      "name": {
+        "en": "ZBrush",
+        "fa": "زیبراش"
+      },
+      "icon": "/images/tools/zbrush.png"
+    },
+    {
+      "id": "godot",
+      "kind": "software",
+      "name": {
+        "en": "Godot",
+        "fa": "گودو"
+      },
+      "icon": "/images/tools/godot.png"
+    },
+    {
+      "id": "unreal-engine",
+      "kind": "software",
+      "name": {
+        "en": "Unreal Engine",
+        "fa": "آنریل انجین"
+      },
+      "icon": "/images/tools/unreal-engine.png"
+    },
+    {
+      "id": "unity",
+      "kind": "software",
+      "name": {
+        "en": "Unity",
+        "fa": "یونیتی"
+      },
+      "icon": "/images/tools/unity.png"
+    },
+    {
+      "id": "moho",
+      "kind": "software",
+      "name": {
+        "en": "Moho",
+        "fa": "موهو"
+      },
+      "icon": "/images/tools/moho.png"
+    },
+    {
+      "id": "substance-3d-designer",
+      "kind": "software",
+      "name": {
+        "en": "Substance 3D Designer",
+        "fa": "سابستنس دیزاینر"
+      },
+      "icon": "/images/tools/substance-3d-designer.png"
+    },
+    {
+      "id": "photoshop",
+      "kind": "software",
+      "name": {
+        "en": "Adobe Photoshop",
+        "fa": "فتوشاپ"
+      },
+      "icon": "/images/tools/photoshop.png"
+    },
+    {
+      "id": "premiere-pro",
+      "kind": "software",
+      "name": {
+        "en": "Adobe Premiere Pro",
+        "fa": "پریمیر پرو"
+      },
+      "icon": "/images/tools/premiere-pro.png"
+    },
+    {
+      "id": "after-effects",
+      "kind": "software",
+      "name": {
+        "en": "Adobe After Effects",
+        "fa": "افترافکت"
+      },
+      "icon": "/images/tools/after-effects.png"
+    },
+    {
+      "id": "illustrator",
+      "kind": "software",
+      "name": {
+        "en": "Adobe Illustrator",
+        "fa": "ایلاستریتور"
+      },
+      "icon": "/images/tools/illustrator.png"
+    },
+    {
+      "id": "v-ray",
+      "kind": "software",
+      "name": {
+        "en": "V-Ray",
+        "fa": "وی‌ری"
+      },
+      "icon": "/images/tools/v-ray.png"
+    },
+    {
+      "id": "arnold",
+      "kind": "software",
+      "name": {
+        "en": "Autodesk Arnold",
+        "fa": "آرنولد"
+      },
+      "icon": "/images/tools/arnold.png"
+    },
+    {
+      "id": "marvelous-designer",
+      "kind": "software",
+      "name": {
+        "en": "Marvelous Designer",
+        "fa": "مارولوس دیزاینر"
+      },
+      "icon": "/images/tools/marvelous-designer.png"
+    },
+    {
+      "id": "toon-boom-harmony",
+      "kind": "software",
+      "name": {
+        "en": "Toon Boom Harmony",
+        "fa": "تون بوم هارمونی"
+      },
+      "icon": "/images/tools/toon-boom-harmony.png"
+    },
+    {
+      "id": "csharp",
+      "kind": "language",
+      "name": {
+        "en": "C#",
+        "fa": "سی‌شارپ"
+      },
+      "icon": "/images/tools/csharp.png"
+    },
+    {
+      "id": "cpp",
+      "kind": "language",
+      "name": {
+        "en": "C++",
+        "fa": "سی‌پلاس‌پلاس"
+      },
+      "icon": "/images/tools/cpp.png"
+    },
+    {
+      "id": "gdscript",
+      "kind": "language",
+      "name": {
+        "en": "GDScript",
+        "fa": "جی‌دی‌اسکریپت"
+      },
+      "icon": "/images/tools/gdscript.png"
+    },
+    {
+      "id": "html",
+      "kind": "language",
+      "name": {
+        "en": "HTML",
+        "fa": "اچ‌تی‌ام‌ال"
+      },
+      "icon": "/images/tools/html.png"
+    },
+    {
+      "id": "css",
+      "kind": "language",
+      "name": {
+        "en": "CSS",
+        "fa": "سی‌اس‌اس"
+      },
+      "icon": "/images/tools/css.png"
+    },
+    {
+      "id": "javascript",
+      "kind": "language",
+      "name": {
+        "en": "JavaScript",
+        "fa": "جاوااسکریپت"
+      },
+      "icon": "/images/tools/javascript.png"
+    },
+    {
+      "id": "youtube",
+      "kind": "social",
+      "name": {
+        "en": "YouTube",
+        "fa": "یوتیوب"
+      },
+      "icon": "/images/tools/youtube.png"
+    },
+    {
+      "id": "x",
+      "kind": "social",
+      "name": {
+        "en": "X",
+        "fa": "ایکس"
+      },
+      "icon": "/images/tools/x.png"
+    },
+    {
+      "id": "linkedin",
+      "kind": "social",
+      "name": {
+        "en": "LinkedIn",
+        "fa": "لینکدین"
+      },
+      "icon": "/images/tools/linkedin.png"
+    },
+    {
+      "id": "artstation",
+      "kind": "social",
+      "name": {
+        "en": "ArtStation",
+        "fa": "آرت‌استیشن"
+      },
+      "icon": "/images/tools/artstation.png"
+    },
+    {
+      "id": "github",
+      "kind": "social",
+      "name": {
+        "en": "GitHub",
+        "fa": "گیت‌هاب"
+      },
+      "icon": "/images/tools/github.png"
+    }
+  ]
+}

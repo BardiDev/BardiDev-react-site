@@ -3,8 +3,11 @@ dist/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+worker/wrangler.jsonc
+.claude/
 .DS_Store
 .vscode/
-
-# Server data
 server/data/*.jsonl

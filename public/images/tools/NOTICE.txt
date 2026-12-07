@@ -1,0 +1,48 @@
+BardiDev tool icons
+
+Icons identify tools and services used in portfolio entries or linked in the site. Brand marks belong to their respective owners. Some assets were rasterized and monochrome variants were prepared for the dark theme.
+
+Devicon (Godot, Unreal Engine, Unity, C#, C++, HTML5, CSS3, JavaScript, LinkedIn, GitHub, Adobe Photoshop, Premiere Pro, After Effects, Illustrator)
+https://github.com/devicons/devicon
+
+Simple Icons (YouTube, X, ArtStation)
+https://github.com/simple-icons/simple-icons
+
+GDScript icon from the official Godot Engine source
+https://github.com/godotengine/godot/blob/master/modules/gdscript/icons/GDScript.svg
+Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+The MIT permission and warranty text below also applies to the Godot Engine GDScript icon.
+
+Product and brand assets
+Maya: https://www.dashboardicons.com/icons/external/simpleicons/autodeskmaya
+Blender: https://download.blender.org/branding/square/
+Substance 3D Painter: https://ffc-static-cdn.oobesaas.adobe.com/icons/SBSTP/12.2.0/96x96.png
+Substance 3D Designer: https://main--cc--adobecom.aem.live/cc-shared/assets/img/product-icons/svg/substance-3d-designer-64.svg
+ZBrush: https://www.maxon.net/en/product-detail/zbrush
+Moho: https://moho.lostmarble.com/
+V-Ray: https://www.chaos.com/vray
+Autodesk Arnold: https://commons.wikimedia.org/wiki/File:Autodesk_Arnold_Logo.svg
+Marvelous Designer: https://www.marvelousdesigner.com/en-ca/resources/newsroom/bb3b875dd5154ade98ae61dd768de63d
+Toon Boom Harmony: https://www.toonboom.com/products/harmony
+
+Devicon
+The MIT License (MIT)
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
