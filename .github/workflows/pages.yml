@@ -29,7 +29,9 @@ jobs:
       - run: npm ci --no-audit --fund=false
       - run: npm test
       - name: Build site
-        run: VITE_SITE_URL="${PAGE_URL%/}/" npm run build
+        run: |
+          PAGE_HOST="${PAGE_URL#*://}"
+          VITE_SITE_URL="https://${PAGE_HOST%/}/" npm run build
         env:
           PAGE_URL: ${{ steps.pages.outputs.base_url }}
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
