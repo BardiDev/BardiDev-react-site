@@ -113,11 +113,18 @@ test('the editor serves with a restrictive policy and editing requires an authen
   const {send,calls} = setup();
   const studio = await send('/studio/');
   assert.equal(studio.status, 200);
-  assert.match(studio.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
+  const csp = studio.headers.get('Content-Security-Policy');
+  const nonce = csp.match(/script-src 'self' 'nonce-([^']+)'/)?.[1];
+  assert.ok(nonce);
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.doesNotMatch(csp, /script-src[^;]*unsafe-(?:inline|eval)/);
+  const nextStudio = await send('/studio/');
+  const nextNonce = nextStudio.headers.get('Content-Security-Policy').match(/'nonce-([^']+)'/)?.[1];
+  assert.notEqual(nonce, nextNonce);
   const protectedSite = await send('/api/admin/site');
   assert.equal(protectedSite.status,401);
   assert.equal((await protectedSite.json()).code,'signInRequired');
-  assert.equal(calls.length,1);
+  assert.equal(calls.length,2);
   for (const [path, image] of [['avatar.png', avatar], ['favicon.png', favicon]]) {
     const response = await send('/portfolio/images/' + path);
     assert.equal(response.status, 200);

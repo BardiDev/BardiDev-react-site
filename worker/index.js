@@ -6,11 +6,17 @@ import { sendContact } from './contact.js';
 import { commitSite, githubClient, readSite, validRepo } from './github.js';
 import { allowOrigin, fetchOptions, HttpError, json, readJson, redirect } from './http.js';
 
-const assetCsp = [
-  "default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
-  "font-src 'self'", "img-src 'self' https: data: blob:", "connect-src 'self'",
-  "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", "object-src 'none'"
-].join('; ');
+function assetCsp(nonce) {
+  return [
+    "default-src 'none'", "script-src 'self'" + (nonce ? " 'nonce-" + nonce + "'" : ''),
+    "style-src 'self' 'unsafe-inline'", "font-src 'self'", "img-src 'self' https: data: blob:",
+    "connect-src 'self'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", "object-src 'none'"
+  ].join('; ');
+}
+
+function createNonce() {
+  return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+}
 
 function siteSettings(request, env) {
   const site = httpsUrl(env.SITE_URL);
@@ -53,10 +59,11 @@ async function studioFile(site, filename, fetcher) {
     : filename.endsWith('.css') ? /^text\/css/ : filename.endsWith('.png') ? /^image\/png/
     : /^(?:font\/woff2|application\/(?:font-woff2|octet-stream))/;
   if (!pattern.test(type)) throw new HttpError(502, 'studioUnavailable');
+  const nonce = filename === 'studio/' ? createNonce() : '';
   return new Response(response.body, {headers: {
     'Content-Type': font ? 'font/woff2' : type,
     'Cache-Control': filename === 'studio/' ? 'no-store' : 'public, max-age=3600',
-    'Content-Security-Policy': assetCsp, 'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': assetCsp(nonce), 'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Strict-Transport-Security': 'max-age=31536000',
     'X-Robots-Tag': 'noindex, nofollow', 'Cross-Origin-Resource-Policy': 'same-origin'
   }});
