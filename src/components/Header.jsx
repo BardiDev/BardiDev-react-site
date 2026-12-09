@@ -30,7 +30,7 @@ function LanguageSwitch() {
 }
 
 export default function Header() {
-  const { t } = useLanguage();
+  const { t, enhanced } = useLanguage();
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
   const close = () => setOpen(false);
@@ -57,7 +57,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  return <header className={'site-header' + (away ? ' is-away' : '')}
+  return <header className={'site-header' + (away ? ' is-away' : '')} data-enhanced={enhanced}
     onKeyDown={event => { if (event.key === 'Escape') close(); }}>
     <a className="skip-link" href="#main-content">{t.skip}</a>
     <div className="header-inner wrap-wide">
@@ -68,13 +68,13 @@ export default function Header() {
             className={({isActive}) => isActive ? 'active' : ''}>{t[key]}</NavLink>
         )}
       </nav>
-      <div className="header-controls">
+      {enhanced && <div className="header-controls">
         <LanguageSwitch />
         <button type="button" className={'menu-toggle' + (open ? ' is-active' : '')} onClick={() => setOpen(!open)}
           aria-expanded={open} aria-controls="main-nav" aria-label={open ? t.menuClose : t.menuOpen}>
           <span></span><span></span>
         </button>
-      </div>
+      </div>}
     </div>
   </header>;
 }

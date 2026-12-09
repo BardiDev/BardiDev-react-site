@@ -12,7 +12,7 @@ function JournalRow({ item, formatDate }) {
   const topic = text(item.topic) || text(item.eyebrow);
   const description = text(item.description);
 
-  return <article className="journal-row">
+  return <article className="journal-row" data-cover={Boolean(item.cover?.src)}>
     {item.cover?.src && <div className="journal-row-visual"><Media image={item.cover} /></div>}
     <div className="journal-row-copy">
       {(topic || item.sample) && <div className="journal-row-labels">

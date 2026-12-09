@@ -6,132 +6,176 @@ import { useLanguage } from '../i18n.jsx';
 import { Media } from './Media.jsx';
 import './featured-carousel.css';
 
-const sampleLabel = { articles: 'demoArticle', resources: 'demoDownload', projects: 'demo' };
-
-const rotationDelay = 6500;
-const reduceMotionQuery = '(prefers-reduced-motion: reduce)';
+const labelForSample = {articles:'demoArticle', resources:'demoDownload', projects:'demo'};
+const reducedMotion = '(prefers-reduced-motion: reduce)';
 
 export function featuredItems(items) {
   return items.filter(item => item.published && item.featured).slice(0, 4);
 }
 
-export default function FeaturedCarousel({ items, type, title, action, id, moreTo, autoRotate = false, thumbnails = true }) {
-  const { site, lang, t, text, preview } = useLanguage();
+function FeaturedSlide({ item, type, action }) {
+  const { site, t, text, lang } = useLanguage();
+  const category = type === 'projects' && site.categories.find(entry => entry.slug === item.category);
+  const topic = text(category?.title) || text(item.topic) || text(item.eyebrow);
+  const description = text(item.description);
+  return <article className="featured-panel" data-cover={Boolean(item.cover?.src)}>
+    {item.cover?.src && <div className="featured-art"><Media image={item.cover} /></div>}
+    <div className="featured-copy">
+      {(topic || item.sample) && <div className="featured-meta">
+        {topic && <p className="eyebrow">{topic}</p>}
+        {item.sample && <span className="featured-sample">{t[item.kind === 'game' ? 'demo' : labelForSample[type]]}</span>}
+      </div>}
+      <h3>{text(item.title)}</h3>
+      {description && <p className="featured-description">{description}</p>}
+      {type === 'articles' && item.readingTime > 0 && <p className="featured-detail">
+        {item.readingTime.toLocaleString(formattingLocale(lang))} {t.minRead}
+      </p>}
+      <Link className="button button-accent featured-action" to={entryRoute(type, item)}>
+        {action}<span aria-hidden="true">↗</span>
+      </Link>
+    </div>
+  </article>;
+}
+
+function scrollToSlide(track, index, behavior) {
+  const slide = track.children[index];
+  if (!slide) return;
+  const offset = slide.getBoundingClientRect().left - track.getBoundingClientRect().left;
+  track.scrollTo({left: track.scrollLeft + offset, behavior});
+}
+
+export default function FeaturedCarousel({ items, type, title, action, id, moreTo, autoRotate = false, navigation = 'thumbnails' }) {
+  const { lang, dir, t, text, asset, enhanced, preview } = useLanguage();
   const headingId = useId();
-  const [selected, setSelected] = useState(null);
-  const touch = useRef(null);
-  const carousel = useRef(null);
-  const rotateButton = useRef(null);
-  const [playing, setPlaying] = useState(() => autoRotate && !preview && !window.matchMedia(reduceMotionQuery).matches);
-  const [hovering, setHovering] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [tabVisible, setTabVisible] = useState(() => !document.hidden);
-  const currentIndex = Math.max(0, items.findIndex(item => item.slug === selected));
+  const track = useRef(null);
+  const playButton = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [foreground, setForeground] = useState(true);
   const multiple = items.length > 1;
-  const canRotate = autoRotate && multiple && !preview;
-  const running = canRotate && playing && !hovering && inView && tabVisible;
-  const nextSlug = multiple ? items[(currentIndex + 1) % items.length].slug : undefined;
+  const controls = enhanced && multiple && !preview;
+  const rotation = controls && autoRotate;
+  const current = Math.min(index, items.length - 1);
+  const canPlay = rotation && playing && visible && foreground && !hover;
 
   useEffect(() => {
-    if (!canRotate) return;
-    const reducedMotion = window.matchMedia(reduceMotionQuery);
-    const onReducedMotion = event => { if (event.matches) setPlaying(false); };
-    const onVisibilityChange = () => setTabVisible(!document.hidden);
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= .3),
-      { threshold: .3 });
-    observer.observe(carousel.current);
-    reducedMotion.addEventListener('change', onReducedMotion);
-    document.addEventListener('visibilitychange', onVisibilityChange);
+    if (!rotation) return;
+    const query = window.matchMedia(reducedMotion);
+    setPlaying(!query.matches);
+    const visibility = () => setForeground(!document.hidden);
+    const motion = event => { if (event.matches) setPlaying(false); };
+    const observer = typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= .45), {threshold:.45})
+      : null;
+    visibility();
+    observer?.observe(track.current);
+    if (query.addEventListener) query.addEventListener('change', motion);
+    else query.addListener(motion);
+    document.addEventListener('visibilitychange', visibility);
     return () => {
-      observer.disconnect();
-      reducedMotion.removeEventListener('change', onReducedMotion);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
+      observer?.disconnect();
+      if (query.removeEventListener) query.removeEventListener('change', motion);
+      else query.removeListener(motion);
+      document.removeEventListener('visibilitychange', visibility);
     };
-  }, [canRotate]);
+  }, [rotation]);
 
   useEffect(() => {
-    if (!running) return;
-    const timer = window.setTimeout(() => setSelected(nextSlug), rotationDelay);
-    return () => window.clearTimeout(timer);
-  }, [running, nextSlug]);
+    if (!canPlay) return;
+    const timer = setTimeout(() => {
+      const next = (current + 1) % items.length;
+      scrollToSlide(track.current, next, next === 0 || window.matchMedia(reducedMotion).matches ? 'auto' : 'smooth');
+    }, 6500);
+    return () => clearTimeout(timer);
+  }, [canPlay, current, items.length]);
 
   if (!items.length) return null;
-  const current = items[currentIndex];
-  const category = type === 'projects' && site.categories.find(item => item.slug === current.category);
-  const topic = text(category?.title) || text(current.topic) || text(current.eyebrow);
-  const description = text(current.description);
+  const number = value => value.toLocaleString(formattingLocale(lang));
+  const compact = navigation === 'steps';
+  const Thumbnail = controls ? 'button' : 'div';
+  const slideLabel = (item, position) =>
+    t.goToSlide.replace('{number}', number(position + 1)) + ' · ' + text(item.title);
+  const playback = rotation && <button ref={playButton} className="featured-playback" type="button"
+    aria-label={playing ? t.pauseSlides : t.playSlides} onClick={() => setPlaying(value => !value)}>
+    <span data-playing={playing} aria-hidden="true" />
+  </button>;
 
-  function step(distance) {
+  function select(next) {
     setPlaying(false);
-    const next = (currentIndex + distance + items.length) % items.length;
-    setSelected(items[next].slug);
+    scrollToSlide(track.current, (next + items.length) % items.length,
+      window.matchMedia(reducedMotion).matches ? 'auto' : 'smooth');
   }
 
-  function startSwipe(event) {
-    touch.current = event.touches.length === 1 ? event.touches[0] : null;
-  }
-
-  function finishSwipe(event) {
-    if (!touch.current) return;
-    const { clientX, clientY } = event.changedTouches[0];
-    const x = clientX - touch.current.clientX;
-    const y = clientY - touch.current.clientY;
-    touch.current = null;
-    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) {
-      step(Math.sign(x) * (getComputedStyle(event.currentTarget).direction === 'rtl' ? 1 : -1));
+  function onScroll(event) {
+    const element = event.currentTarget;
+    const left = element.getBoundingClientRect().left;
+    let matched = 0;
+    let distance = Infinity;
+    for (const [position, slide] of Array.from(element.children).entries()) {
+      const candidate = Math.abs(slide.getBoundingClientRect().left - left);
+      if (candidate < distance) { distance = candidate; matched = position; }
     }
+    setIndex(matched);
   }
 
-  return <section id={id} ref={carousel} className="featured-carousel" aria-labelledby={headingId} data-showcase={type}
-    data-auto={autoRotate || undefined}
-    onPointerEnter={canRotate ? event => { if (event.pointerType === 'mouse') setHovering(true); } : undefined}
-    onPointerLeave={canRotate ? () => setHovering(false) : undefined}
-    onFocusCapture={canRotate ? event => { if (event.target !== rotateButton.current) setPlaying(false); } : undefined}>
+  function keys(event) {
+    if (event.target !== track.current) return;
+    const step = dir === 'rtl' ? -1 : 1;
+    const next = {ArrowLeft:current - step, ArrowRight:current + step, Home:0, End:items.length - 1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select(next);
+  }
+
+  return <section id={id} className="featured-carousel" data-showcase={type} aria-labelledby={headingId}
+    onFocusCapture={rotation ? event => { if (event.target !== playButton.current) setPlaying(false); } : undefined}
+    onPointerEnter={rotation ? event => { if (event.pointerType === 'mouse') setHover(true); } : undefined}
+    onPointerLeave={rotation ? () => setHover(false) : undefined}>
     <div className="featured-heading">
       <h2 id={headingId}>{title}</h2>
-      <div className="featured-heading-actions">
-        {moreTo && <Link className="inline-link" to={moreTo}>{t.viewAll} <span aria-hidden="true">↗</span></Link>}
-        {multiple && <div className="featured-controls">
-          {canRotate && <button ref={rotateButton} className="featured-playback" type="button"
-            aria-label={playing ? t.pauseSlides : t.playSlides} onClick={() => setPlaying(value => !value)}>
-            <span data-playing={playing} aria-hidden="true" />
-          </button>}
-          <button type="button" aria-label={t.previousSlide} onClick={() => step(-1)}><span aria-hidden="true">←</span></button>
-          <button type="button" aria-label={t.nextSlide} onClick={() => step(1)}><span aria-hidden="true">→</span></button>
-        </div>}
-      </div>
+      {moreTo && <Link className="inline-link" to={moreTo}>{t.viewAll} <span aria-hidden="true">↗</span></Link>}
+      {!compact && playback}
     </div>
-    <div className="featured-panel" key={current.slug} data-cover={Boolean(current.cover?.src)}>
-      {current.cover?.src && <div className="featured-art"
-        onTouchStart={multiple ? startSwipe : undefined} onTouchEnd={multiple ? finishSwipe : undefined}
-        onTouchCancel={() => { touch.current = null; }}>
-        <Media image={current.cover} eager={!canRotate || inView} />
-      </div>}
-      <div className="featured-copy">
-        {(topic || current.sample) && <div className="featured-meta">
-          {topic && <p className="eyebrow">{topic}</p>}
-          {current.sample && <span className="featured-sample">{t[current.kind === 'game' ? 'demo' : sampleLabel[type]]}</span>}
-        </div>}
-        <h3>{text(current.title)}</h3>
-        {description && <p className="featured-description">{description}</p>}
-        {type === 'articles' && current.readingTime > 0 && <p className="featured-detail">
-          {current.readingTime.toLocaleString(formattingLocale(lang))} {t.minRead}
-        </p>}
-        <Link className="button button-accent featured-action" to={entryRoute(type, current)}>
-          {action}<span aria-hidden="true">↗</span>
-        </Link>
+    <div className="featured-stage" data-stack={Math.min(3, items.length)}>
+      <div ref={track} className="featured-track" tabIndex={multiple ? 0 : undefined}
+        role={multiple ? 'group' : undefined} aria-label={multiple ? title : undefined}
+        onScroll={multiple ? onScroll : undefined} onKeyDown={controls ? keys : undefined}
+        onTouchStart={rotation ? () => setPlaying(false) : undefined}>
+        {items.map(item => <FeaturedSlide key={item.slug} item={item} type={type} action={action} />)}
       </div>
+      {controls && <>
+        <button className="featured-arrow featured-prev" type="button" aria-label={t.previousSlide}
+          onClick={() => select(current - 1)}><span aria-hidden="true" /></button>
+        <button className="featured-arrow featured-next" type="button" aria-label={t.nextSlide}
+          onClick={() => select(current + 1)}><span aria-hidden="true" /></button>
+      </>}
     </div>
-    {multiple && thumbnails &&
-      <ul className="featured-picker">
-        {items.map(item => <li key={item.slug}>
-          <button type="button" className="featured-choice" aria-pressed={item.slug === current.slug}
-            onClick={() => setSelected(item.slug)}>
-            <span className="featured-thumb" aria-hidden="true"><Media image={item.cover} /></span>
-            <span className="featured-choice-title">{text(item.title)}</span>
-          </button>
-        </li>)}
-      </ul>}
-    {multiple && <p className="visually-hidden" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">{text(current.title)}</p>}
+    {multiple && (compact ? <div className="featured-controls">
+      {playback}
+      <div className="featured-steps" dir={dir}>
+        {items.map((item, position) => controls
+          ? <button key={item.slug} type="button" aria-label={slideLabel(item, position)}
+              aria-current={current === position ? 'true' : undefined} onClick={() => select(position)}><span /></button>
+          : <span key={item.slug} className="featured-static-step" data-first={position === 0} aria-hidden="true" />)}
+      </div>
+    </div> : <ul className="featured-picker">
+      {items.map((item, position) => <li key={item.slug}>
+        <Thumbnail className="featured-thumbnail" type={controls ? 'button' : undefined}
+          aria-current={current === position ? 'true' : undefined}
+          aria-label={controls ? slideLabel(item, position) : undefined}
+          onClick={controls ? () => select(position) : undefined}>
+          <span className="featured-thumbnail-art" aria-hidden="true">
+            {item.cover?.src && <img src={asset(item.cover.src)} alt="" width="56" height="36"
+              loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
+          </span>
+          <bdi>{text(item.title)}</bdi>
+        </Thumbnail>
+      </li>)}
+    </ul>)}
+    {controls && <span className="visually-hidden" aria-live={playing ? 'off' : 'polite'}>
+      {t.slidePosition.replace('{number}', number(current + 1)).replace('{total}', number(items.length))}
+    </span>}
   </section>;
 }

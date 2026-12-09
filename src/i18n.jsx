@@ -2,24 +2,22 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import initialSite from '../content/site.json';
 import { localText } from '../shared/localization.js';
 import { assetUrl } from './runtime.js';
-import { regionalProvider } from './region.js';
+import { browserRegion, regionalProvider } from './region.js';
 import { en, fa } from './ui.js';
 
 const LanguageContext = createContext(null);
 const storageKey = 'bardidev-language';
 
 export function LanguageProvider({ children, site = initialSite, locale, publicBase, stagedAssets, persist = true }) {
-  const [preference, setPreference] = useState(() => {
-    try {
-      return persist ? localStorage.getItem(storageKey) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [preference, setPreference] = useState(null);
   const [regional, setRegional] = useState(null);
+  const [enhanced, setEnhanced] = useState(false);
   useEffect(() => {
-    if (!persist) return undefined;
+    if (!persist) return;
     let active = true;
+    try { setPreference(localStorage.getItem(storageKey)); } catch { /* Storage can be unavailable in private browsing. */ }
+    setEnhanced(true);
+    setRegional(browserRegion());
     regionalProvider().then(provider => { if (active) setRegional(provider); });
     return () => { active = false; };
   }, [persist]);
@@ -41,7 +39,7 @@ export function LanguageProvider({ children, site = initialSite, locale, publicB
   }, [lang, dir, persist]);
 
   const value = {
-    site, lang, dir, regional, setLanguage, preview: !persist,
+    site, lang, dir, regional, setLanguage, enhanced: enhanced || !persist, preview: !persist,
     t: {...en, ...(lang === 'fa' ? fa : {}), ...site.translations[lang]},
     text: value => localText(value, lang, site.defaultLanguage),
     asset: value => stagedAssets?.[value]?.preview || assetUrl(value, publicBase)

@@ -3,6 +3,7 @@ import initialSite from '../../content/site.json';
 import { collectionKeys, emptyResume, pageKeys } from '../../shared/site-model.js';
 import { localText } from '../../shared/localization.js';
 import { apiOrigin, assetUrl, basePath, siteUrl } from '../runtime.js';
+import { withTimeout } from '../with-timeout.js';
 import Monogram from '../components/Monogram.jsx';
 import { studioCopy } from './copy.js';
 import { loadDraft, previousDraftKey, saveDraft } from './drafts.js';
@@ -20,13 +21,15 @@ const localMode = import.meta.env.DEV && ['127.0.0.1','localhost','[::1]'].inclu
 const pageSelection = {group:'pages', key:'home'};
 
 async function adminRequest(path, options = {}) {
-  const response = await fetch('/api/admin/' + path, {
-    credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(25000), ...options
+  return withTimeout(25000, async signal => {
+    const response = await fetch('/api/admin/' + path, {
+      credentials: 'same-origin', cache: 'no-store', signal, ...options
+    });
+    if (response.status === 204) return null;
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw Object.assign(new Error(result.code || 'remoteFailed'), {httpStatus:response.status, details:result.details});
+    return result;
   });
-  if (response.status === 204) return null;
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw Object.assign(new Error(result.code || 'remoteFailed'), {httpStatus:response.status, details:result.details});
-  return result;
 }
 
 function EditorBrand({ title }) {
@@ -321,7 +324,7 @@ function Workspace({ snapshot, setSnapshot, locale, setLocale, copy, setCopyLang
               {selectedPage === 'about' && <ResumeSettings value={site.profile.resume}
                 change={(update, asset) => changeSite(current => ({...current, profile:{...current.profile,
                   resume:update(current.profile.resume || emptyResume())}}), asset)} />}
-              <EntryEditor key={selection.group + ':' + selection.key} group={selection.group} entry={entry} edit={editEntry} />
+              <EntryEditor key={selection.group + ':' + selection.key} group={selection.group} entry={entry} edit={editEntry} contact={selectedPage === 'contact'} />
               {selectedPage === 'support' && <SupportSettings value={site.support}
                 change={support => changeSite(current => ({...current, support}))} />}
               {selectedCollection && <button type="button" onClick={removeEntry} className="editor-text danger-text">{copy.delete}</button>}

@@ -1,3 +1,4 @@
+import { newId } from './media.js';
 import { emptyResume } from '../../shared/site-model.js';
 import { CheckField, Field, LocalField, UploadField, useEditor } from './fields.jsx';
 
@@ -9,7 +10,7 @@ export default function ResumeSettings({ value = emptyResume(), change }) {
   }));
 
   function addExperience() {
-    const item = {id:crypto.randomUUID(), role:{}, organization:{}, location:{}, period:{}, description:{}, url:''};
+    const item = {id:newId(), role:{}, organization:{}, location:{}, period:{}, description:{}, url:''};
     change(current => ({...current, experience:[...current.experience, item]}));
   }
 

@@ -110,7 +110,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
 npx wrangler@4 secret put SESSION_KEY --config worker/wrangler.jsonc
 ```
 
-در GitHub از **Settings → Secrets and variables → Actions → Variables** متغیر عمومی `VITE_API_ORIGIN` را روی `https://studio.bardidev.ir` بگذار. جریان Pages را دوباره اجرا کن. از پایین سایت «مدیریت سایت» را باز کن یا به `https://studio.bardidev.ir/studio/` برو و با همان حساب مدیر وارد شو.
+در GitHub از **Settings → Secrets and variables → Actions → Variables** متغیر عمومی `VITE_API_ORIGIN` را روی `https://studio.bardidev.ir` بگذار. جریان Pages را دوباره اجرا کن. به نشانی خصوصی مدیریتی `https://studio.bardidev.ir/studio/` برو و با همان حساب مدیر وارد شو.
 
 ## ۵. تغییر متن، افزودن نمونه‌کار و انتشار پست
 

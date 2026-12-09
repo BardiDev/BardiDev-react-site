@@ -66,14 +66,21 @@ export function SupportSettings({ value, change }) {
   )});
   return <section className="editor-stack editor-section">
     <h3>{copy.wallets}</h3>
+    <p className="editor-hint">{copy.supportSampleHint}</p>
+    <datalist id="wallet-networks">
+      <option value="Ethereum Mainnet" />
+      <option value="BNB Smart Chain" />
+    </datalist>
     {value.wallets.map((wallet, index) => <div className="editor-group" key={index}>
       <LocalField label={copy.walletLabel} value={wallet.label} change={label => patchWallet(index, {label})} />
-      <Field label={copy.network}><input dir="ltr" value={wallet.network} onChange={event => patchWallet(index, {network:event.target.value})} /></Field>
-      <Field label={copy.address} hint={copy.walletHint}><input dir="ltr" value={wallet.address}
+      <Field label={copy.network}><input dir="ltr" list="wallet-networks" maxLength={65}
+        value={wallet.network} onChange={event => patchWallet(index, {network:event.target.value})} /></Field>
+      <Field label={copy.address} hint={copy.walletHint}><input dir="ltr" maxLength={160} spellCheck={false}
+        autoComplete="off" value={wallet.address}
         onChange={event => patchWallet(index, {address:event.target.value})} /></Field>
       <button type="button" className="editor-text danger-text" onClick={() => change({...value, wallets:value.wallets.filter((_, position) => position !== index)})}>{copy.delete}</button>
     </div>)}
-    <button className="button button-secondary" type="button" onClick={() => change({...value,
+    <button className="button button-secondary" type="button" disabled={value.wallets.length >= 12} onClick={() => change({...value,
       wallets:[...value.wallets, {label:{}, network:'', address:''}]
     })}>{copy.addWallet}</button>
     <h3>{copy.donationLinks}</h3>

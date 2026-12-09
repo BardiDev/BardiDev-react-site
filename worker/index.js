@@ -37,7 +37,8 @@ function withHeaders(response, values) {
 function editorAsset(path, base) {
   if (!path.startsWith(base)) return '';
   const relativePath = path.slice(base.length);
-  if (/^assets\/[A-Za-z0-9_-]+\.(?:js|css|woff2)$/.test(relativePath) || relativePath === 'images/avatar.png') {
+  if (/^assets\/[A-Za-z0-9_-]+\.(?:js|css|woff2)$/.test(relativePath) ||
+      ['images/avatar.png','images/favicon.png'].includes(relativePath)) {
     return relativePath;
   }
   return '';
@@ -112,7 +113,7 @@ export function createWorker(fetcher = fetch) {
       throw new HttpError(404, 'notFound');
     } catch (error) {
       if (error instanceof HttpError) return json({code: error.code, details: error.details}, error.status, cors);
-      console.error('BardiDev Worker request failed.');
+      console.error('BardiDev Worker request failed:', error);
       return json({code: 'serviceUnavailable'}, 502, cors);
     }
   }};

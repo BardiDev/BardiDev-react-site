@@ -3,7 +3,7 @@ import { BlocksEditor } from './BlocksEditor.jsx';
 import PortfolioEditor from './PortfolioEditor.jsx';
 import { CheckField, Field, ImageField, LinkRows, LocalField, SelectField, UploadField, selectOptions, useEditor } from './fields.jsx';
 
-export function EntryEditor({ group, entry, edit }) {
+export function EntryEditor({ group, entry, edit, contact = false }) {
   const { copy, local, site } = useEditor();
   const patch = fields => edit(current => ({...current, ...fields}));
   return <div className="editor-stack">
@@ -50,7 +50,7 @@ export function EntryEditor({ group, entry, edit }) {
       {group === 'pages' && <LocalField label={copy.emptyText} value={entry.emptyText} change={emptyText => patch({emptyText})} />}
       <div className="editor-row">
         <SelectField label={copy.alignment} value={entry.align} options={selectOptions(['start','center','end'],copy)} change={align => patch({align})} />
-        <SelectField label={copy.titlePosition} value={entry.titlePosition} options={selectOptions(['above','below','overlay'],copy)} change={titlePosition => patch({titlePosition})} />
+        {!contact && <SelectField label={copy.titlePosition} value={entry.titlePosition} options={selectOptions(['above','below','overlay'],copy)} change={titlePosition => patch({titlePosition})} />}
       </div>
     </div>
     {group === 'resources' && <details className="editor-section">
@@ -64,8 +64,9 @@ export function EntryEditor({ group, entry, edit }) {
     </details>}
     {group !== 'pages' && <PortfolioEditor entry={entry} edit={edit} />}
     <details className="editor-section">
-      <summary>{copy.cover}</summary>
-      <ImageField value={entry.cover} optional change={(update, asset) => edit(current => ({...current, cover:update(current.cover)}), asset)} />
+      <summary>{contact ? copy.contactImage : copy.cover}</summary>
+      {contact && <p className="editor-hint">{copy.contactImageHint}</p>}
+      <ImageField value={entry.cover} optional label={contact ? copy.contactImage : undefined} change={(update, asset) => edit(current => ({...current, cover:update(current.cover)}), asset)} />
     </details>
     <div className="editor-section">
       <BlocksEditor blocks={entry.blocks} change={(update, asset) => edit(current => ({...current, blocks:update(current.blocks)}), asset)} />

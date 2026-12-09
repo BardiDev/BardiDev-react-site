@@ -1,6 +1,6 @@
 # راهنمای ویرایش سایت
 
-از پایین سایت روی «مدیریت سایت» بزن. پس از راه‌اندازی، پنل در مرورگر با حساب مجاز GitHub باز می‌شود. برای تنظیم محتوای هر صفحه از همان صفحه در منوی پنل شروع کن.
+برای ورود، بخش مدیریت در README را باز کن. پس از راه‌اندازی، پنل در مرورگر با حساب مجاز GitHub باز می‌شود. برای تنظیم محتوای هر صفحه از همان صفحه در منوی پنل شروع کن.
 
 برای مسیر کامل از انتقال پوشه تا اولین انتشار، [راهنمای صاحب سایت](GUIDE-FA.md) را ببین.
 
@@ -16,7 +16,7 @@
 
 ## لوگوها و برچسب‌های جست‌وجو
 
-1. در «تنظیمات سایت → ابزارها و لوگوها» یک گزینه را جست‌وجو یا اضافه کن. نام، نوع و تصویر PNG آن را می‌توانی تغییر بدهی. تغییر یک لوگو در همهٔ جاهایی که آن را انتخاب کرده‌ای اعمال می‌شود.
+1. در «تنظیمات سایت → ابزارها و لوگوها» یک مورد را باز کن یا «افزودن به فهرست» را بزن. نام و نوع را وارد کن و از «بارگذاری لوگو» یا «تعویض لوگو» یک PNG، WebP یا JPG انتخاب کن. پنل تصویر را به PNG سبک تبدیل می‌کند و پیش‌نمایش را نشان می‌دهد. پس از انتشار، لوگو در همهٔ جاهایی که همان مورد را انتخاب کرده‌ای به‌روز می‌شود.
 2. هنگام ویرایش پروژه، دسته، مقاله یا دانلود، ابزارها را از بخش «نرم‌افزارها، مهارت‌ها و برچسب‌ها» انتخاب کن. برای هر زبان، برچسب‌ها را در «برچسب قابل جست‌وجو» ثبت کن. کلیک روی هر برچسب یا ابزار، جست‌وجوی همان بخش را باز می‌کند.
 3. در بخش «پروفایل و لینک‌ها»، «ارتباط» یا «حمایت»، هم‌زمان با درج نشانی واقعی یک شبکه می‌توانی «لوگوی لینک» را از فهرست انتخاب کنی.
 
@@ -55,3 +55,9 @@
 Use case: stylized-concept. Create one 3:2 gallery contact sheet of FOUR fully separate, distinct cinematic portfolio cover artworks in a precise 2x2 tile grid. No gutter, frame, graphics, typography, border, logos or watermarks anywhere. Each artwork should compose its subject centrally so both a square crop and a 16:9 crop succeed. Top left: broad basalt industrial gorge, architectural bridge, atmosphere, subtle amber at twilight. Top right: editorial studio render of a dark titanium sci-fi industrial handheld scanner, copper hardware, clean dark teal backdrop. Bottom left: dramatic lighting study of a quiet concrete art gallery, light well and rich atmospheric shadows. Bottom right: sculptural character bust, face stylized in slate and weathered clay, dark studio background. These are demo portfolio thumbnails, coherent in color palette and unmistakably distinct in silhouette. Intentional negative space. Look like polished original 3D portfolio renders. Palette: graphite, charcoal, muted petrol blue, warm oxidized copper and natural gray. Equal-size tiles with exact boundaries at the midpoints. Keep subjects away from the central grid lines and edges.
 
 </details>
+
+## تصویر ارتباط و اطلاعات حمایت
+
+در پنل، صفحهٔ «ارتباط» را باز کن و از «تصویر داخل حلقه‌های ارتباط» عکس را بارگذاری کن. با حذف تصویر، نشان BD دوباره در حلقه‌ها نمایش داده می‌شود.
+
+در صفحهٔ «حمایت»، عنوان، شبکه و آدرس عمومی دریافت را برای هر کیف پول وارد کن. پیشنهادهای Ethereum Mainnet و BNB Smart Chain در فیلد شبکه نمایش داده می‌شوند. آدرس و لینک‌های نمونه را با اطلاعات خودت عوض کن. گزینه‌های نمونه فقط برای پیش‌نمایش‌اند.

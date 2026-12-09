@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../i18n.jsx';
 import { apiOrigin, turnstileSiteKey } from '../runtime.js';
+import { withTimeout } from '../with-timeout.js';
 import './communication.css';
 
 let turnstileReady;
@@ -10,9 +11,22 @@ function loadTurnstile() {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async = true;
-    script.onload = () => resolve(window.turnstile);
-    script.onerror = () => reject(new Error('Verification could not load.'));
+    function failed() {
+      clearTimeout(timer);
+      script.remove();
+      reject(new Error('Verification could not load.'));
+    }
+    const timer = setTimeout(failed, 8000);
+    script.onload = () => {
+      clearTimeout(timer);
+      if (window.turnstile) resolve(window.turnstile);
+      else failed();
+    };
+    script.onerror = failed;
     document.head.append(script);
+  }).catch(error => {
+    turnstileReady = undefined;
+    throw error;
   });
   return turnstileReady;
 }
@@ -56,13 +70,13 @@ function PrivateContact() {
     const form = event.currentTarget;
     setStatus('sending');
     try {
-      const response = await fetch(apiOrigin + '/api/contact', {
+      const response = await withTimeout(20000, signal => fetch(apiOrigin + '/api/contact', {
         method: 'POST',
         credentials: 'omit',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({...Object.fromEntries(new FormData(form)), token}),
-        signal: AbortSignal.timeout(20000)
-      });
+        signal
+      }));
       if (response.ok) { form.reset(); setStatus('sent'); }
       else setStatus(response.status === 429 ? 'contactLimited' : 'contactError');
     } catch {
@@ -93,7 +107,7 @@ function PrivateContact() {
 
 export const hasPrivateContact = Boolean(apiOrigin && turnstileSiteKey);
 
-export function EmailContact({ secondary = false }) {
+function EmailContact() {
   const { site, t } = useLanguage();
   const email = site.contact.publicEmail;
   if (!email) return null;
@@ -104,18 +118,23 @@ export function EmailContact({ secondary = false }) {
       <bdi dir="ltr">{email}</bdi>
     </div>
     <span className="communication-envelope" aria-hidden="true" />
-    <a className={'button ' + (secondary ? 'button-secondary' : 'button-accent')} href={'mailto:' + email}>
+    <a className="button button-accent" href={'mailto:' + email}>
       {t.emailFallback} <span aria-hidden="true">↗</span>
     </a>
   </section>;
 }
 
 export default function ContactForm() {
-  const { site, preview } = useLanguage();
-  const privateContact = hasPrivateContact && !preview;
+  const { site, t, preview, enhanced } = useLanguage();
+  const [showForm, setShowForm] = useState(false);
+  const privateContact = enhanced && hasPrivateContact && !preview;
   if (!privateContact && !site.contact.publicEmail) return null;
   return <div className="contact-actions">
-    {privateContact && <div className="contact-channel-card contact-private"><PrivateContact /></div>}
-    <EmailContact secondary={privateContact} />
+    <EmailContact />
+    {privateContact && <div className="contact-channel-card contact-private">
+      <button type="button" className="button button-secondary" aria-expanded={showForm}
+        onClick={() => setShowForm(value => !value)}>{t.contactFormToggle}</button>
+      {showForm && <PrivateContact />}
+    </div>}
   </div>;
 }

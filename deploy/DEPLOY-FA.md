@@ -35,7 +35,7 @@ npx wrangler@4 secret put SESSION_KEY --config worker/wrangler.jsonc
 ```
 
 6. در تنظیمات مخزن GitHub از **Secrets and variables → Actions → Variables** مقدار `VITE_API_ORIGIN` را روی `https://studio.bardidev.ir` بگذار و جریان Pages را دوباره اجرا کن.
-7. روی «مدیریت سایت» بزن یا مستقیم `https://studio.bardidev.ir/studio/` را باز کن. با حساب مجاز وارد شو و یک تغییر کوچک منتشر کن. ثبت commit و اجرای موفق Actions را بررسی کن. برای جلوگیری از درج ایمیل شخصی در تاریخچه، **Keep my email addresses private** را در حساب GitHub بررسی کن. [تنظیم ایمیل commit](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+7. برای نشانی ورود، بخش مدیریت آنلاین در README را ببین. با حساب مجاز وارد شو و یک تغییر کوچک منتشر کن. ثبت commit و اجرای موفق Actions را بررسی کن. برای جلوگیری از درج ایمیل شخصی در تاریخچه، **Keep my email addresses private** را در حساب GitHub بررسی کن. [تنظیم ایمیل commit](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 
 ### امنیت پنل
 

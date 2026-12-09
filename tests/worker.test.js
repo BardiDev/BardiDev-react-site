@@ -6,6 +6,7 @@ import { createWorker } from '../worker/index.js';
 const site = JSON.parse(await readFile(new URL('../content/site.json', import.meta.url), 'utf8'));
 const jpg = (await readFile(new URL('../public/images/demo/environment.jpg', import.meta.url))).toString('base64');
 const avatar = await readFile(new URL('../public/images/avatar.png', import.meta.url));
+const favicon = await readFile(new URL('../public/images/favicon.png', import.meta.url));
 const revision = 'a'.repeat(40);
 const nextRevision = 'b'.repeat(40);
 const tree = 'c'.repeat(40);
@@ -85,6 +86,9 @@ function setup(options = {}) {
     if (parsed.origin === pages.origin && parsed.pathname === pages.pathname + 'images/avatar.png') {
       return new Response(avatar, {headers:{'Content-Type':'image/png'}});
     }
+    if (parsed.origin === pages.origin && parsed.pathname === pages.pathname + 'images/favicon.png') {
+      return new Response(favicon, {headers:{'Content-Type':'image/png'}});
+    }
     throw new Error('Unexpected fixture request: ' + url);
   });
   const send = (path, init, country) => {
@@ -114,9 +118,12 @@ test('the editor serves with a restrictive policy and editing requires an authen
   assert.equal(protectedSite.status,401);
   assert.equal((await protectedSite.json()).code,'signInRequired');
   assert.equal(calls.length,1);
-  const favicon = await send('/portfolio/images/avatar.png');
-  assert.equal(favicon.headers.get('Content-Type'), 'image/png');
-  assert.deepEqual(Buffer.from(await favicon.arrayBuffer()), avatar);
+  for (const [path, image] of [['avatar.png', avatar], ['favicon.png', favicon]]) {
+    const response = await send('/portfolio/images/' + path);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Content-Type'), 'image/png');
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), image);
+  }
 });
 
 test('the custom studio domain proxies the apex Pages site and sends its own callback URL', async () => {
@@ -182,17 +189,20 @@ test('the Worker refuses expired sessions and a missing database never enables s
   assert.equal((await setup({env:{SESSION_DB:undefined}}).send('/auth/login')).status, 503);
 });
 
-test('publishing validates and commits the referenced image and resume PDF together', async () => {
+test('publishing validates and commits portfolio images, catalog logos and the resume PDF together', async () => {
   const {send,calls} = setup();
   const signed = await signIn(send);
   const Cookie = signed.headers.getSetCookie().find(item => item.startsWith('__Host-bardi-session=')).split(';')[0];
   const next = structuredClone(site);
   const path = '/uploads/018d1234-1234-4123-8123-123456789abc.jpg';
   const resumePath = '/uploads/018d1234-1234-4123-8123-123456789abc.pdf';
+  const logoPath = '/uploads/018d1234-1234-4123-8123-123456789abc.png';
   const pdf = Buffer.from('%PDF-1.7\n% Test file header\n').toString('base64');
+  const logo = favicon.toString('base64');
   next.projects[0].cover.src = path;
   next.profile.resume = {published:true, summary:{}, document:resumePath, experience:[]};
-  const data = {site:next,assets:[{path,data:jpg},{path:resumePath,data:pdf}],revision};
+  next.toolCatalog[0].icon = logoPath;
+  const data = {site:next,assets:[{path,data:jpg},{path:resumePath,data:pdf},{path:logoPath,data:logo}],revision};
   const post = (body, origin) => send('/api/admin/site',{
     method:'POST', headers:{Cookie,...jsonHeaders,Origin:origin},body:JSON.stringify(body)
   });
@@ -208,8 +218,10 @@ test('publishing validates and commits the referenced image and resume PDF toget
   assert.equal(commits.length,1);
   const payload = JSON.parse(commits[0].init.body).variables.input;
   assert.equal(payload.expectedHeadOid,revision);
-  assert.deepEqual(payload.fileChanges.additions.map(file => file.path),['content/site.json','public'+path,'public'+resumePath]);
-  assert.equal(JSON.parse(Buffer.from(payload.fileChanges.additions[0].contents,'base64')).projects[0].cover.src,path);
+  assert.deepEqual(payload.fileChanges.additions.map(file => file.path),['content/site.json','public'+path,'public'+resumePath,'public'+logoPath]);
+  const committedSite = JSON.parse(Buffer.from(payload.fileChanges.additions[0].contents,'base64'));
+  assert.equal(committedSite.projects[0].cover.src,path);
+  assert.equal(committedSite.toolCatalog[0].icon,logoPath);
   const signOut = await send('/api/admin/logout',{method:'POST',headers:{Cookie,...csrfOrigin}});
   assert.ok(signOut.headers.get('Set-Cookie').includes('Max-Age=0'));
 });

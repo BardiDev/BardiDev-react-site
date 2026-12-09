@@ -8,6 +8,7 @@
   border: 1px solid #76553f;
   border-radius: 12px;
   background: linear-gradient(130deg, #18282f, #101b21 64%, #261e1a);
+  padding: clamp(20px, 4.5vw, 54px);
   padding: clamp(20px, 4.5cqw, 54px);
 }
 .contact-page-hero::before, .collaboration-card::before {
@@ -23,15 +24,13 @@
   background-size: 24px 24px;
   mask-image: linear-gradient(to right, transparent 23%, #000b);
 }
-:dir(rtl):is(.contact-page-hero, .collaboration-card)::before {
+[dir="rtl"] :is(.contact-page-hero, .collaboration-card)::before {
   mask-image: linear-gradient(to left, transparent 23%, #000b);
 }
-.contact-page .contact-page-hero :is(.page-intro, .content-header) { margin-block: 0; }
-.contact-page-hero .content-header > .content-media { margin-block-start: 21px; }
-.contact-page-hero .content-header[data-title-position="below"] > .content-media { margin-block-start: 0; }
-.contact-page-hero .content-header[data-title-position="overlay"] > .content-media { margin-block-start: 0; }
-.contact-page-hero:not([data-has-cover=true]) {
+.contact-page .contact-page-hero .page-intro { margin-block: 0; }
+.contact-page-hero {
   grid-template-columns: minmax(0, 1fr) minmax(150px, .35fr);
+  gap: clamp(16px, 3vw, 34px);
   gap: clamp(16px, 3cqw, 34px);
 }
 .contact-page-hero .page-description { max-width: 55ch; }
@@ -57,25 +56,31 @@
   border-radius: inherit;
 }
 .contact-compass .contact-compass-brand {
-  width: 57%;
-  height: 57%;
-  border-radius: 10px;
-  border: 1px solid #916549;
-  background: #172127;
-  font-size: clamp(1.8rem, 5cqw, 3.3rem);
+  font-size: clamp(2.6rem, 6vw, 5.1rem);
+  text-shadow: 0 3px 23px #d889543a;
+}
+.contact-compass > .contact-compass-image {
+  inline-size: 84%;
+  block-size: 84%;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
 }
 
 .contact-channels {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 24px);
   gap: clamp(12px, 2cqw, 24px);
   align-items: stretch;
+  margin-block-start: clamp(14px, 2.8vw, 28px);
   margin-block-start: clamp(14px, 2.8cqw, 28px);
 }
 .contact-channels[data-single=true] { grid-template-columns: minmax(0, 1fr); }
 .contact-channels .contact-actions { gap: clamp(12px, 2cqw, 24px); }
 .contact-channel-card {
   min-width: 0;
+  padding: clamp(16px, 3.2vw, 35px);
   padding: clamp(16px, 3.2cqw, 35px);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -91,6 +96,7 @@
   background: radial-gradient(ellipse at 0 100%, #2f261f, transparent 70%), linear-gradient(130deg, #182b32, #121d23 80%);
 }
 .contact-mail-card h2, .contact-social h2 {
+  font-size: clamp(1.24rem, 2.65vw, 1.82rem);
   font-size: clamp(1.24rem, 2.65cqw, 1.82rem);
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -110,6 +116,7 @@
   display: grid;
   place-items: center;
   position: relative;
+  inline-size: clamp(37px, 6.5vw, 61px);
   inline-size: clamp(37px, 6.5cqw, 61px);
   aspect-ratio: 1;
   color: #f4b88d;
@@ -149,10 +156,13 @@
 
 .collaboration-card {
   grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 2.5vw, 30px);
   gap: clamp(12px, 2.5cqw, 30px);
+  min-height: clamp(130px, 17vw, 205px);
   min-height: clamp(130px, 17cqw, 205px);
 }
 .collaboration-card h2 {
+  font-size: clamp(1.34rem, 3.7vw, 2.85rem);
   font-size: clamp(1.34rem, 3.7cqw, 2.85rem);
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -161,8 +171,9 @@
 .collaboration-card .button { justify-self: start; }
 
 @container (max-width: 660px) {
-  .contact-page-hero:not([data-has-cover=true]), .contact-channels { grid-template-columns: minmax(0, 1fr); }
-  .contact-compass { display: none; }
+  .contact-page-hero, .contact-channels { grid-template-columns: minmax(0, 1fr); }
+  .contact-compass { width: 72px; margin-inline: 0; grid-row: 1; }
+  .contact-compass .contact-compass-brand { font-size: 2.25rem; }
   .contact-private .form-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
@@ -176,4 +187,13 @@
 @container (max-width: 285px) {
   .collaboration-card { grid-template-columns: minmax(0, 1fr); }
   .collaboration-card .button { grid-column: 1; }
+}
+
+.contact-private .contact-form { margin-block-start: 16px; }
+@supports not (container-type: inline-size) {
+  @media (max-width: 720px) {
+    .contact-page-hero, .contact-channels, .contact-private .form-row { grid-template-columns: minmax(0, 1fr); }
+    .contact-compass { width: 72px; margin-inline: 0; grid-row: 1; }
+    .contact-compass .contact-compass-brand { font-size: 2.25rem; }
+  }
 }

@@ -100,6 +100,16 @@ test('existing tool names remain readable and uploaded catalog logos are include
   assert.deepEqual(publication.assets, [{path, data:'image-data'}]);
 });
 
+test('support publishes network labels with placeholders or public receiving addresses', () => {
+  const draft = structuredClone(site);
+  assert.equal(draft.pages.support.title.fa, 'از این سنگ حمایت بکن.');
+  assert.deepEqual(draft.support.wallets.map(wallet => wallet.network), ['Ethereum Mainnet', 'BNB Smart Chain']);
+  assert.ok(draft.support.wallets.every(wallet => wallet.address.startsWith('demo:')));
+  draft.support.wallets[1].address = '0x' + '1a'.repeat(20);
+  const {site: published} = publishPayload({site:draft, revision:'revision', assets:{}});
+  assert.deepEqual(published.support.wallets, draft.support.wallets);
+});
+
 test('the resource library finds localized topics and serves its sample ZIPs', async () => {
   const checked = publishedSiteSchema.parse(site);
   const routes = publicRoutes(checked);

@@ -1,3 +1,4 @@
+import { newId } from './media.js';
 import { useState } from 'react';
 import { portfolioTools, searchKey } from '../../shared/portfolio.js';
 import { collectionKeys, toolKinds } from '../../shared/site-model.js';
@@ -23,7 +24,7 @@ export function CatalogSettings({ update }) {
   }
 
   function add() {
-    const tool = {id:crypto.randomUUID(), name:{}, kind:'software', icon:''};
+    const tool = {id:newId(), name:{}, kind:'software', icon:''};
     update(current => ({...current, toolCatalog:[...(current.toolCatalog || []), tool]}));
     setRecent(tool.id);
   }
@@ -51,8 +52,15 @@ export function CatalogSettings({ update }) {
         <LocalField label={copy.softwareName} value={tool.name} change={name => patch(tool.id,{name})} />
         <SelectField label={copy.softwareKind} value={tool.kind || 'software'} change={kind => patch(tool.id,{kind})}
           options={toolKinds.map(value => ({value, label:copy[value + 'Item']}))} />
-        <UploadField kind="image" path={tool.icon} ready={(icon, asset) => patch(tool.id,{icon},asset)}
-          label={copy.uploadLogo} />
+        <div className="catalog-logo-editor">
+          <span className="catalog-logo-preview" aria-hidden="true">
+            {tool.icon && toolIconPath(tool.icon)
+              ? <img src={resolveAsset(tool.icon)} alt="" width="40" height="40" referrerPolicy="no-referrer" />
+              : <span className="software-mark-empty" />}
+          </span>
+          <UploadField kind="icon" path={tool.icon} ready={(icon, asset) => patch(tool.id,{icon},asset)}
+            label={tool.icon ? copy.replaceLogo : undefined} />
+        </div>
         {tool.icon && <button type="button" className="editor-text" onClick={() => patch(tool.id,{icon:''})}>{copy.removeLogo}</button>}
         {used.has(tool.id)
           ? <small className="editor-hint">{copy.softwareInUse}</small>

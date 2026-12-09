@@ -36,6 +36,7 @@ export function CheckField({label, checked, change}) {
 
 const uploadTypes = {
   image:{accept:'image/jpeg,image/png,image/webp', label:'uploadImage'},
+  icon:{accept:'image/jpeg,image/png,image/webp', label:'uploadLogo', hint:'logoHint'},
   zip:{accept:'.zip,application/zip,application/x-zip-compressed', label:'zip', hint:'zipHint'},
   pdf:{accept:'.pdf,application/pdf', label:'uploadResume', hint:'pdfHint'}
 };
@@ -54,15 +55,15 @@ export function UploadField({ kind, ready, path, label: customLabel }) {
   </Field>;
 }
 
-export function ImageField({ value, change, optional = false }) {
+export function ImageField({ value, change, optional = false, label }) {
   const { copy, resolveAsset } = useEditor();
-  if (!value) return <button className="button button-secondary" type="button" onClick={() => change(() => makeImage())}>{copy.add} {copy.cover}</button>;
+  if (!value) return <button className="button button-secondary" type="button" onClick={() => change(() => makeImage())}>{copy.add} {label || copy.cover}</button>;
   const patch = fields => change(current => ({...current, ...fields}));
   return <div className="editor-group image-field">
     {value.src && imagePath(value.src) && <img className="editor-thumb" alt="" src={resolveAsset(value.src)} referrerPolicy="no-referrer" />}
     <UploadField kind="image" path={value.src} ready={(path, asset) => change(current => ({...current, src: path}), asset)} />
     <SelectField label={copy.chooseDemo} value={builtInImages.includes(value.src) ? value.src : ''}
-      options={[{value: '', label: copy.customImage}, ...builtInImages.map(path => ({value: path, label: path.split('/').at(-1)}))]}
+      options={[{value: '', label: copy.customImage}, ...builtInImages.map(path => ({value: path, label: path.slice(path.lastIndexOf('/') + 1)}))]}
       change={value => { if (value) patch({src: value}); }} />
     <Field label={copy.imageUrl}><input dir="ltr" type="text" value={value.src} onChange={event => patch({src:event.target.value})} /></Field>
     <LocalField label={copy.alt} value={value.alt} change={alt => patch({alt})} />

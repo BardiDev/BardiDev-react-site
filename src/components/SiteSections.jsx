@@ -93,7 +93,7 @@ export function SiteSection({ name }) {
     return items.length > 0
       ? <div className="showcase-section">
         <FeaturedCarousel id="featured" items={items} type="projects" title={t.featured} action={t.viewProject}
-          moreTo="/work/" autoRotate thumbnails={false} />
+          moreTo="/work/" navigation="steps" autoRotate />
       </div>
       : <section className="showcase-section" id="featured">
         <SectionHeading title={t.featured} url="/work/" action={t.viewAll} />

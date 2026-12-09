@@ -15,7 +15,7 @@
   background: linear-gradient(125deg, var(--panel), var(--bg));
 }
 
-.journal-row:has(.journal-row-visual) {
+.journal-row[data-cover="true"] {
   grid-template-columns: clamp(100px, 26%, 300px) minmax(0, 1fr) auto;
 }
 
@@ -124,12 +124,12 @@
 
 @media (max-width: 560px) {
   .journal-row,
-  .journal-row:has(.journal-row-visual) {
+  .journal-row[data-cover="true"] {
     align-items: start;
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .journal-row:has(.journal-row-visual) {
+  .journal-row[data-cover="true"] {
     grid-template-columns: clamp(80px, 27%, 128px) minmax(0, 1fr);
   }
 

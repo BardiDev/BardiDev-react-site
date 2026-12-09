@@ -26,7 +26,7 @@ export function Work({ embedded = false }) {
   return <Layout className="wrap-wide interior-page catalog-page catalog-page--work" id={embedded ? undefined : 'main-content'} tabIndex={embedded ? undefined : -1}>
     <Meta entry={page} />
     <ContentHeader entry={page} />
-    <FeaturedCarousel items={featuredItems(projects)} type="projects" title={t.featured} action={t.viewProject} thumbnails={false} />
+    <FeaturedCarousel items={featuredItems(projects)} type="projects" title={t.featured} action={t.viewProject} />
     <ContentBlocks blocks={page.blocks} renderSection={renderSection} />
     <section className="catalog-results">
       <div className="catalog-results-heading"><h2>{t.projects}</h2></div>
@@ -66,7 +66,7 @@ export function CollectionPage({ name, embedded = false }) {
     <Meta entry={page} />
     <ContentHeader entry={page} />
     {!journal && <StoreNav />}
-    <FeaturedCarousel key={name} items={featuredItems(published)} type={type} title={featureTitle} action={featureAction} />
+    <FeaturedCarousel key={name} items={featuredItems(published)} type={type} title={featureTitle} action={featureAction} autoRotate />
     <ContentBlocks blocks={page.blocks} renderSection={renderSection} />
     {published.length > 0
       ? <section className="catalog-results">

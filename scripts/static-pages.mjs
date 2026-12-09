@@ -1,9 +1,8 @@
 import { access, copyFile, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { loadEnv } from 'vite';
+import { createServer, loadEnv } from 'vite';
 import { contentFile, publicRoutes, publishedSiteSchema, uploadedPaths } from '../shared/site-model.js';
 import { localText } from '../shared/localization.js';
-import { portfolioKeywords } from '../shared/portfolio.js';
 import { builtInDownloads, builtInToolIcon, httpsUrl } from '../shared/urls.js';
 
 const env = loadEnv('production', process.cwd(), 'VITE_');
@@ -26,8 +25,8 @@ if (siteUrl && (siteUrl.protocol !== 'https:' || siteUrl.username || siteUrl.pas
     siteUrl.search || siteUrl.hash || !siteUrl.pathname.endsWith('/'))) {
   throw new Error('VITE_SITE_URL must be the HTTPS site URL ending in a slash.');
 }
-if (!homeHtml.includes('<!--page-meta:start-->') || !homeHtml.includes('<!--page-summary-->')) {
-  throw new Error('The page metadata or summary placeholder is missing.');
+if (!homeHtml.includes('<!--page-meta:start-->') || !homeHtml.includes('<!--page-content-->')) {
+  throw new Error('The page metadata or content placeholder is missing.');
 }
 
 const escape = value => value.replace(/[&<>"']/g, character =>
@@ -35,33 +34,9 @@ const escape = value => value.replace(/[&<>"']/g, character =>
 );
 const text = value => localText(value, locale.id);
 const canonical = route => siteUrl && new URL(route.replace(/^\//, ''), siteUrl).href;
-const base = env.VITE_BASE_PATH?.replace(/^\/+|\/+$/g, '');
-const workHref = (base ? '/' + base : '') + '/work/';
 
-function pageSummary(entry, route) {
-  const fa = locale.id === 'fa';
-  const workLabel = escape(fa ? 'مشاهدهٔ پورتفولیو' : 'Explore the portfolio');
-  const start = '<main id="main-content" class="wrap-wide interior-page static-summary">';
-  const workLink = '<a class="inline-link" href="' + escape(workHref) + '">' + workLabel + '</a>';
-  if (!entry) {
-    return start + '<header class="content-title page-intro"><h1>' +
-      (fa ? 'این صفحه روی نقشه نیست.' : 'This page is off the map.') + '</h1></header>' + workLink + '</main>';
-  }
-  const title = escape(text(entry.title));
-  const accent = text(entry.accent);
-  const description = escape(text(entry.description));
-  const role = route === '/' ? '<p class="eyebrow">' + escape(text(site.profile.role)) + '</p>' : '';
-  const phrases = portfolioKeywords(entry, site.toolCatalog, locale.id, site.defaultLanguage);
-  const keywords = phrases.length ? '<section class="portfolio-details portfolio-group"><h2>' +
-    (fa ? 'نرم‌افزارها، مهارت‌ها و برچسب‌ها' : 'Software, skills and tags') +
-    '</h2><ul class="portfolio-tags">' + phrases.map(phrase => '<li><span>' + escape(phrase) + '</span></li>').join('') + '</ul></section>' : '';
-  return start + '<header class="content-title page-intro">' + role + '<h1>' + title +
-    (accent ? '<br><em>' + escape(accent) + '</em>' : '') +
-    '</h1>' + (description ? '<p class="page-description">' + description + '</p>' : '') +
-    '</header>' + keywords + workLink + '</main>';
-}
-
-function htmlFor(entry, route) {
+function htmlFor(entry, route, renderPage) {
+  const {pathname, markup} = renderPage(route);
   const title = entry ? text(entry.title) + ' · BardiDev' : '404 · BardiDev';
   const description = entry ? text(entry.description) : '';
   const url = entry && canonical(route);
@@ -80,7 +55,8 @@ function htmlFor(entry, route) {
   return homeHtml
     .replace('lang="en" dir="ltr"', 'lang="' + locale.id + '" dir="' + locale.dir + '"')
     .replace(/<!--page-meta:start-->[\s\S]*?<!--page-meta:end-->/, () => meta)
-    .replace('<!--page-summary-->', () => pageSummary(entry, route));
+    .replace('<div id="root">', () => '<div id="root" data-prerendered-path="' + escape(pathname) + '">')
+    .replace('<!--page-content-->', () => markup);
 }
 
 const localFiles = new Set(uploadedPaths(site));
@@ -94,12 +70,24 @@ for (const file of localFiles) {
   await access(join(dist, file.slice(1)));
 }
 const pages = publicRoutes(site);
-for (const [route, entry] of pages) {
-  const dir = join(dist, route.slice(1));
-  await mkdir(dir, {recursive: true});
-  await writeFile(join(dir, 'index.html'), htmlFor(entry, route));
+process.env.NODE_ENV ||= 'production';
+const renderer = await createServer({
+  mode: 'production', configLoader: 'runner', appType: 'custom',
+  optimizeDeps: {noDiscovery:true},
+  ssr: {resolve: {externalConditions:['node', 'module-sync']}},
+  server: {middlewareMode:true, hmr:false, watch:null}
+});
+try {
+  const {renderPage} = await renderer.ssrLoadModule('/src/prerender.jsx');
+  for (const [route, entry] of pages) {
+    const dir = join(dist, route.slice(1));
+    await mkdir(dir, {recursive:true});
+    await writeFile(join(dir, 'index.html'), htmlFor(entry, route, renderPage));
+  }
+  await writeFile(join(dist, '404.html'), htmlFor(null, '/404.html', renderPage));
+} finally {
+  await renderer.close();
 }
-await writeFile(join(dist, '404.html'), htmlFor(null, '/404.html'));
 await mkdir(join(dist, 'studio'), {recursive: true});
 await copyFile(join(dist, 'studio.html'), join(dist, 'studio', 'index.html'));
 await unlink(join(dist, 'studio.html'));

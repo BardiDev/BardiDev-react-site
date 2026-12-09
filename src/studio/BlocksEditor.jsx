@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { sectionKeys } from '../../shared/site-model.js';
 import { Field, ImageField, LocalField, SelectField, selectOptions, useEditor } from './fields.jsx';
-import { makeImage } from './media.js';
+import { makeImage, newId } from './media.js';
 
 const types = ['heading','text','image','video','link','section'];
 const sectionLabel = (name, copy) => copy['section' + name[0].toUpperCase() + name.slice(1)];
@@ -11,7 +11,7 @@ function newBlock(type) {
     video: {title: {}, youtube: '', aparat: ''}, link: {link: {label: {}, url: ''}},
     section: {section: 'featured'}
   };
-  return {id: crypto.randomUUID(), type, width: 'full', align: 'start', ...fields[type]};
+  return {id: newId(), type, width: 'full', align: 'start', ...fields[type]};
 }
 
 function BlockFields({ block, change }) {

@@ -53,7 +53,7 @@
       },
       "title": {
         "en": "Creating worlds,",
-        "fa": "ساخت جهان‌ها،1"
+        "fa": "ساخت جهان‌ها،"
       },
       "accent": {
         "en": "assets & experiences.",
@@ -302,13 +302,13 @@
         "fa": "حمایت"
       },
       "title": {
-        "en": "Support independent work.",
-        "fa": "حمایت از کار مستقل."
+        "en": "Support this rock.",
+        "fa": "از این سنگ حمایت بکن."
       },
       "accent": {},
       "description": {
         "en": "If my work has been useful to you, you can support future projects here.",
-        "fa": "اگر کارهایم برایت مفید بوده، از اینجا می‌توانی از پروژه‌های بعدی حمایت کنی."
+        "fa": "اگر کارهایم به کارت آمده، می‌توانی از پروژه‌های بعدی حمایت کنی."
       },
       "cover": null,
       "align": "start",
@@ -2108,7 +2108,33 @@
     "links": []
   },
   "support": {
-    "wallets": [],
-    "links": []
+    "wallets": [
+      {
+        "label": {
+          "en": "Ethereum",
+          "fa": "اتریوم"
+        },
+        "network": "Ethereum Mainnet",
+        "address": "demo:ethereum-placeholder"
+      },
+      {
+        "label": {
+          "en": "BNB Chain",
+          "fa": "بی‌ان‌بی چین"
+        },
+        "network": "BNB Smart Chain",
+        "address": "demo:bnb-placeholder"
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "en": "Support page",
+          "fa": "صفحهٔ حمایت"
+        },
+        "url": "https://example.com/#support-demo",
+        "iconId": ""
+      }
+    ]
   }
 }
