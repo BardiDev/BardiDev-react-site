@@ -11,3 +11,4 @@ worker/wrangler.jsonc
 .DS_Store
 .vscode/
 server/data/*.jsonl
+vite-dev.log
