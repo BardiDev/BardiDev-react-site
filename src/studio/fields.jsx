@@ -55,9 +55,9 @@ export function UploadField({ kind, ready, path, label: customLabel }) {
   </Field>;
 }
 
-export function ImageField({ value, change, optional = false, label }) {
+export function ImageField({ value, change, optional = false, label, ratios = ['16:9','1:1'] }) {
   const { copy, resolveAsset } = useEditor();
-  if (!value) return <button className="button button-secondary" type="button" onClick={() => change(() => makeImage())}>{copy.add} {label || copy.cover}</button>;
+  if (!value) return <button className="button button-secondary" type="button" onClick={() => change(() => ({...makeImage(), ratio:ratios[0]}))}>{copy.add} {label || copy.cover}</button>;
   const patch = fields => change(current => ({...current, ...fields}));
   return <div className="editor-group image-field">
     {value.src && imagePath(value.src) && <img className="editor-thumb" alt="" src={resolveAsset(value.src)} referrerPolicy="no-referrer" />}
@@ -68,7 +68,7 @@ export function ImageField({ value, change, optional = false, label }) {
     <Field label={copy.imageUrl}><input dir="ltr" type="text" value={value.src} onChange={event => patch({src:event.target.value})} /></Field>
     <LocalField label={copy.alt} value={value.alt} change={alt => patch({alt})} />
     <div className="editor-row">
-      <SelectField label={copy.ratio} value={value.ratio} dir="ltr" options={selectOptions(['16:9','1:1'],copy)} change={ratio => patch({ratio})} />
+      <SelectField label={copy.ratio} value={value.ratio} dir="ltr" options={selectOptions(ratios,copy)} change={ratio => patch({ratio})} />
       <SelectField label={copy.fit} value={value.fit} options={[{value:'contain',label:copy.contain},{value:'cover',label:copy.coverFit}]} change={fit => patch({fit})} />
       {value.fit === 'cover' && <SelectField label={copy.focus} value={value.focus} options={selectOptions(['top','center','bottom'],copy)} change={focus => patch({focus})} />}
     </div>
@@ -79,7 +79,7 @@ export function ImageField({ value, change, optional = false, label }) {
 export function LinkRows({ items, change, store = false }) {
   const { copy, site, local } = useEditor();
   const icons = (site.toolCatalog || []).filter(tool => tool.kind === 'social');
-  const options = [{value:'', label:copy.noLinkIcon}, ...icons.map(tool => ({value:tool.id, label:local(tool.name) || tool.id}))];
+  const options = [{value:'', label:store ? copy.autoPlatformIcon : copy.noLinkIcon}, ...icons.map(tool => ({value:tool.id, label:local(tool.name) || tool.id}))];
   const edit = (index, fields) => change(items.map((link, position) => position === index ? {...link, ...fields} : link));
   return <div className="editor-rows">
     {items.map((link, index) => <div className="editor-group" key={index}>
@@ -88,7 +88,7 @@ export function LinkRows({ items, change, store = false }) {
       {store && <SelectField label={copy.linkAction} value={link.action || 'view'}
         options={storeActions.map(value => ({value,label:copy['link_' + value]}))}
         change={action => edit(index, {action})} />}
-      {(icons.length > 0 || link.iconId) && <SelectField label={copy.linkIcon} value={link.iconId || ''}
+      {(store || icons.length > 0 || link.iconId) && <SelectField label={copy.linkIcon} value={link.iconId || ''}
         options={options} change={iconId => edit(index, {iconId})} />}
       <button className="editor-text danger-text" type="button" onClick={() => change(items.filter((_, position) => position !== index))}>{copy.delete}</button>
     </div>)}

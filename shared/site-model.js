@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { sitePalettes } from './appearance.js';
+import { gameLimits, gameMetadataFields, gameStatuses, gameTargetEntry, requirementFields } from './game-details.js';
 import { entryRoute, pageRoutes, storeKinds } from './routes.js';
 import { downloadPath, httpsUrl, imagePath, projectRatios, resumeDocumentPath, toolIconPath, uploadPathPattern, videoId } from './urls.js';
 
@@ -30,13 +32,27 @@ const blockBase = {
   width: z.enum(['full', 'half', 'narrow']),
   align: position
 };
-const videoLink = provider => bounded(800).refine(value => !value || Boolean(videoId(value, provider)), 'Enter a supported video URL.');
+const videoLink = bounded(800).refine(value => !value || Boolean(videoId(value)), 'Enter a YouTube video URL.');
+// Drop the retired provider from old snapshots without breaking their other content.
+const hasLegacyVideo = item => item && typeof item === 'object' && Object.hasOwn(item, 'aparat');
+function removeRetiredProvider({aparat, ...video}) {
+  return video;
+}
+function migrateVideoBlocks(items) {
+  if (!Array.isArray(items)) return items;
+  return items.filter(item => !(item?.type === 'video' && hasLegacyVideo(item) && !item.youtube && item.aparat))
+    .map(item => item?.type === 'video' && hasLegacyVideo(item) ? removeRetiredProvider(item) : item);
+}
+function migratePortfolioVideo(item) {
+  if (!hasLegacyVideo(item)) return item;
+  const hero = removeRetiredProvider(item);
+  return item.type === 'video' && !item.youtube && item.aparat ? {...hero, type:'image'} : hero;
+}
 const block = z.discriminatedUnion('type', [
   z.strictObject({...blockBase, type: z.literal('heading'), text: translatedTitle}),
   z.strictObject({...blockBase, type: z.literal('text'), text: localized(8000)}),
   z.strictObject({...blockBase, type: z.literal('image'), image, caption: localized(300)}),
-  z.strictObject({...blockBase, type: z.literal('video'), title: localized(180), youtube: videoLink('youtube'), aparat: videoLink('aparat')})
-    .refine(value => Boolean(value.youtube || value.aparat), 'Add at least one video URL.'),
+  z.strictObject({...blockBase, type: z.literal('video'), title: localized(180), youtube: videoLink.refine(Boolean, 'Add a YouTube video URL.')}),
   z.strictObject({...blockBase, type: z.literal('link'), link}),
   z.strictObject({...blockBase, type: z.literal('section'), section: z.enum(sectionKeys)})
 ]);
@@ -48,18 +64,60 @@ const layout = {
   cover: image.nullable(),
   align: position,
   titlePosition: z.enum(['above', 'below', 'overlay']),
-  blocks: z.array(block).max(50).refine(values => new Set(values.map(value => value.id)).size === values.length, 'Block IDs must be unique.')
+  blocks: z.preprocess(migrateVideoBlocks, z.array(block).max(50)
+    .refine(values => new Set(values.map(value => value.id)).size === values.length, 'Block IDs must be unique.'))
 };
 const entry = {...layout, slug, published: z.boolean()};
 const classification = {
   tools: z.array(bounded(75)).max(18).default([]),
   tags: z.record(localeId, z.array(bounded(60).min(1)).max(20)).default({})
 };
+const optionalDate = z.union([z.literal(''), z.iso.date()]).default('');
+const specs = z.strictObject(Object.fromEntries(requirementFields.map(field => [
+  field, localized(field === 'notes' ? 1000 : 240).optional()
+])));
+const uniqueGameItems = (schema, limit) => z.array(schema).max(limit).refine(
+  items => new Set(items.map(item => item.id)).size === items.length, 'IDs must be unique.'
+);
+const gameMedia = z.discriminatedUnion('type', [
+  z.strictObject({id:slug, type:z.literal('image'), image, caption:localized(300).optional()}),
+  z.strictObject({
+    id:slug, type:z.literal('video'), title:localized(180), poster:image.nullable().optional(),
+    youtube:videoLink.refine(Boolean, 'Add a YouTube video URL.')
+  })
+]);
+const gameDetails = z.strictObject({
+  enabled: z.boolean().optional(),
+  status: z.enum(gameStatuses),
+  platforms: localized(200).default({}),
+  genres: localized(180).default({}),
+  releaseDate: optionalDate,
+  engine:z.union([z.literal(''), slug]).optional(),
+  metadata:z.strictObject(Object.fromEntries(gameMetadataFields.map(key => [
+    key, localized(500).optional()
+  ]))).optional(),
+  media:uniqueGameItems(gameMedia, gameLimits.media).optional(),
+  version: bounded(40).default(''),
+  requirements: uniqueGameItems(z.strictObject({
+    id: slug,
+    platform: translatedTitle,
+    minimum: specs.default({}),
+    recommended: specs.default({})
+  }), gameLimits.requirements).default([]),
+  updates: uniqueGameItems(z.strictObject({
+    id: slug,
+    date: optionalDate,
+    version: bounded(40).default(''),
+    title: translatedTitle,
+    notes: localized(2500).default({})
+  }), gameLimits.updates).default([])
+});
+
 const project = z.strictObject({
   ...entry, ...classification,
-  category: slug, featured: z.boolean(), sample: z.boolean(), year: bounded(25)
+  category: slug, featured: z.boolean(), portfolioFeatured: z.boolean().optional(), gameDetails: gameDetails.optional(), sample: z.boolean(), year: bounded(25)
 });
-const category = z.strictObject({...entry, ...classification});
+const category = z.strictObject({...entry, ...classification, galleryLayout: z.enum(['slides','grid']).optional(), practice: localized(2000).default({})});
 export const toolKinds = ['software', 'skill', 'language', 'social'];
 const software = z.strictObject({
   id: slug,
@@ -76,6 +134,7 @@ const storeLink = link.extend({action: z.enum(storeActions).default('view')});
 const resource = z.strictObject({
   ...libraryEntry,
   kind: z.enum(storeKinds).default('tool'),
+  gameDetails: gameDetails.optional(),
   sample: z.boolean().default(false),
   links: z.array(storeLink).max(8).default([]),
   download: bounded(1200).refine(value => !value || downloadPath(value), 'Use HTTPS or upload a ZIP file.'),
@@ -87,6 +146,62 @@ const gamesPage = page.default(() => ({
   description:{en:'Find my games and their platform pages here.', fa:'بازی‌ها و لینک صفحهٔ آن‌ها در پلتفرم‌های مختلف اینجا قرار می‌گیرند.'},
   emptyText:{en:'Coming soon', fa:'به‌زودی'}, eyebrow:{}, accent:{}, align:'start', titlePosition:'above', cover:null, blocks:[]
 }));
+const pages = z.strictObject(Object.fromEntries(pageKeys.map(key => [
+  key, key === 'games' ? gamesPage : key === 'projects' ? page.optional() : page
+]))).transform(value => ({...value, projects:value.projects ?? structuredClone(value.work)}));
+
+export const storyLimits = {chapters:24, games:36};
+
+export function emptyStory() {
+  return {chapters:[], games:[]};
+}
+
+export function emptyPortfolio() {
+  return {game:{title:{}, description:{}, cover:null, url:''}, about:{title:{}, description:{}}};
+}
+
+function storyList(schema, limit) {
+  return z.array(schema).max(limit)
+    .refine(items => new Set(items.map(item => item.id)).size === items.length, 'Story item IDs must be unique.');
+}
+
+const story = z.strictObject({
+  contact: z.strictObject({
+    visible: z.boolean().optional(),
+    title: localized(160).optional(),
+    description: localized(500).optional(),
+    layout: z.enum(['split', 'stacked']).optional(),
+    showDescription: z.boolean().optional(),
+    showEmail: z.boolean().optional(),
+    showSupport: z.boolean().optional(),
+    showSocial: z.boolean().optional()
+  }).optional(),
+  gamesPlacement: z.union([z.literal('start'), z.literal('end'), z.string().max(81).regex(/^after:[a-z0-9]+(?:-[a-z0-9]+)*$/)]).optional(),
+  chapters: storyList(z.strictObject({
+    id:slug, period:localized(100), title:translatedTitle, text:localized(4000), image:image.nullable()
+  }), storyLimits.chapters),
+  games: storyList(z.strictObject({
+    id:slug, title:translatedTitle, image:image.extend({ratio:z.enum([...projectRatios, '2:3'])}).nullable()
+  }), storyLimits.games)
+}).default(emptyStory);
+
+const portfolioText = {title:localized(180), description:localized(2000)};
+const portfolio = z.strictObject({
+  hero: z.preprocess(migratePortfolioVideo, z.strictObject({
+    type: z.enum(['image','video']), layout: z.enum(['split','screen']),
+    youtube: videoLink
+  }).refine(item => item.type !== 'video' || Boolean(item.youtube), {
+    path:['youtube'], message:'Add a YouTube video URL.'
+  })).optional(),
+  game: z.strictObject({
+    ...portfolioText,
+    cover:image.nullable(),
+    target: z.strictObject({group: z.enum(['resources', 'projects']), slug}).optional(),
+    url:bounded(1200).refine(value => !value || Boolean(httpsUrl(value)), 'Enter an HTTPS URL.')
+  }),
+  about: z.strictObject(portfolioText)
+}).default(emptyPortfolio);
+
 const locale = z.strictObject({id: localeId, label: bounded(50).min(1), dir: z.enum(['ltr', 'rtl'])});
 const wallet = z.strictObject({
   label: translatedTitle,
@@ -117,13 +232,19 @@ const resume = z.strictObject({
 
 const rawSiteSchema = z.strictObject({
   schemaVersion: z.literal(1),
+  appearance:z.strictObject({
+    palette:z.enum(sitePalettes).optional(),
+    sky:z.boolean().optional()
+  }).optional(),
   languages: z.array(locale).min(1).max(12),
   defaultLanguage: localeId,
   translations: z.record(localeId, z.record(z.string().regex(/^[a-z][a-zA-Z0-9]{1,50}$/), bounded(600))),
   profile: z.strictObject({
     name: bounded(80).min(1), role: translatedTitle, links: z.array(link).max(16), resume
   }),
-  pages: z.strictObject(Object.fromEntries(pageKeys.map(key => [key, key === 'games' ? gamesPage : page]))),
+  pages,
+  story,
+  portfolio,
   toolCatalog: z.array(software).max(120)
     .refine(items => new Set(items.map(item => item.id)).size === items.length, 'Software IDs must be unique.').default([]),
   categories: z.array(category).max(80),
@@ -158,7 +279,7 @@ export const siteSchema = rawSiteSchema.superRefine((site, ctx) => {
     if (!parent || (item.published && !parent.published)) {
       issue(ctx, ['projects', index, 'category'], 'A published project needs a published category.');
     }
-    if (item.slug === 'category') issue(ctx, ['projects', index, 'slug'], 'This address is reserved.');
+    if (item.slug === 'category' || item.slug === 'projects') issue(ctx, ['projects', index, 'slug'], 'This address is reserved.');
   }
 });
 
@@ -173,6 +294,11 @@ export const publishedSiteSchema = siteSchema.refine(
 export function toPublishedSite(draft) {
   const site = {...draft};
   for (const key of collectionKeys) site[key] = draft[key].filter(item => item.published);
+  const target = site.portfolio?.game.target;
+  if (target && !gameTargetEntry(site, target)) {
+    const {target: _discard, ...game} = site.portfolio.game;
+    site.portfolio = {...site.portfolio, game};
+  }
   if (!draft.profile.resume?.published) site.profile = {...draft.profile, resume:emptyResume()};
   return publishedSiteSchema.parse(site);
 }
@@ -184,10 +310,15 @@ export function uploadedPaths(site) {
   };
   for (const tool of site.toolCatalog || []) add(tool.icon);
   add(site.profile.resume?.document);
+  add(site.portfolio?.game.cover?.src);
+  for (const item of [...(site.story?.chapters || []), ...(site.story?.games || [])]) add(item.image?.src);
   const entries = [...Object.values(site.pages), ...collectionKeys.flatMap(key => site[key])];
   for (const entry of entries) {
     add(entry.cover?.src);
     add(entry.download);
+    for (const item of entry.gameDetails?.media || []) {
+      add(item.type === 'image' ? item.image?.src : item.poster?.src);
+    }
     for (const block of entry.blocks) {
       if (block.type === 'image') add(block.image.src);
     }

@@ -1,5 +1,5 @@
 export const pageRoutes = {
-  home: '/', work: '/work/', journal: '/journal/', store: '/store/', games: '/store/games/',
+  home: '/', work: '/work/', projects: '/work/projects/', journal: '/journal/', store: '/store/', games: '/store/games/',
   about: '/about/', contact: '/contact/', support: '/support/'
 };
 

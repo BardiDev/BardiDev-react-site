@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { publishedSiteSchema, publicRoutes, toPublishedSite, uploadedPaths } from '../shared/site-model.js';
 import { avatarPath, imagePath, localDownload, resumeDocumentPath, videoEmbed, videoPage } from '../shared/urls.js';
+import { gameTargetRoute, isGameEntry } from '../shared/game-details.js';
 import { portfolioMatches, portfolioTools } from '../shared/portfolio.js';
 import { makeEntry, publishPayload, restoreModel } from '../src/studio/model.js';
 
@@ -15,7 +16,7 @@ test('published routes include directly addressable categories and projects with
   assert.equal(paths.get('/work/field-scanner/').cover.ratio, '1:1');
   assert.ok(paths.has('/about/') && paths.has('/support/') && paths.has('/journal/'));
   assert.equal(paths.get('/').cover.src, avatarPath);
-  assert.equal(paths.get('/journal/').eyebrow.fa, 'مقالات');
+  assert.equal(paths.get('/journal/').eyebrow.fa, 'محتوا');
 });
 
 test('drafts and unused uploads stay on the editing device', () => {
@@ -66,14 +67,64 @@ test('a published project requires a published category and a valid route', () =
   data.categories[0].published = true;
   data.projects[0].slug = 'category';
   assert.throws(() => toPublishedSite(data), /reserved/);
+  data.projects[0].slug = 'projects';
+  assert.throws(() => toPublishedSite(data), /reserved/);
 });
 
-test('video embeds use the selected supported platform and canonical URLs', () => {
-  assert.equal(videoEmbed('https://youtu.be/dQw4w9WgXcQ', 'youtube'),
+test('older content keeps its portfolio copy when the projects index is added', () => {
+  const old = structuredClone(site);
+  delete old.story;
+  delete old.portfolio;
+  delete old.pages.projects;
+  const migrated = publishedSiteSchema.parse(old);
+  assert.deepEqual(migrated.story, {chapters:[], games:[]});
+  assert.equal(migrated.portfolio.game.url, '');
+  assert.deepEqual(migrated.pages.projects, migrated.pages.work);
+  assert.notEqual(migrated.pages.projects, migrated.pages.work);
+  assert.equal(publicRoutes(migrated).get('/work/projects/'), migrated.pages.projects);
+});
+
+test('publishing keeps narrative images and rejects duplicate chapter IDs', () => {
+  const draft = publishedSiteSchema.parse(site);
+  const paths = [
+    '/uploads/018d1234-1234-4123-8123-123456789abc.webp',
+    '/uploads/018d1234-1234-4123-8123-123456789abd.webp',
+    '/uploads/018d1234-1234-4123-8123-123456789abe.webp'
+  ];
+  const [chapter, game, portfolio] = paths.map(src => ({...draft.projects[0].cover, src}));
+  const first = {id:'first', period:{en:'2014'}, title:{en:'First chapter'}, text:{}, image:chapter};
+  draft.story = {chapters:[first], games:[{id:'game', title:{en:'Game'}, image:game}]};
+  draft.portfolio.game.cover = portfolio;
+  const assets = Object.fromEntries(paths.map(path => [path, {path, data:'test-data'}]));
+  assert.deepEqual(publishPayload({site:draft, revision:'revision', assets}).assets.map(item => item.path), paths);
+  draft.story.chapters.push(first);
+  assert.equal(publishedSiteSchema.safeParse(draft).success, false);
+});
+
+test('video embeds accept YouTube and preserve canonical links for direct playback', () => {
+  assert.equal(videoEmbed('https://youtu.be/dQw4w9WgXcQ'),
     'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0');
-  assert.equal(videoEmbed('https://www.aparat.com/v/k2F1e', 'aparat'),
-    'https://www.aparat.com/video/video/embed/videohash/k2F1e/vt/frame');
-  assert.equal(videoEmbed('https://example.org/video/k2F1e', 'aparat'), '');
+  assert.equal(videoPage('https://www.youtube.com/shorts/dQw4w9WgXcQ'),
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  assert.equal(videoEmbed('https://www.aparat.com/v/k2F1e'), '');
+  assert.equal(videoEmbed('https://youtube.com.example.org/video/dQw4w9WgXcQ'), '');
+});
+
+test('older mixed-provider content retains playable YouTube videos and its other content', () => {
+  const draft = structuredClone(site);
+  const oldLink = 'https://www.aparat.com/v/k2F1e';
+  const base = {type:'video', align:'start', width:'full', title:{en:'Demo'}, aparat:oldLink};
+  const youtube = 'https://youtu.be/dQw4w9WgXcQ';
+  draft.projects[0].blocks.push({...base, id:'mixed-fixture', youtube}, {...base, id:'old-fixture', youtube:''});
+  draft.portfolio.hero = {type:'video', layout:'screen', youtube:'', aparat:oldLink};
+  const saved = publishedSiteSchema.parse(draft);
+  assert.deepEqual(saved.projects[0].blocks.at(-1), {
+    type:'video', align:'start', width:'full', title:{en:'Demo'}, id:'mixed-fixture', youtube
+  });
+  assert.equal(saved.projects[0].blocks.length, draft.projects[0].blocks.length - 1);
+  assert.deepEqual(saved.portfolio.hero, {type:'image', layout:'screen', youtube:''});
+  draft.projects[0].blocks.push({type:'video', align:'start', width:'full', title:{}, id:'new-fixture', youtube:''});
+  assert.equal(publishedSiteSchema.safeParse(draft).success, false);
 });
 
 test('portfolio search matches translated tools, exact tags and Persian keyboard variants', () => {
@@ -158,7 +209,7 @@ test('a refreshed local editor adds new samples and icons alongside existing edi
   edited.articles.push(draftArticle);
   const restored = restoreModel({site, revision:'local'}, {site:edited, baseline, revision:'local', assets:{}});
   assert.equal(restored.site.pages.home.title.en, 'My unreleased heading');
-  assert.equal(restored.site.pages.journal.eyebrow.fa, 'مقالات');
+  assert.equal(restored.site.pages.journal.eyebrow.fa, 'محتوا');
   assert.ok(restored.site.articles.includes(draftArticle));
   assert.equal(restored.site.projects.length, edited.projects.length);
   assert.equal(restored.site.resources.length, site.resources.length);
@@ -196,9 +247,80 @@ test('the seeded portfolio links, homepage order and playable demo addresses are
   assert.ok(checked.profile.links.some(link => link.iconId === 'x' && link.url === 'https://x.com/BardiDev'));
   assert.ok(!checked.profile.links.some(link => link.iconId === 'linkedin'));
   const videos = [...checked.articles,...checked.projects].flatMap(entry => entry.blocks.filter(block => block.type === 'video'));
-  assert.ok(videos.filter(block => videoPage(block.youtube, 'youtube')).length >= 2);
-  assert.ok(videos.filter(block => videoPage(block.aparat, 'aparat')).length >= 2);
-  assert.equal(checked.resources.filter(item => item.kind === 'game').length, 0);
+  assert.ok(videos.length >= 2 && videos.every(block => videoPage(block.youtube)));
+  assert.equal(checked.resources.filter(item => item.kind === 'game' && !item.sample).length, 0);
+});
+
+test('game layouts round-trip system requirements, release dates and update notes', () => {
+  const draft = structuredClone(site);
+  const project = draft.projects[0];
+  project.gameDetails = {
+    status:'early-access',
+    platforms:{en:'Windows', fa:'ویندوز'},
+    genres:{en:'Adventure'},
+    releaseDate:'2026-09-10',
+    version:'0.3.2',
+    requirements:[{
+      id:'windows',
+      platform:{en:'Windows'},
+      minimum:{os:{en:'Windows 11'}, storage:{en:'10 GB'}},
+      recommended:{ram:{en:'16 GB'}}
+    }],
+    updates:[{
+      id:'patch-1',
+      date:'2026-10-12',
+      title:{en:'Camera patch'},
+      notes:{en:'Improved camera controls.'},
+      version:'0.3.2'
+    }]
+  };
+  const expected = structuredClone(project.gameDetails);
+  const published = publishPayload({site:draft, assets:{}, revision:'test'}).site;
+  const entry = publicRoutes(published).get('/work/' + project.slug + '/');
+  assert.deepEqual(entry.gameDetails, expected);
+  assert.equal(isGameEntry(entry, 'projects'), true);
+  project.gameDetails.enabled = false;
+  assert.equal(isGameEntry(toPublishedSite(draft).projects[0], 'projects'), false);
+  assert.equal(toPublishedSite(draft).projects[0].gameDetails.version, '0.3.2');
+  project.gameDetails.releaseDate = '2026-02-31';
+  assert.equal(publishedSiteSchema.safeParse(draft).success, false);
+});
+
+test('game gallery keeps its order and tracks new image and poster uploads', () => {
+  const draft = structuredClone(site);
+  const game = draft.resources.find(item => item.kind === 'game');
+  const screenshot = '/uploads/e5a60ec0-b216-4e31-8bd2-1c9445407c2d.webp';
+  const poster = '/uploads/9f2ba1e1-9af0-42dd-8c76-5eb16ee4906b.jpg';
+  game.gameDetails.engine = 'godot';
+  game.gameDetails.metadata = {developer:{en:'BardiDev'}, features:{en:'Test feature'}};
+  game.gameDetails.media = [
+    {id:'trailer', type:'video', title:{en:'Test trailer'}, youtube:'https://youtu.be/M7lc1UVf-VE', poster:{...game.cover, src:poster}},
+    {id:'screenshot', type:'image', image:{...game.cover, src:screenshot}, caption:{en:'Test screenshot'}}
+  ];
+  const output = toPublishedSite(draft);
+  const checked = output.resources.find(item => item.slug === game.slug).gameDetails;
+  assert.equal(checked.engine, 'godot');
+  assert.deepEqual(checked.metadata, game.gameDetails.metadata);
+  assert.deepEqual(checked.media, game.gameDetails.media);
+  const files = uploadedPaths(output);
+  assert.ok(files.has(screenshot));
+  assert.ok(files.has(poster));
+  game.gameDetails.media[0].youtube = 'https://example.com/invalid-trailer';
+  assert.equal(publishedSiteSchema.safeParse(draft).success, false);
+});
+
+test('the game card can target a published game or project', () => {
+  const draft = structuredClone(site);
+  const game = draft.resources.find(entry => entry.slug === draft.portfolio.game.target.slug && entry.kind === 'game');
+  assert.ok(game?.published && game.sample);
+  assert.equal(gameTargetRoute(draft, draft.portfolio.game.target), '/store/games/' + game.slug + '/');
+  game.published = false;
+  assert.equal(gameTargetRoute(draft, draft.portfolio.game.target), undefined);
+  assert.equal(toPublishedSite(draft).portfolio.game.target, undefined);
+  const project = draft.projects[0];
+  draft.portfolio.game.target = {group:'projects', slug:project.slug};
+  const published = toPublishedSite(draft);
+  assert.equal(gameTargetRoute(published, published.portfolio.game.target), '/work/' + project.slug + '/');
 });
 
 test('an unrelated Git update preserves edits only while the published content matches', () => {

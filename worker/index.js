@@ -77,19 +77,16 @@ export function createWorker(fetcher = fetch) {
     let cors = {};
     try {
       const site = siteSettings(request, env);
-      if (pathname === '/api/video-source' || pathname === '/api/contact') {
+      if (pathname === '/api/contact') {
         cors = publicHeaders(request, site);
         if (method === 'OPTIONS') {
           allowOrigin(request, site.origin);
           return new Response(null, {status: 204, headers: {
-            ...cors, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+            ...cors, 'Access-Control-Allow-Methods': 'POST, OPTIONS',
             'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600'
           }});
         }
-        if (pathname === '/api/video-source' && method === 'GET') {
-          return json({source: request.cf?.country === 'IR' ? 'aparat' : 'youtube'}, 200, cors);
-        }
-        if (pathname === '/api/contact' && method === 'POST') {
+        if (method === 'POST') {
           return withHeaders(await sendContact(request, env, site, fetcher), cors);
         }
         throw new HttpError(405, 'methodDenied');

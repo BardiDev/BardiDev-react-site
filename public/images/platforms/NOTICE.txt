@@ -1,0 +1,1 @@
+Platform marks are sourced from Simple Icons (https://github.com/simple-icons/simple-icons/tree/develop/icons), with a single-color fill for the site theme. Marks identify the linked storefronts and belong to their respective owners.

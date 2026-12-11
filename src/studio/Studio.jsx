@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import initialSite from '../../content/site.json';
-import { collectionKeys, emptyResume, pageKeys } from '../../shared/site-model.js';
+import { collectionKeys, emptyPortfolio, emptyResume, emptyStory, pageKeys } from '../../shared/site-model.js';
 import { localText } from '../../shared/localization.js';
 import { apiOrigin, assetUrl, basePath, siteUrl } from '../runtime.js';
 import { withTimeout } from '../with-timeout.js';
@@ -8,6 +8,7 @@ import Monogram from '../components/Monogram.jsx';
 import { studioCopy } from './copy.js';
 import { loadDraft, previousDraftKey, saveDraft } from './drafts.js';
 import { EditorContext } from './fields.jsx';
+import AppearanceSettings from './AppearanceSettings.jsx';
 import { EntryEditor } from './EntryEditor.jsx';
 import { CatalogSettings } from './PortfolioEditor.jsx';
 import { commitAcknowledged, createKeys, currentModel, makeEntry, publishPayload, restoreModel } from './model.js';
@@ -15,10 +16,12 @@ import { prepareFile } from './media.js';
 import Preview from './Preview.jsx';
 import StudioGuide from './Guide.jsx';
 import ResumeSettings from './ResumeSettings.jsx';
+import { PortfolioSettings, StorySettings } from './StorySettings.jsx';
 import { ContactSettings, LanguageSettings, PageTextSettings, ProfileSettings, SupportSettings } from './Settings.jsx';
 
 const localMode = import.meta.env.DEV && ['127.0.0.1','localhost','[::1]'].includes(location.hostname);
 const pageSelection = {group:'pages', key:'home'};
+const pageEntry = (pages, key) => pages[key] ?? (key === 'projects' ? pages.work : undefined);
 
 async function adminRequest(path, options = {}) {
   return withTimeout(25000, async signal => {
@@ -50,7 +53,7 @@ function EditorNavigation({ site, selection, choose, busy, copy, title }) {
       onClick={() => setExpanded(value => !value)} disabled={busy}>{copy.sections}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button>
     <nav id="editor-sections" className={expanded ? 'is-open' : undefined} aria-label={copy.pages}>
       <p>{copy.pages}</p>
-      {pageKeys.map(key => label('pages',key,copy[key]))}
+      {pageKeys.map(key => label('pages',key,key === 'projects' ? copy.projectsPage : copy[key]))}
       <p>{copy.collections}</p>
       {collectionKeys.map(group => <div className="editor-nav-collection" key={group}>
         <button type="button" disabled={busy} className={'editor-nav-button' + (selection.group === group ? ' selected' : '')}
@@ -62,7 +65,7 @@ function EditorNavigation({ site, selection, choose, busy, copy, title }) {
         </div>}
       </div>)}
       <p>{copy.settings}</p>
-      {['profile','catalog','languages'].map(key => label('settings',key,copy[key]))}
+      {['appearance','profile','catalog','languages'].map(key => label('settings',key,copy[key]))}
     </nav>
   </aside>;
 }
@@ -112,8 +115,10 @@ function Workspace({ snapshot, setSnapshot, locale, setLocale, copy, setCopyLang
   const title = value => localText(value, language.id, site.defaultLanguage);
   const selectedCollection = collectionKeys.includes(selection.group);
   const selectedPage = selection.group === 'pages' ? selection.key : '';
-  const entry = selection.group === 'pages' ? site.pages[selection.key]
+  const entry = selection.group === 'pages' ? pageEntry(site.pages,selection.key)
     : selectedCollection ? site[selection.group][selection.key] : null;
+  const appearance = selection.group === 'settings' && selection.key === 'appearance';
+  const previewEntry = appearance ? site.pages.home : entry;
   const conflict = !localMode && (model.revision !== snapshot.revision || status === 'conflict');
   const disabled = Boolean(busy);
   const guide = selection.group === 'guide';
@@ -134,13 +139,17 @@ function Workspace({ snapshot, setSnapshot, locale, setLocale, copy, setCopyLang
     const {group, key: selectedKey} = selection;
     changeSite(current => {
       if (group === 'pages') {
-        return {...current, pages:{...current.pages,[selectedKey]:update(current.pages[selectedKey])}};
+        return {...current, pages:{...current.pages,[selectedKey]:update(pageEntry(current.pages,selectedKey))}};
       }
       const old = current[group][selectedKey];
       const updated = update(old);
       const result = {...current,[group]:current[group].map((item,index) => index === selectedKey ? updated : item)};
       if (group === 'categories' && old.slug !== updated.slug && !current.categories.some((item,index) => index !== selectedKey && item.slug === old.slug)) {
         result.projects = current.projects.map(item => item.category === old.slug ? {...item,category:updated.slug} : item);
+      }
+      const target = current.portfolio?.game.target;
+      if (target?.group === group && target.slug === old.slug && old.slug !== updated.slug) {
+        result.portfolio = {...current.portfolio, game:{...current.portfolio.game, target:{group, slug:updated.slug}}};
       }
       return result;
     }, staged);
@@ -165,7 +174,14 @@ function Workspace({ snapshot, setSnapshot, locale, setLocale, copy, setCopyLang
       return;
     }
     if (!window.confirm(copy.confirmDelete)) return;
-    changeSite(current => ({...current,[group]:current[group].filter((_item, position) => position !== index)}));
+    changeSite(current => {
+      const result = {...current, [group]:current[group].filter((_item, position) => position !== index)};
+      const target = current.portfolio?.game.target;
+      if (target?.group === group && target.slug === current[group][index].slug) {
+        result.portfolio = {...current.portfolio, game:{...current.portfolio.game, target:undefined}};
+      }
+      return result;
+    });
     choose({group,key:site[group].length <= 1 ? null : Math.min(index, site[group].length - 2)});
   }
 
@@ -302,41 +318,51 @@ function Workspace({ snapshot, setSnapshot, locale, setLocale, copy, setCopyLang
           {status === 'signInRequired' && <a href="/auth/login" className="inline-link">{copy.login}</a>}
           {details.length > 0 && <ul dir="ltr">{details.map((item, index) => <li key={index}>{item.path} — {item.message}</li>)}</ul>}
         </div>}
-        {entry && <div className="editor-mobile-tabs">
+        {previewEntry && <div className="editor-mobile-tabs">
           <button type="button" className="button button-secondary" aria-pressed={!showPreview} onClick={() => setShowPreview(false)}>{copy.edit}</button>
           <button type="button" className="button button-secondary" aria-pressed={showPreview} onClick={() => setShowPreview(true)}>{copy.preview}</button>
         </div>}
-        {guide ? <StudioGuide language={copyLanguage} /> : <div className={'editor-workbench' + (!entry ? ' no-preview' : '') + (showPreview ? ' preview-mobile' : '')}>
+        {guide ? <StudioGuide language={copyLanguage} /> : <div className={'editor-workbench' + (!previewEntry ? ' no-preview' : '') + (showPreview ? ' preview-mobile' : '')}>
           <fieldset disabled={disabled} className="editor-form">
             {entry && <>
-              {(selectedPage === 'home' || selectedPage === 'work') && <section className="editor-section editor-stack editor-featured">
+              {['home','work','projects'].includes(selectedPage) && <section className="editor-section editor-stack editor-featured">
                 <h2>{copy.featuredPanel}</h2>
                 <p className="editor-hint">{copy[selectedPage === 'home' ? 'featuredHomeHint' : 'featuredWorkHint']}</p>
                 <button type="button" className="button button-secondary" onClick={() => {
-                  const firstFeatured = site.projects.findIndex(project => project.published && project.featured);
+                  const firstFeatured = site.projects.findIndex(project => project.published &&
+                    (selectedPage === 'work' ? project.portfolioFeatured ?? project.featured : project.featured));
                   choose({group:'projects', key:site.projects.length ? Math.max(0, firstFeatured) : null});
                 }}>{copy.editFeaturedProjects} <span aria-hidden="true">↗</span></button>
               </section>}
+              {selectedPage === 'work' && <PortfolioSettings value={site.portfolio}
+                change={(update, asset) => changeSite(current => ({...current,
+                  portfolio:update(current.portfolio || emptyPortfolio())}), asset)} />}
               {selectedPage === 'contact' && <ContactSettings value={site.contact}
                 change={contact => changeSite(current => ({...current, contact}))}
                 onProfile={() => choose({group:'settings', key:'profile'})} />}
-              {(selectedPage === 'home' || selectedPage === 'contact') && <PageTextSettings page={selectedPage} change={changeSite} />}
-              {selectedPage === 'about' && <ResumeSettings value={site.profile.resume}
-                change={(update, asset) => changeSite(current => ({...current, profile:{...current.profile,
-                  resume:update(current.profile.resume || emptyResume())}}), asset)} />}
+              {['home','work','contact'].includes(selectedPage) && <PageTextSettings page={selectedPage} change={changeSite} />}
+              {selectedPage === 'about' && <>
+                <StorySettings value={site.story} change={(update, asset) => changeSite(current => ({...current,
+                  story:update(current.story || emptyStory())}), asset)} />
+                <ResumeSettings value={site.profile.resume}
+                  change={(update, asset) => changeSite(current => ({...current, profile:{...current.profile,
+                    resume:update(current.profile.resume || emptyResume())}}), asset)} />
+              </>}
               <EntryEditor key={selection.group + ':' + selection.key} group={selection.group} entry={entry} edit={editEntry} contact={selectedPage === 'contact'} />
               {selectedPage === 'support' && <SupportSettings value={site.support}
                 change={support => changeSite(current => ({...current, support}))} />}
               {selectedCollection && <button type="button" onClick={removeEntry} className="editor-text danger-text">{copy.delete}</button>}
             </>}
+            {appearance && <AppearanceSettings value={site.appearance}
+              change={settings => changeSite(current => ({...current, appearance:{...current.appearance, ...settings}}))} />}
             {selection.group === 'settings' && selection.key === 'profile' && <ProfileSettings value={site.profile}
               change={profile => changeSite(current => ({...current, profile}))} />}
             {selection.group === 'settings' && selection.key === 'catalog' && <CatalogSettings update={changeSite} />}
             {selection.group === 'settings' && selection.key === 'languages' && <LanguageSettings change={changeSite} onAdded={setLocale} />}
             {!entry && selectedCollection && <p className="content-notice">{copy.chooseEntry}</p>}
           </fieldset>
-          {entry && <Preview entry={entry} group={selection.group} page={selectedPage}
-            publicBase={snapshot.publicBase} />}
+          {previewEntry && <Preview entry={previewEntry} group={appearance ? 'pages' : selection.group}
+            page={appearance ? 'home' : selectedPage} publicBase={snapshot.publicBase} />}
         </div>}
       </main>
     </div>

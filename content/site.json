@@ -36,6 +36,14 @@
         },
         "url": "https://x.com/BardiDev",
         "iconId": "x"
+      },
+      {
+        "label": {
+          "en": "ArtStation",
+          "fa": "آرت‌استیشن"
+        },
+        "url": "https://www.artstation.com/",
+        "iconId": "artstation"
       }
     ],
     "resume": {
@@ -60,8 +68,8 @@
         "fa": "دارایی‌ها و تجربه‌ها."
       },
       "description": {
-        "en": "I design levels and environments, build 3D assets, and develop art workflows for games.",
-        "fa": "برای بازی‌ها مرحله و محیط طراحی می‌کنم، دارایی‌های سه‌بعدی می‌سازم و روی فرایندهای فنی تولید هنر کار می‌کنم."
+        "en": "I build game levels, 3D assets and the tools behind them. My favorite bit is the moment a room makes you curious about the door at the end.",
+        "fa": "برای بازی‌ها مرحله، دارایی سه‌بعدی و ابزار می‌سازم. بخش محبوبم اون لحظه‌ایه که یه اتاق کنجکاوت می‌کنه ببینی پشت درِ آخرش چه خبره."
       },
       "cover": {
         "src": "/images/avatar.png",
@@ -127,13 +135,16 @@
         "fa": "پورتفولیو"
       },
       "title": {
-        "en": "A closer look at the work.",
-        "fa": "نگاهی نزدیک‌تر به کارها."
+        "en": "I build places",
+        "fa": "جاهایی می‌سازم"
       },
-      "accent": {},
+      "accent": {
+        "en": "worth getting lost in.",
+        "fa": "که دلت بخواد توشون گم بشی."
+      },
       "description": {
-        "en": "Projects, experiments and production breakdowns, organized by discipline.",
-        "fa": "پروژه‌ها، تجربه‌ها و روند تولید در دسته‌های کاری مختلف."
+        "en": "Here’s what I do. I know, it’s a lot. Make yourself a coffee and take your time.",
+        "fa": "این هم کارهایی که انجام می‌دم. می‌دونم زیاده. برای خودت قهوه درست کن و با حوصله بگرد."
       },
       "cover": null,
       "align": "start",
@@ -146,12 +157,12 @@
     },
     "journal": {
       "eyebrow": {
-        "en": "Journal",
-        "fa": "مقالات"
+        "en": "Content",
+        "fa": "محتوا"
       },
       "title": {
-        "en": "Journal & breakdowns",
-        "fa": "مقالات و بررسی پروژه‌ها"
+        "en": "Journals & Content",
+        "fa": "ژورنال‌ها و محتوا"
       },
       "accent": {},
       "description": {
@@ -215,20 +226,20 @@
     },
     "about": {
       "eyebrow": {
-        "en": "About Bardi",
-        "fa": "دربارهٔ باردی"
+        "en": "My Story",
+        "fa": "داستان من"
       },
       "title": {
-        "en": "Art meets",
-        "fa": "از هنر تا"
+        "en": "I’m Bardi.",
+        "fa": "من بردی‌ام."
       },
       "accent": {
-        "en": "implementation.",
-        "fa": "پیاده‌سازی."
+        "en": "That means rock.",
+        "fa": "یعنی سنگ."
       },
       "description": {
-        "en": "I’m a game art generalist, technical artist, level designer and environment artist.",
-        "fa": "هنرمند جنرالیست و هنرمند فنی در بازی‌سازی هستم و در طراحی مرحله و هنر محیط کار می‌کنم."
+        "en": "Bardi means rock in Lori. I make games and 3D art. Here’s how a kid who wanted to see what was around the next corner ended up building the corners.",
+        "fa": "بردی به لری یعنی سنگ. بازی و هنر سه‌بعدی می‌سازم. این داستانِ بچه‌ایه که دلش می‌خواست بدونه پشت پیچ بعدی چی هست و آخرش افتاد به ساختن خودِ پیچ‌ها."
       },
       "cover": {
         "src": "/images/avatar.png",
@@ -242,38 +253,7 @@
       },
       "align": "start",
       "titlePosition": "above",
-      "blocks": [
-        {
-          "id": "about-work",
-          "width": "narrow",
-          "align": "start",
-          "type": "text",
-          "text": {
-            "en": "From visual development to implementation, I shape ideas into purposeful experiences.",
-            "fa": "از توسعهٔ بصری تا پیاده‌سازی، ایده‌ها را به تجربه‌هایی روشن و هدفمند تبدیل می‌کنم."
-          }
-        },
-        {
-          "id": "about-focus",
-          "width": "narrow",
-          "align": "start",
-          "type": "heading",
-          "text": {
-            "en": "What I work on",
-            "fa": "روی چه چیزهایی کار می‌کنم"
-          }
-        },
-        {
-          "id": "about-focus-text",
-          "width": "narrow",
-          "align": "start",
-          "type": "text",
-          "text": {
-            "en": "My work spans level layouts, environment art, props, and the technical steps that get an asset into a game engine.",
-            "fa": "از طراحی مسیر و فضای مرحله تا ساخت پراپ و دارایی محیطی کار می‌کنم. بخش فنی کارم شامل آماده‌سازی مدل، متریال و وارد کردن دارایی به موتور بازی است."
-          }
-        }
-      ],
+      "blocks": [],
       "emptyText": {}
     },
     "contact": {
@@ -282,13 +262,13 @@
         "fa": "ارتباط"
       },
       "title": {
-        "en": "Let’s talk.",
-        "fa": "با هم در تماس باشیم."
+        "en": "Write to me about anything.",
+        "fa": "هرچی دوست داشتی برام بنویس."
       },
       "accent": {},
       "description": {
-        "en": "Get in touch about game projects, collaboration, or work opportunities.",
-        "fa": "برای همکاری در پروژه‌های بازی‌سازی، فرصت کاری یا پرسش دربارهٔ نمونه‌کارها برایم پیام بفرست."
+        "en": "Got an idea, a question about a project, or a game you think I should play? My inbox is open.",
+        "fa": "ایده‌ای داری، دربارهٔ یه پروژه سؤالی داری یا یه بازی سراغ داری که باید امتحانش کنم؟ برام بنویس."
       },
       "cover": null,
       "align": "start",
@@ -326,6 +306,29 @@
         }
       ],
       "emptyText": {}
+    },
+    "projects": {
+      "eyebrow": {
+        "en": "Portfolio",
+        "fa": "پورتفولیو"
+      },
+      "title": {
+        "en": "Find a project.",
+        "fa": "پروژه‌ها رو ورق بزن."
+      },
+      "accent": {},
+      "description": {
+        "en": "Finished work, experiments and production breakdowns. Pick a discipline or search for a particular tool, topic or project.",
+        "fa": "کارهای تمام‌شده، تجربه‌ها و جزئیات ساخت رو اینجا گذاشتم. یه حوزه انتخاب کن یا دنبال اسم پروژه، ابزار یا موضوع بگرد."
+      },
+      "cover": null,
+      "align": "start",
+      "titlePosition": "above",
+      "blocks": [],
+      "emptyText": {
+        "en": "Work in this category will appear here.",
+        "fa": "نمونه‌کارهای این دسته به‌زودی اینجا قرار می‌گیرند."
+      }
     }
   },
   "toolCatalog": [
@@ -516,7 +519,7 @@
         "en": "Toon Boom Harmony",
         "fa": "تون بوم هارمونی"
       },
-      "icon": "/images/tools/toon-boom-harmony.png"
+      "icon": "/images/tools/harmony-app.png"
     },
     {
       "id": "csharp",
@@ -647,8 +650,14 @@
       "titlePosition": "above",
       "blocks": [],
       "slug": "environment",
+      "practice": {
+        "en": "I start with a greybox and walk it at player speed. If the next turn only makes sense from the editor camera, the space still needs work.",
+        "fa": "اول با چند حجم ساده مسیر رو می‌سازم و با سرعت بازیکن توش راه می‌رم. اگه پیچ بعدی فقط از دوربینِ ادیتور معلوم باشه، هنوز کار داره."
+      },
       "published": true,
       "tools": [
+        "unreal-engine",
+        "blender",
         "level-design",
         "environment-art"
       ],
@@ -693,8 +702,16 @@
       "titlePosition": "above",
       "blocks": [],
       "slug": "rendering",
+      "practice": {
+        "en": "I pick one thing I want your eye to find. Then I move the lights, take one away and see whether you still look there first.",
+        "fa": "اول تصمیم می‌گیرم چشمت کجا مکث کنه. بعد نورها رو جابه‌جا می‌کنم، یکی رو خاموش می‌کنم و می‌بینم هنوز همون‌جا رو نگاه می‌کنی یا نه."
+      },
       "published": true,
-      "tools": [],
+      "tools": [
+        "maya",
+        "v-ray",
+        "arnold"
+      ],
       "tags": {
         "en": [
           "Rendering",
@@ -736,8 +753,15 @@
       "titlePosition": "above",
       "blocks": [],
       "slug": "props",
+      "practice": {
+        "en": "I like props that tell you who used them. A worn handle can say a lot, provided the silhouette still reads from the other side of the room.",
+        "fa": "دوست دارم از روی یک وسیله بشه حدس زد دست کی بوده. ساییدگیِ دسته حرفی برای گفتن داره، به شرطی که از اون سر اتاق هم بشه خود وسیله رو شناخت."
+      },
       "published": true,
       "tools": [
+        "maya",
+        "blender",
+        "substance-3d-painter",
         "3d-modeling"
       ],
       "tags": {
@@ -781,6 +805,10 @@
       "titlePosition": "above",
       "blocks": [],
       "slug": "texturing",
+      "practice": {
+        "en": "I look at where hands, rain and friction would leave marks. A material starts to feel real when the wear lands in the right places.",
+        "fa": "نگاه می‌کنم ببینم دست، بارون و اصطکاک کجا رد می‌ذارن. جنس یک سطح وقتی باورپذیر می‌شه که کهنگی‌اش جای درستی نشسته باشه."
+      },
       "published": true,
       "tools": [
         "substance-3d-painter",
@@ -827,8 +855,16 @@
       "titlePosition": "above",
       "blocks": [],
       "slug": "characters",
+      "practice": {
+        "en": "I start with a silhouette, then try a few awkward poses. A nice sculpt is one thing. A shoulder that still looks like a shoulder when the arm goes up is another.",
+        "fa": "از سیلوئت شروع می‌کنم و بعد چند ژست بدقلق رو امتحان می‌کنم. شونه‌ای که با بالا رفتن دست هنوز شبیه شونه بمونه، خودش بخش مهمی از کاره."
+      },
       "published": true,
-      "tools": [],
+      "tools": [
+        "zbrush",
+        "maya",
+        "marvelous-designer"
+      ],
       "tags": {
         "en": [
           "Character Art",
@@ -870,11 +906,16 @@
       "titlePosition": "above",
       "blocks": [],
       "slug": "technical",
+      "practice": {
+        "en": "When I repeat the same five clicks for the third time, I start thinking about a tool. The first test is whether it makes tomorrow’s work easier.",
+        "fa": "وقتی برای بار سوم همون پنج کلیک رو تکرار می‌کنم، به ساختن یه ابزار فکر می‌کنم. اولین تستش هم اینه که کار فردام رو راحت‌تر می‌کنه یا نه."
+      },
       "published": true,
       "tools": [
-        "technical-art",
+        "godot",
+        "gdscript",
         "csharp",
-        "gdscript"
+        "technical-art"
       ],
       "tags": {
         "en": [
@@ -917,8 +958,16 @@
       "titlePosition": "above",
       "blocks": [],
       "slug": "two-d",
+      "practice": {
+        "en": "I split the drawing into pieces that can move without losing their shape. A small tilt of the head often tells me more about a rig than a big gesture.",
+        "fa": "طرح رو به تکه‌هایی تقسیم می‌کنم که موقع حرکت فرم‌شون رو حفظ کنن. گاهی یک کج شدن کوچیکِ سر، ایراد ریگ رو بهتر از یک حرکت بزرگ نشون می‌ده."
+      },
       "published": true,
-      "tools": [],
+      "tools": [
+        "illustrator",
+        "moho",
+        "toon-boom-harmony"
+      ],
       "tags": {
         "en": [
           "2D Vector",
@@ -997,8 +1046,8 @@
             "focus": "center"
           },
           "caption": {
-            "en": "Sample image. Replace it with a render or a breakdown from your project.",
-            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+            "en": "The arch frames the route through the ravine.",
+            "fa": "قاب طاق، مسیر عبور از دره را نشان می‌دهد."
           }
         }
       ],
@@ -1024,7 +1073,8 @@
       "category": "environment",
       "featured": true,
       "sample": true,
-      "year": ""
+      "year": "",
+      "portfolioFeatured": true
     },
     {
       "eyebrow": {
@@ -1089,8 +1139,8 @@
             "focus": "center"
           },
           "caption": {
-            "en": "Sample image. Replace it with a render or a breakdown from your project.",
-            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+            "en": "A shaft of daylight breaks the symmetry of the room.",
+            "fa": "یک پرتو نور، تقارن اتاق را به هم می‌زند."
           }
         },
         {
@@ -1102,8 +1152,7 @@
             "en": "Player test · Blender 2.83 features",
             "fa": "آزمون پخش · ویژگی‌های بلندر ۲٫۸۳"
           },
-          "youtube": "https://www.youtube.com/watch?v=YbL-rJv3BpI",
-          "aparat": "https://www.aparat.com/v/4D3Mg"
+          "youtube": "https://www.youtube.com/watch?v=YbL-rJv3BpI"
         },
         {
           "id": "rendering-demo-credit",
@@ -1111,8 +1160,8 @@
           "align": "start",
           "type": "text",
           "text": {
-            "en": "Sample reference video. The YouTube feature showcase comes from Blender and the Aparat copy is shared by Tutline.",
-            "fa": "این ویدئو برای امتحان پخش‌کننده است. نسخهٔ یوتیوب از کانال Blender و نسخهٔ آپارات از توت‌لاین است."
+            "en": "Reference video from Blender’s official channel.",
+            "fa": "ویدئوی مرجع از کانال رسمی Blender."
           }
         }
       ],
@@ -1138,7 +1187,8 @@
       "category": "rendering",
       "featured": true,
       "sample": true,
-      "year": ""
+      "year": "",
+      "portfolioFeatured": true
     },
     {
       "eyebrow": {
@@ -1203,8 +1253,8 @@
             "focus": "center"
           },
           "caption": {
-            "en": "Sample image. Replace it with a render or a breakdown from your project.",
-            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+            "en": "A side view of the scanner and its worn grip.",
+            "fa": "نمای جانبی اسکنر و دستهٔ ساییده‌اش."
           }
         }
       ],
@@ -1230,7 +1280,8 @@
       "category": "props",
       "featured": true,
       "sample": true,
-      "year": ""
+      "year": "",
+      "portfolioFeatured": true
     },
     {
       "eyebrow": {
@@ -1295,8 +1346,8 @@
             "focus": "center"
           },
           "caption": {
-            "en": "Sample image. Replace it with a render or a breakdown from your project.",
-            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+            "en": "A material and lighting study in warm and cool tones.",
+            "fa": "مطالعهٔ متریال و نور با رنگ‌های گرم و سرد."
           }
         }
       ],
@@ -1322,7 +1373,8 @@
       "category": "texturing",
       "featured": false,
       "sample": true,
-      "year": ""
+      "year": "",
+      "portfolioFeatured": true
     },
     {
       "eyebrow": {
@@ -1387,8 +1439,8 @@
             "focus": "center"
           },
           "caption": {
-            "en": "Sample image. Replace it with a render or a breakdown from your project.",
-            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+            "en": "The cheek and brow catch the light before the rest of the face.",
+            "fa": "نور پیش از بقیهٔ صورت، روی گونه و ابرو می‌افتد."
           }
         }
       ],
@@ -1414,7 +1466,8 @@
       "category": "characters",
       "featured": false,
       "sample": true,
-      "year": ""
+      "year": "",
+      "portfolioFeatured": true
     },
     {
       "eyebrow": {
@@ -1479,8 +1532,8 @@
             "focus": "center"
           },
           "caption": {
-            "en": "Sample image. Replace it with a render or a breakdown from your project.",
-            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+            "en": "A field tool at rest.",
+            "fa": "ابزاری صحرایی، پیش از استفاده."
           }
         }
       ],
@@ -1506,7 +1559,8 @@
       "category": "technical",
       "featured": false,
       "sample": true,
-      "year": ""
+      "year": "",
+      "portfolioFeatured": true
     },
     {
       "eyebrow": {
@@ -1571,8 +1625,8 @@
             "focus": "center"
           },
           "caption": {
-            "en": "Sample image. Replace it with a render or a breakdown from your project.",
-            "fa": "تصویر نمونه. آن را با رندر یا جزئیات پروژهٔ خودت جایگزین کن."
+            "en": "A profile study of the character’s outline.",
+            "fa": "مطالعهٔ خط دور کاراکتر در نمای نیم‌رخ."
           }
         }
       ],
@@ -1598,7 +1652,8 @@
       "category": "two-d",
       "featured": false,
       "sample": true,
-      "year": ""
+      "year": "",
+      "portfolioFeatured": true
     }
   ],
   "articles": [
@@ -1655,8 +1710,7 @@
             "en": "Player test · Getting around Blender",
             "fa": "آزمون پخش · آشنایی با محیط بلندر"
           },
-          "youtube": "https://www.youtube.com/watch?v=8XyIYRW_2xk",
-          "aparat": "https://www.aparat.com/v/25j4C"
+          "youtube": "https://www.youtube.com/watch?v=8XyIYRW_2xk"
         },
         {
           "id": "scene-credit",
@@ -1664,8 +1718,8 @@
           "align": "start",
           "type": "text",
           "text": {
-            "en": "The YouTube reference is from Blender Fundamentals. The Persian Aparat introduction is from the Tutline series by Morteza Tahmasebi.",
-            "fa": "ویدئوی یوتیوب از مجموعهٔ Blender Fundamentals است. برای آپارات از معرفی فارسی توت‌لاین، با آموزش مرتضی طهماسبی، استفاده شده است."
+            "en": "Reference video from the Blender Fundamentals series.",
+            "fa": "ویدئوی مرجع از مجموعهٔ Blender Fundamentals."
           }
         },
         {
@@ -1769,8 +1823,7 @@
             "en": "Spring · open movie by Blender Studio",
             "fa": "Spring · فیلم کوتاه از Blender Studio"
           },
-          "youtube": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
-          "aparat": ""
+          "youtube": "https://www.youtube.com/watch?v=WhWc3b3KhnY"
         },
         {
           "id": "route-film-note",
@@ -2101,6 +2154,105 @@
       ],
       "download": "",
       "version": ""
+    },
+    {
+      "slug": "on-the-other-side-of-the-bridge",
+      "published": true,
+      "kind": "game",
+      "featured": true,
+      "sample": true,
+      "title": {
+        "en": "On the other side of the bridge",
+        "fa": "آن سوی پل"
+      },
+      "eyebrow": {
+        "en": "Game concept",
+        "fa": "طرح بازی"
+      },
+      "accent": {},
+      "description": {
+        "en": "There’s a bridge and a path that disappears behind the rocks. I’m working on giving you a good reason to cross.",
+        "fa": "یه پل هست و یه مسیر که پشت صخره‌ها گم می‌شه. دارم روی این کار می‌کنم که دلیل خوبی برای رد شدن از پل داشته باشی."
+      },
+      "cover": {
+        "src": "/images/demo/basalt-pass.svg",
+        "alt": {
+          "en": "Concept illustration of an arched bridge above a winding river at dusk",
+          "fa": "طرح مفهومی پل قوسی بر فراز رودخانه‌ای پرپیچ‌وخم در غروب"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "align": "start",
+      "titlePosition": "above",
+      "tools": [],
+      "tags": {},
+      "topic": {},
+      "links": [],
+      "download": "",
+      "version": "",
+      "gameDetails": {
+        "status": "development",
+        "genres": {
+          "en": "Exploration · Adventure",
+          "fa": "اکتشافی · ماجراجویی"
+        },
+        "updates": [
+          {
+            "id": "first-look",
+            "date": "2026-12-11",
+            "version": "",
+            "title": {
+              "en": "First look at the concept",
+              "fa": "نگاهی به طرح اولیه"
+            },
+            "notes": {
+              "en": "The concept art sets the scene. The playable build and system requirements will go here once they’re ready.",
+              "fa": "تصویر مفهومی حال‌وهوای بازی رو نشان می‌ده. نسخهٔ قابل بازی و سیستم موردنیاز، وقتی آماده شدند همین‌جا قرار می‌گیرند."
+            }
+          }
+        ],
+        "engine": "godot",
+        "metadata": {
+          "developer": {
+            "en": "BardiDev",
+            "fa": "BardiDev"
+          }
+        },
+        "media": [
+          {
+            "id": "bridge-environment-study",
+            "type": "image",
+            "image": {
+              "src": "/images/demo/environment.jpg",
+              "alt": {
+                "en": "Bridge spanning a rocky gorge above a waterfall",
+                "fa": "پل سنگی بر فراز دره و آبشار"
+              },
+              "ratio": "16:9",
+              "fit": "cover",
+              "focus": "center"
+            },
+            "caption": {
+              "en": "Environment study for the sample listing.",
+              "fa": "مطالعهٔ محیط برای این صفحهٔ نمونه."
+            }
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "bridge-concept-note",
+          "type": "text",
+          "align": "start",
+          "width": "full",
+          "text": {
+            "en": "This concept starts with a single crossing. I’m using it to explore what an environment can tell you before anyone says a word.",
+            "fa": "این ایده با رد شدن از یک پل شروع می‌شه. می‌خوام ببینم یه محیط، قبل از اینکه کسی توش حرف بزنه، چقدر داستان برای گفتن داره."
+          }
+        }
+      ]
     }
   ],
   "contact": {
@@ -2136,5 +2288,279 @@
         "iconId": ""
       }
     ]
+  },
+  "portfolio": {
+    "game": {
+      "title": {
+        "en": "On the other side of the bridge",
+        "fa": "آن سوی پل"
+      },
+      "description": {
+        "en": "There’s a bridge and a path that disappears behind the rocks. I’m working on giving you a good reason to cross.",
+        "fa": "یه پل هست و یه مسیر که پشت صخره‌ها گم می‌شه. دارم روی این کار می‌کنم که دلیل خوبی برای رد شدن از پل داشته باشی."
+      },
+      "cover": {
+        "src": "/images/demo/basalt-pass.svg",
+        "alt": {
+          "en": "Concept illustration of an arched bridge above a winding river at dusk",
+          "fa": "طرح مفهومی پل قوسی بر فراز رودخانه‌ای پرپیچ‌وخم در غروب"
+        },
+        "ratio": "16:9",
+        "fit": "cover",
+        "focus": "center"
+      },
+      "url": "",
+      "target": {
+        "group": "resources",
+        "slug": "on-the-other-side-of-the-bridge"
+      }
+    },
+    "about": {
+      "title": {
+        "en": "A bit about me",
+        "fa": "یه کم دربارهٔ خودم"
+      },
+      "description": {
+        "en": "I’m Bardi, a game developer and 3D artist. I spend most of my time building environments and figuring out what a place can say before anyone in it speaks.",
+        "fa": "من بردی‌ام، بازی‌ساز و هنرمند سه‌بعدی. بیشتر وقتم صرف ساختن محیط‌ها می‌شه و اینکه بفهمم یه فضا، قبل از اینکه کسی توش حرف بزنه، خودش چی برای گفتن داره."
+      }
+    }
+  },
+  "story": {
+    "chapters": [
+      {
+        "id": "childhood",
+        "period": {
+          "en": "2000",
+          "fa": "2000"
+        },
+        "title": {
+          "en": "When I was a little rock",
+          "fa": "وقتی یه سنگ کوچولو بودم"
+        },
+        "text": {
+          "en": "My favorite part of a game was usually the bit I wasn’t supposed to be looking at. I’d leave the main path just to see what was around a corner. These days, putting something there is part of my job.",
+          "fa": "توی بازی‌ها بیشتر از همه، جاهایی رو دوست داشتم که کسی نگفته بود برم ببینم. از مسیر اصلی می‌زدم بیرون، فقط برای اینکه بفهمم پشت یه پیچ چه خبره. حالا گذاشتن یه چیز اون پشت، بخشی از کارمه."
+        },
+        "image": {
+          "src": "/images/story/little-space-rock.jpg",
+          "alt": {
+            "en": "A little basalt pebble on a moonlit ridge",
+            "fa": "سنگ بازالتی کوچکی روی خاکِ ماه‌مانند"
+          },
+          "ratio": "16:9",
+          "fit": "cover",
+          "focus": "center"
+        }
+      },
+      {
+        "id": "learning",
+        "period": {
+          "en": "2015",
+          "fa": "2015"
+        },
+        "title": {
+          "en": "A scene, one piece at a time",
+          "fa": "یه صحنه، تکه‌تکه"
+        },
+        "text": {
+          "en": "With Maya, Blender and Substance 3D Painter, I can spend an afternoon on one prop. In a level, that same prop has a job. It can hint at who was here or help you find the way out. That’s the part I keep coming back for.",
+          "fa": "با Maya، Blender و Substance 3D Painter می‌شه یه بعدازظهر کامل رو پای یه پراپ گذاشت. همون پراپ توی مرحله یه کاری داره. شاید بگه قبلاً کی اینجا بوده یا کمک کنه راه خروج رو پیدا کنی. اون بخشه که منو دوباره برمی‌گردونه سرِ کار."
+        },
+        "image": {
+          "src": "/images/story/cairn.jpg",
+          "alt": {
+            "en": "Stones stacked into a trail marker",
+            "fa": "سنگ‌های روی هم در مسیر کوهستانی"
+          },
+          "ratio": "16:9",
+          "fit": "cover",
+          "focus": "center"
+        }
+      },
+      {
+        "id": "now",
+        "period": {
+          "en": "2026",
+          "fa": "2026"
+        },
+        "title": {
+          "en": "Making places you can play",
+          "fa": "ساختن جاهایی که بشه توشون بازی کرد"
+        },
+        "text": {
+          "en": "Most days I’m building environments, designing levels or working through some technical problem between the two. I use Unreal Blueprints and Godot’s GDScript to get ideas on their feet. Then I walk through the scene and see what actually works.",
+          "fa": "این روزها بیشتر محیط می‌سازم، مرحله طراحی می‌کنم یا دارم یه مشکل فنی بین همین دوتا رو حل می‌کنم. با Blueprintهای Unreal و GDScript توی Godot ایده‌ها رو قابل بازی می‌کنم. بعد خودم توی صحنه راه می‌رم تا ببینم چی واقعاً جواب می‌ده."
+        },
+        "image": {
+          "src": "/images/story/basalt.jpg",
+          "alt": {
+            "en": "Basalt columns at the Giant’s Causeway",
+            "fa": "ستون‌های بازالتی در ساحل ایرلند شمالی"
+          },
+          "ratio": "16:9",
+          "fit": "cover",
+          "focus": "center"
+        }
+      },
+      {
+        "id": "next",
+        "period": {
+          "en": "Future...",
+          "fa": "آینده..."
+        },
+        "title": {
+          "en": "Future...",
+          "fa": "آینده..."
+        },
+        "text": {},
+        "image": {
+          "src": "/images/story/damavand-dawn.jpg",
+          "alt": {
+            "en": "Snowy Mount Damavand in the Alborz at dawn",
+            "fa": "قلهٔ برفی دماوند در سپیده‌دم"
+          },
+          "ratio": "16:9",
+          "fit": "cover",
+          "focus": "center"
+        }
+      }
+    ],
+    "games": [
+      {
+        "id": "half-life",
+        "title": {
+          "en": "The Half-Life Series"
+        },
+        "image": null
+      },
+      {
+        "id": "witcher-3",
+        "title": {
+          "en": "The Witcher 3"
+        },
+        "image": null
+      },
+      {
+        "id": "brothers",
+        "title": {
+          "en": "Brothers: A Tale of Two Sons"
+        },
+        "image": null
+      },
+      {
+        "id": "heavy-rain",
+        "title": {
+          "en": "Heavy Rain"
+        },
+        "image": null
+      },
+      {
+        "id": "metal-gear-solid-3",
+        "title": {
+          "en": "Metal Gear Solid 3: Snake Eater"
+        },
+        "image": null
+      },
+      {
+        "id": "metal-gear-solid-4",
+        "title": {
+          "en": "Metal Gear Solid 4: Guns of the Patriots"
+        },
+        "image": null
+      },
+      {
+        "id": "ocarina-of-time",
+        "title": {
+          "en": "The Legend of Zelda: Ocarina of Time"
+        },
+        "image": null
+      },
+      {
+        "id": "tears-of-the-kingdom",
+        "title": {
+          "en": "The Legend of Zelda: Tears of the Kingdom"
+        },
+        "image": null
+      },
+      {
+        "id": "baldurs-gate-3",
+        "title": {
+          "en": "Baldur's Gate 3"
+        },
+        "image": null
+      },
+      {
+        "id": "final-fantasy-vii",
+        "title": {
+          "en": "Final Fantasy VII (Original)"
+        },
+        "image": null
+      },
+      {
+        "id": "san-andreas",
+        "title": {
+          "en": "GTA: San Andreas"
+        },
+        "image": null
+      },
+      {
+        "id": "disco-elysium",
+        "title": {
+          "en": "Disco Elysium"
+        },
+        "image": null
+      },
+      {
+        "id": "dave-the-diver",
+        "title": {
+          "en": "Dave the Diver"
+        },
+        "image": null
+      },
+      {
+        "id": "alan-wake-2",
+        "title": {
+          "en": "Alan Wake 2"
+        },
+        "image": null
+      },
+      {
+        "id": "little-nightmares",
+        "title": {
+          "en": "Little Nightmares"
+        },
+        "image": null
+      },
+      {
+        "id": "inside",
+        "title": {
+          "en": "INSIDE"
+        },
+        "image": null
+      },
+      {
+        "id": "god-of-war",
+        "title": {
+          "en": "God of War"
+        },
+        "image": null
+      },
+      {
+        "id": "space-marine-2",
+        "title": {
+          "en": "Warhammer 40,000: Space Marine 2"
+        },
+        "image": null
+      },
+      {
+        "id": "stormwreck",
+        "title": {
+          "en": "Dungeons & Dragons Starter Set: Dragons of Stormwreck Isle"
+        },
+        "image": null
+      }
+    ],
+    "gamesPlacement": "after:childhood"
   }
 }

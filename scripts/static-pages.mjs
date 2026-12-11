@@ -1,9 +1,11 @@
+import { platformLogos } from '../shared/store-platforms.js';
 import { access, copyFile, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createServer, loadEnv } from 'vite';
 import { contentFile, publicRoutes, publishedSiteSchema, uploadedPaths } from '../shared/site-model.js';
 import { localText } from '../shared/localization.js';
-import { builtInDownloads, builtInToolIcon, httpsUrl } from '../shared/urls.js';
+import { optimizedImageFiles } from '../shared/optimized-images.js';
+import { builtInDownloads, builtInImages, builtInToolIcon, httpsUrl } from '../shared/urls.js';
 
 const env = loadEnv('production', process.cwd(), 'VITE_');
 const dist = process.env.BARDIDEV_OUT_DIR || 'dist';
@@ -18,7 +20,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'", "img-src 'self' https: data:",
   "connect-src 'self'" + apiSource,
-  'frame-src https://www.youtube-nocookie.com https://www.aparat.com https://player.aparat.com https://challenges.cloudflare.com',
+  'frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com',
   "object-src 'none'", "base-uri 'none'", "form-action 'self'"
 ].join('; ');
 if (siteUrl && (siteUrl.protocol !== 'https:' || siteUrl.username || siteUrl.password ||
@@ -59,7 +61,7 @@ function htmlFor(entry, route, renderPage) {
     .replace('<!--page-content-->', () => markup);
 }
 
-const localFiles = new Set(uploadedPaths(site));
+const localFiles = new Set([...builtInImages, ...optimizedImageFiles, ...uploadedPaths(site), ...platformLogos]);
 for (const tool of site.toolCatalog) {
   if (builtInToolIcon.test(tool.icon)) localFiles.add(tool.icon);
 }
@@ -73,6 +75,7 @@ const pages = publicRoutes(site);
 process.env.NODE_ENV ||= 'production';
 const renderer = await createServer({
   mode: 'production', configLoader: 'runner', appType: 'custom',
+  cacheDir: 'node_modules/.cache/bardidev-ssr-build',
   optimizeDeps: {noDiscovery:true},
   ssr: {resolve: {externalConditions:['node', 'module-sync']}},
   server: {middlewareMode:true, hmr:false, watch:null}

@@ -26,7 +26,8 @@ export function ContactSettings({ value, change, onProfile }) {
 }
 
 const pageTextFields = {
-  home: ['contactPitch', 'workTogether', 'getInTouch'],
+  home: ['homeContactPitch', 'homeContactMessage'],
+  work: ['contactPitch', 'workTogether'],
   contact: ['contactEmailTitle', 'contactEmailHint', 'emailFallback', 'social']
 };
 
@@ -48,12 +49,19 @@ function InterfaceLabels({ fields, change }) {
   </Field>);
 }
 
+const pageTextLabels = {
+  home: ['homeInvitationLabels', 'homeInvitationHint'],
+  work: ['collaborationLabels', 'collaborationHint'],
+  contact: ['contactLabels', 'contactLabelsHint']
+};
+
 export function PageTextSettings({ page, change }) {
   const { copy } = useEditor();
+  const [label, hint] = pageTextLabels[page];
   return <details className="editor-section">
-    <summary>{copy[page === 'home' ? 'collaborationLabels' : 'contactLabels']}</summary>
+    <summary>{copy[label]}</summary>
     <div className="editor-stack">
-      <p className="editor-hint">{copy[page === 'home' ? 'collaborationHint' : 'contactLabelsHint']}</p>
+      <p className="editor-hint">{copy[hint]}</p>
       <InterfaceLabels fields={pageTextFields[page]} change={change} />
     </div>
   </details>;
@@ -88,23 +96,36 @@ export function SupportSettings({ value, change }) {
   </section>;
 }
 
+const languagePresets = [
+  {id:'ja', label:'日本語', dir:'ltr'},
+  {id:'fr', label:'Français', dir:'ltr'},
+  {id:'es', label:'Español', dir:'ltr'},
+  {id:'ar', label:'العربية', dir:'rtl'},
+  {id:'de', label:'Deutsch', dir:'ltr'},
+  {id:'he', label:'עברית', dir:'rtl'}
+];
+
 export function LanguageSettings({ change, onAdded }) {
-  const { copy, site } = useEditor();
+  const { copy, site, locale } = useEditor();
   const [newCode, setNewCode] = useState('');
   const [newLabel, setNewLabel] = useState('');
   const [newDir, setNewDir] = useState('ltr');
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
   const options = site.languages.map(item => ({value:item.id, label:item.label}));
+  const search = query.trim().toLocaleLowerCase();
+  const fields = Object.keys(en).filter(key => !search ||
+    [key, en[key], fa[key]].some(value => value?.toLocaleLowerCase().includes(search)));
+
   function editLocale(id, patch) {
     change(current => ({...current, languages:current.languages.map(item => item.id === id ? {...item, ...patch} : item)}));
   }
-  function add() {
-    const id = newCode.trim().toLowerCase();
-    if (!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/.test(id) || !newLabel.trim() || options.some(item => item.value === id) || options.length >= 12) {
+  function add({id, label, dir}) {
+    if (!/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/.test(id) || !label || options.some(item => item.value === id) || options.length >= 12) {
       setError(copy.invalidLocale);
       return;
     }
-    change(current => ({...current, languages:[...current.languages, {id,label:newLabel.trim(),dir:newDir}]}));
+    change(current => ({...current, languages:[...current.languages, {id,label,dir}]}));
     onAdded(id);
     setNewCode(''); setNewLabel(''); setError('');
   }
@@ -119,19 +140,31 @@ export function LanguageSettings({ change, onAdded }) {
           options={[{value:'ltr', label:'LTR'},{value:'rtl', label:'RTL'}]} change={dir => editLocale(language.id, {dir})} />
       </div>
     </div>)}
+    <h3>{copy.languagePresets}</h3>
+    <p className="editor-hint">{copy.languagePresetHint}</p>
+    <div className="editor-header-tools">
+      {languagePresets.map(preset => {
+        const exists = options.some(item => item.value === preset.id);
+        return <button key={preset.id} type="button" className="button button-secondary"
+          lang={preset.id} dir={preset.dir} aria-pressed={locale === preset.id}
+          disabled={!exists && options.length >= 12} onClick={() => exists ? onAdded(preset.id) : add(preset)}>{preset.label}</button>;
+      })}
+    </div>
     <div className="editor-row">
       <Field label={copy.localeCode}><input dir="ltr" placeholder="fr" value={newCode} onChange={event => setNewCode(event.target.value)} /></Field>
       <Field label={copy.localeLabel}><input placeholder="Français" value={newLabel} onChange={event => setNewLabel(event.target.value)} /></Field>
       <SelectField label={copy.localeDirection} value={newDir} dir="ltr"
         options={[{value:'ltr',label:'LTR'},{value:'rtl',label:'RTL'}]} change={setNewDir} />
     </div>
-    <button className="button button-secondary" type="button" onClick={add}>{copy.addLanguage}</button>
+    <button className="button button-secondary" type="button"
+      onClick={() => add({id:newCode.trim().toLowerCase(),label:newLabel.trim(),dir:newDir})}>{copy.addLanguage}</button>
     {error && <p role="alert" className="danger-text">{error}</p>}
     <details>
       <summary>{copy.translations}</summary>
       <div className="editor-stack editor-translations">
         <p>{copy.translationHint}</p>
-        <InterfaceLabels fields={Object.keys(en)} change={change} />
+        <Field label={copy.searchLabels}><input type="search" value={query} onChange={event => setQuery(event.target.value)} /></Field>
+        {fields.length ? <InterfaceLabels fields={fields} change={change} /> : <p>{copy.noMatchingLabels}</p>}
       </div>
     </details>
   </section>;

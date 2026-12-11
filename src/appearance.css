@@ -1,0 +1,43 @@
+/* Presets map editable names to reviewed colors. No user text is used as CSS. */
+[data-palette="aurora"] {
+  --bg: #0a161a;
+  --panel: #11252b;
+  --panel-raised: #16323a;
+  --ink: #edf5f3;
+  --muted: #abc2c4;
+  --line: #30484e;
+  --accent: #6acca9;
+  --accent-soft: #99e4ce;
+  --accent-hover: #9becd4;
+  --accent-border: #426d69;
+  --contact-highlight: #c1fae9;
+  --contact-accent: #6acca9;
+  --contact-hover: #9becd4;
+  --contact-border: #b6ebd9;
+  --contact-ink: #09241e;
+  --dark-accent: #09241e;
+}
+[data-palette="violet"] {
+  --bg: #15121c;
+  --panel: #211b2c;
+  --panel-raised: #2b2339;
+  --ink: #f3eff8;
+  --muted: #c4b8d2;
+  --line: #41354f;
+  --accent: #bca3ef;
+  --accent-soft: #d3bdfd;
+  --accent-hover: #e0ccff;
+  --accent-border: #725e8f;
+  --contact-highlight: #e8d9ff;
+  --contact-accent: #bca3ef;
+  --contact-hover: #e0ccff;
+  --contact-border: #e1cff9;
+  --contact-ink: #241536;
+  --dark-accent: #241536;
+}
+.site-appearance {
+  isolation: isolate;
+  min-block-size: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+}

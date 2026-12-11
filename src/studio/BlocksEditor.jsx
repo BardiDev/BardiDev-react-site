@@ -8,7 +8,7 @@ const sectionLabel = (name, copy) => copy['section' + name[0].toUpperCase() + na
 function newBlock(type) {
   const fields = {
     heading: {text: {}}, text: {text: {}}, image: {image: makeImage(), caption: {}},
-    video: {title: {}, youtube: '', aparat: ''}, link: {link: {label: {}, url: ''}},
+    video: {title: {}, youtube: ''}, link: {link: {label: {}, url: ''}},
     section: {section: 'featured'}
   };
   return {id: newId(), type, width: 'full', align: 'start', ...fields[type]};
@@ -25,8 +25,7 @@ function BlockFields({ block, change }) {
   </>;
   if (block.type === 'video') return <>
     <LocalField label={copy.title} value={block.title} change={title => patch({title})} />
-    <Field label={copy.youtube}><input type="url" dir="ltr" value={block.youtube} onChange={event => patch({youtube: event.target.value})} /></Field>
-    <Field label={copy.aparat}><input type="url" dir="ltr" value={block.aparat} onChange={event => patch({aparat: event.target.value})} /></Field>
+    <Field label={copy.youtube}><input type="url" dir="ltr" value={block.youtube || ''} onChange={event => patch({youtube: event.target.value})} /></Field>
   </>;
   if (block.type === 'link') return <>
     <LocalField label={copy.linkLabel} value={block.link.label} change={label => patch({link: {...block.link, label}})} />

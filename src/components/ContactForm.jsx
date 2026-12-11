@@ -31,14 +31,17 @@ function loadTurnstile() {
   return turnstileReady;
 }
 
-function PrivateContact() {
+function MessageForm({ privateContact, email, visible = true }) {
   const { t, lang } = useLanguage();
   const node = useRef(null);
   const challenge = useRef(null);
+  const [verifying, setVerifying] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [token, setToken] = useState('');
   const [status, setStatus] = useState('');
   const [widgetError, setWidgetError] = useState(false);
   useEffect(() => {
+    if (!privateContact || !verifying || !visible) return;
     let alive = true;
     let widget;
     setToken('');
@@ -50,8 +53,13 @@ function PrivateContact() {
         action: 'contact',
         language: ['fa', 'en'].includes(lang) ? lang : 'auto',
         theme: 'dark',
-        size: 'flexible',
-        callback: value => { if (alive) setToken(value); },
+        size: node.current.clientWidth >= 300 ? 'flexible' : 'compact',
+        'response-field': false,
+        callback: value => {
+          if (!alive) return;
+          setToken(value);
+          setWidgetError(false);
+        },
         'expired-callback': () => { if (alive) setToken(''); },
         'error-callback': () => { if (alive) { setToken(''); setWidgetError(true); } }
       });
@@ -62,19 +70,30 @@ function PrivateContact() {
       if (widget != null) window.turnstile?.remove(widget);
       challenge.current = null;
     };
-  }, [lang]);
+  }, [lang, privateContact, verifying, attempt, visible]);
 
   async function submit(event) {
     event.preventDefault();
-    if (!token || status === 'sending') return;
+    if (status === 'sending') return;
     const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    if (!privateContact || event.nativeEvent.submitter?.value === 'email') {
+      if (!email) return;
+      const reply = fields.email ? t.emailLabel + ': ' + fields.email : '';
+      const body = [fields.message, fields.name, reply].filter(Boolean).join('\r\n\r\n');
+      const subject = encodeURIComponent(fields.subject || '');
+      window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + encodeURIComponent(body);
+      return;
+    }
+    if (!token) return;
+    const { name, email: replyEmail, subject, message, website } = fields;
     setStatus('sending');
     try {
       const response = await withTimeout(20000, signal => fetch(apiOrigin + '/api/contact', {
         method: 'POST',
         credentials: 'omit',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({...Object.fromEntries(new FormData(form)), token}),
+        body: JSON.stringify({name, email:replyEmail, subject, message, website, token}),
         signal
       }));
       if (response.ok) { form.reset(); setStatus('sent'); }
@@ -82,59 +101,49 @@ function PrivateContact() {
     } catch {
       setStatus('contactError');
     } finally {
-      challenge.current?.api.reset(challenge.current.widget);
       setToken('');
+      challenge.current?.api.reset(challenge.current.widget);
     }
   }
 
-  return <form onSubmit={submit} className="contact-form">
+  return <form onSubmit={submit} className="contact-form" onInput={() => { if (status === 'sent') setStatus(''); }}
+    onFocus={privateContact ? () => setVerifying(true) : undefined}>
     <div className="form-row">
-      <label>{t.nameLabel}<input name="name" maxLength={80} autoComplete="name" required /></label>
-      <label>{t.emailLabel}<input name="email" type="email" maxLength={180} autoComplete="email" required /></label>
+      <label>{t.nameLabel}<input name="name" maxLength={80} autoComplete="name" required={privateContact} /></label>
+      <label>{t.emailLabel}<input name="email" type="email" maxLength={180} autoComplete="email" required={privateContact} /></label>
     </div>
     <label>{t.subjectLabel}<input name="subject" maxLength={120} /></label>
-    <label>{t.messageLabel}<textarea name="message" required minLength={8} maxLength={5000} rows={7} /></label>
-    <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-    <div className="contact-verification" ref={node} />
-    {widgetError && <p className="form-status error" role="alert">{t.verificationError}</p>}
-    <p className="form-privacy">{!token && !widgetError ? t.challenge + ' ' : ''}{t.formPrivacy}</p>
-    <button type="submit" className="button button-accent submit-button" disabled={!token || status === 'sending'}>
-      {t[status === 'sending' ? 'sending' : 'send']} <span aria-hidden="true">↗</span>
-    </button>
+    <label>{t.messageLabel}<textarea name="message" required minLength={privateContact ? 8 : undefined} maxLength={5000} rows={7} /></label>
+    {privateContact ? <>
+      <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      {verifying && <div className="contact-verification" ref={node} />}
+      {widgetError && <div className="contact-verification-error">
+        <p className="form-status error" role="alert">{t.verificationError}</p>
+        <button className="inline-link" type="button" onClick={() => setAttempt(count => count + 1)}>{t.contactRetry}</button>
+      </div>}
+      <p className="form-privacy">{verifying && !token && !widgetError ? t.challenge + ' ' : ''}{t.formPrivacy}</p>
+    </> : <p className="form-privacy">{t.contactEmailHint}</p>}
+    <div className="contact-submit-row">
+      <button type="submit" className="button button-accent" disabled={privateContact && (!token || status === 'sending')}>
+        {privateContact ? t[status === 'sending' ? 'sending' : 'send'] : t.emailFallback} <span aria-hidden="true">↗</span>
+      </button>
+      {privateContact && email && <button type="submit" value="email" className="button button-secondary"
+        disabled={status === 'sending'} title={t.contactEmailHint}>{t.emailFallback} <span aria-hidden="true">↗</span></button>}
+    </div>
     {status && status !== 'sending' && <p className={'form-status ' + (status === 'sent' ? 'success' : 'error')} role="status">{t[status]}</p>}
   </form>;
 }
 
 export const hasPrivateContact = Boolean(apiOrigin && turnstileSiteKey);
 
-function EmailContact() {
-  const { site, t } = useLanguage();
-  const email = site.contact.publicEmail;
-  if (!email) return null;
-  return <section className="contact-channel-card contact-mail-card">
-    <div>
-      <h2>{t.contactEmailTitle}</h2>
-      <p>{t.contactEmailHint}</p>
-      <bdi dir="ltr">{email}</bdi>
-    </div>
-    <span className="communication-envelope" aria-hidden="true" />
-    <a className="button button-accent" href={'mailto:' + email}>
-      {t.emailFallback} <span aria-hidden="true">↗</span>
-    </a>
-  </section>;
-}
-
-export default function ContactForm() {
+export default function ContactForm({ visible = true }) {
   const { site, t, preview, enhanced } = useLanguage();
-  const [showForm, setShowForm] = useState(false);
   const privateContact = enhanced && hasPrivateContact && !preview;
-  if (!privateContact && !site.contact.publicEmail) return null;
-  return <div className="contact-actions">
-    <EmailContact />
-    {privateContact && <div className="contact-channel-card contact-private">
-      <button type="button" className="button button-secondary" aria-expanded={showForm}
-        onClick={() => setShowForm(value => !value)}>{t.contactFormToggle}</button>
-      {showForm && <PrivateContact />}
-    </div>}
+  const email = site.contact.publicEmail;
+  if (!privateContact && !email) return null;
+  if (enhanced) return <MessageForm email={email} privateContact={privateContact} visible={visible} />;
+  return <div className="contact-static-email">
+    <p>{t.contactEmailHint}</p>
+    <a className="button button-accent" href={'mailto:' + email}>{t.emailFallback} <span aria-hidden="true">↗</span></a>
   </div>;
 }
