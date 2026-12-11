@@ -1,0 +1,9 @@
+.connection-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: .5rem .65rem; }
+.action-icon { inline-size: 1.12rem; block-size: 1.12rem; flex: none; }
+.connection-actions .connection-action { min-block-size: 46px; gap: .55rem; border-radius: .5rem; padding: .68rem 1.05rem; }
+.connection-action.connection-support { color: #f4c6a7; border: 1px solid #805d47; background: #211e1c; }
+.connection-action.connection-support:is(:hover, :focus-visible) { color: #fff1e8; background: #322820; border-color: #d99b71; }
+@media (max-width: 420px) {
+  .connection-actions { gap: .45rem; }
+  .connection-actions .connection-action { padding-inline: .72rem; font-size: .85rem; }
+}

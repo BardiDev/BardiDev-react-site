@@ -1,3 +1,4 @@
+import { siteAppearance } from '../../shared/appearance.js';
 import { collectionKeys, publishLimit, toPublishedSite, uploadedPaths } from '../../shared/site-model.js';
 
 export const createKeys = {categories:'addCategory', projects:'addProject', articles:'addArticle', resources:'addResource'};
@@ -35,14 +36,15 @@ export function currentModel(snapshot) {
 
 const same = (first, second) => JSON.stringify(first) === JSON.stringify(second);
 
-function mergeLocalItems(baseline, edited, current, identifier) {
+function mergeLocalItems(baseline, edited, current, identifier, mergeEdited) {
   const previous = new Map(baseline.map(item => [item[identifier], item]));
   const latest = new Map(current.map(item => [item[identifier], item]));
   const editedIds = new Set(edited.map(item => item[identifier]));
   return [
     ...edited.map(item => {
       const id = item[identifier];
-      return same(item, previous.get(id)) ? latest.get(id) || item : item;
+      if (same(item, previous.get(id))) return latest.get(id) || item;
+      return mergeEdited && previous.has(id) && latest.has(id) ? mergeEdited(previous.get(id), item, latest.get(id)) : item;
     }),
     ...current.filter(item => !previous.has(item[identifier]) && !editedIds.has(item[identifier]))
   ];
@@ -60,6 +62,25 @@ function refreshLocalDraft(snapshot, draft) {
     const identifier = key === 'toolCatalog' ? 'id' : 'slug';
     site[key] = mergeLocalItems(previous[key] || [], edited[key] || [], next[key] || [], identifier);
   }
+  if (edited.appearance) {
+    const baseline = siteAppearance(previous.appearance);
+    const draftAppearance = siteAppearance(edited.appearance);
+    const currentAppearance = siteAppearance(next.appearance);
+    const localChanges = Object.fromEntries(Object.entries(draftAppearance).filter(([field, value]) => value !== baseline[field]));
+    if (Object.keys(localChanges).length) site.appearance = {...currentAppearance, ...localChanges};
+    else if (next.appearance) site.appearance = next.appearance;
+    else delete site.appearance;
+  }
+  if (next.story && previous.story && edited.story) {
+    // A changed chapter or title must not mask newly supplied game media.
+    const mergeFields = (old, local, incoming) => ({...incoming, ...Object.fromEntries(
+      Object.entries(local).filter(([field, value]) => !same(value, old[field]))
+    )});
+    site.story = mergeFields(previous.story, edited.story, next.story);
+    for (const group of ['games', 'chapters']) {
+      site.story[group] = mergeLocalItems(previous.story[group] || [], edited.story[group] || [], next.story[group] || [], 'id', mergeFields);
+    }
+  }
   return {...draft, site, baseline:next, revision:snapshot.revision};
 }
 
@@ -72,6 +93,9 @@ export function restoreModel(snapshot, draft) {
   }
   const revision = same(draft.baseline, snapshot.site) ? snapshot.revision : draft.revision;
   const site = {...draft.site, pages:{...snapshot.site.pages, ...draft.site.pages},
+    appearance:draft.site.appearance ?? snapshot.site.appearance,
+    story:draft.site.story ?? snapshot.site.story,
+    portfolio:draft.site.portfolio ?? snapshot.site.portfolio,
     toolCatalog:draft.site.toolCatalog ?? snapshot.site.toolCatalog ?? []};
   return {...draft, site, revision};
 }

@@ -1,48 +1,40 @@
 import { useState } from 'react';
 import { videoEmbed, videoPage } from '../../shared/urls.js';
 import { useLanguage } from '../i18n.jsx';
+import { AssetImage } from './Media.jsx';
 
-const providerTitle = {youtube:'YouTube', aparat:'Aparat'};
-
-export default function VideoEmbed({ block }) {
-  const { t, text, preview, regional, enhanced } = useLanguage();
+export default function VideoEmbed({ block, poster }) {
+  const { t, text, preview, enhanced } = useLanguage();
   const [playing, setPlaying] = useState('');
   const title = text(block.title);
-  const embeds = {youtube:videoEmbed(block.youtube, 'youtube'), aparat:videoEmbed(block.aparat, 'aparat')};
-  const providers = (regional === 'aparat' ? ['aparat','youtube'] : ['youtube','aparat'])
-    .filter(provider => embeds[provider]);
-  if (!providers.length) return <div className="video-loading">{t.noVideo}</div>;
-  const selected = providers.includes(playing) ? playing : providers[0];
-  const other = providers.find(provider => provider !== selected);
-  const playLabel = provider => t[provider === 'aparat' ? 'playAparat' : 'playYouTube'];
-  const source = provider => videoPage(block[provider], provider);
+  const embed = videoEmbed(block.youtube);
+  const source = videoPage(block.youtube);
+  if (!embed) return preview ? <div className="video-loading">{t.noVideo}</div> : null;
+  const active = !preview && playing === embed;
 
-  function play(event, provider) {
+  function play(event) {
     if (!enhanced || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    setPlaying(provider);
+    setPlaying(embed);
   }
 
   return <figure className="content-video">
-    {playing && !preview ? <div className="video-frame">
-      <iframe key={selected} src={embeds[selected] + (selected === 'youtube' ? '&autoplay=1' : '?autoplay=true')}
-        title={title || providerTitle[selected]} loading="lazy"
-        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+    {active ? <div className="video-frame">
+      <iframe src={embed + '&autoplay=1'} title={title || 'YouTube'}
+        allow="autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
         referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
     </div> : <div className="video-loading video-poster">
+      {poster?.src && <AssetImage className="video-poster-art" source={poster.src} alt="" eager />}
       {title && <strong>{title}</strong>}
-      {preview ? <button className="button button-accent" disabled>{playLabel(selected)}</button>
-        : <a className="button button-accent" href={source(selected)} target="_blank" rel="noopener noreferrer"
-            onClick={event => play(event, selected)}>
-            <span className="video-play-symbol" aria-hidden="true" />{playLabel(selected)}
+      {preview ? <button className="button button-accent" disabled>{t.playYouTube}</button>
+        : <a className="button button-accent" href={source} target="_blank" rel="noopener noreferrer" onClick={play}>
+            <span className="video-play-symbol" aria-hidden="true" />{t.playYouTube}
           </a>}
     </div>}
     {!preview && <figcaption>
-      {playing && title && <span>{title}</span>}
-      {other && <a className="video-switch" href={source(other)} target="_blank" rel="noopener noreferrer"
-        onClick={event => play(event, other)}>{playLabel(other)}</a>}
-      <a className="video-switch" href={source(selected)} target="_blank" rel="noopener noreferrer">
-        {t.openVideoSource.replace('{provider}', providerTitle[selected])} <span aria-hidden="true">↗</span>
+      {active && title && <span>{title}</span>}
+      <a className="video-switch" href={source} target="_blank" rel="noopener noreferrer">
+        {t.openVideoSource.replace('{provider}', 'YouTube')} <span aria-hidden="true">↗</span>
       </a>
     </figcaption>}
   </figure>;

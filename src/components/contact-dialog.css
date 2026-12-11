@@ -1,0 +1,80 @@
+.contact-dialog-open { overflow: hidden; }
+.contact-dialog {
+  position: fixed;
+  inset: 0;
+  inline-size: min(35rem, calc(100% - 1.75rem));
+  max-inline-size: none;
+  max-block-size: calc(100vh - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #805c45;
+  border-radius: 16px;
+  color: var(--ink);
+  background: #121d23;
+  box-shadow: 0 25px 100px #0008;
+}
+.contact-dialog[open] { animation: contact-sheet-in .18s ease-out; }
+.contact-dialog::backdrop { background: #04090dd6; }
+.contact-dialog-sheet {
+  padding: clamp(17px, 4vw, 32px);
+  background: radial-gradient(ellipse at 94% 0, #49322680, transparent 16rem);
+}
+.contact-dialog-topline, .contact-dialog-topline .eyebrow, .contact-dialog-intro,
+.contact-dialog-links, .contact-dialog-social { display: flex; align-items: center; gap: 10px; }
+.contact-dialog-topline { justify-content: space-between; }
+.contact-dialog-topline .eyebrow > span {
+  inline-size: .48rem;
+  block-size: .48rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px #d8895419;
+}
+.contact-dialog-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  color: var(--ink);
+  border-radius: 50%;
+  border: 1px solid #6c5b50;
+  background: #192227;
+}
+.contact-dialog-close:hover { color: var(--accent-soft); border-color: currentColor; }
+.contact-dialog-close svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.contact-dialog-intro { margin-block: 9px 19px; }
+.contact-dialog-intro :is(h1,h2) { font-size: clamp(1.65rem, 4vw, 2.35rem); line-height: 1.16; text-wrap: balance; }
+.contact-dialog-intro em { font-style: normal; color: var(--accent-soft); }
+.contact-dialog-intro p { margin-block-start: 9px; max-inline-size: 53ch; color: var(--muted); line-height: 1.55; font-size: .93rem; }
+.contact-dialog-intro img { flex: none; object-fit: contain; }
+:is(.contact-dialog, .contact-sheet-preview) .contact-form { gap: 11px; }
+:is(.contact-dialog, .contact-sheet-preview) .contact-form :is(input, textarea) { background: #0c151b; font-size: 1rem; }
+:is(.contact-dialog, .contact-sheet-preview) .contact-form label { font-size: .87rem; gap: 4px; }
+:is(.contact-dialog, .contact-sheet-preview) .contact-form textarea { height: 6.5rem; min-height: 4.5rem; }
+.contact-dialog-links { flex-wrap: wrap; border-block-start: 1px solid var(--line); margin-block-start: 16px; padding-block-start: 11px; }
+.contact-dialog-links > span { color: var(--muted); font-size: .8rem; margin-inline-end: 3px; }
+.contact-dialog-social { flex-wrap: wrap; gap: 3px 12px; }
+.contact-dialog-social .external-link { font-size: .83rem; min-block-size: 36px; }
+.contact-dialog-social .software-mark { inline-size: 18px; block-size: 18px; }
+@keyframes contact-sheet-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 580px) {
+  :is(.contact-dialog, .contact-sheet-preview) .form-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  :is(.contact-dialog, .contact-sheet-preview) .contact-submit-row .button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog[open] { animation: none; }
+}
+
+.contact-sheet-preview { max-inline-size: 35rem; margin-inline: auto; overflow: hidden; color: var(--ink);
+  background: #121d23; border: 1px solid #805c45; border-radius: 16px; }
+.editor-preview-canvas .contact-sheet-preview { inline-size: 100%; }
+.contact-dialog-intro[data-align="center"] { text-align: center; justify-content: center; }
+.contact-dialog-intro[data-align="end"] { text-align: end; justify-content: flex-end; }
+.contact-dialog-sheet .content-blocks { gap: .75rem; margin-block: 1rem; }
+.contact-dialog:not([open]) { display: none; }
+.contact-dialog-layer { display: contents; }
+.contact-dialog-layer[data-open="true"][data-legacy="true"] { display: block; position: fixed; inset: 0; z-index: 99; background: #04090dd6; }
+.contact-dialog[data-legacy][open] { display: block; inset-block-start: 50%; inset-block-end: auto; transform: translateY(-50%); animation: none; }

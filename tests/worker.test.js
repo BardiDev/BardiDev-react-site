@@ -91,9 +91,8 @@ function setup(options = {}) {
     }
     throw new Error('Unexpected fixture request: ' + url);
   });
-  const send = (path, init, country) => {
+  const send = (path, init) => {
     const request = new Request(env.WORKER_ORIGIN + path, init);
-    if (country) Object.defineProperty(request, 'cf', {value:{country}});
     return worker.fetch(request,env);
   };
   return {send,calls,database};
@@ -233,19 +232,15 @@ test('publishing validates and commits portfolio images, catalog logos and the r
   assert.ok(signOut.headers.get('Set-Cookie').includes('Max-Age=0'));
 });
 
-test('regional video selection and messages use the public site origin, with email delivered to the private recipient', async () => {
+test('messages use the public site origin, with email delivered to the private recipient', async () => {
   const mail = [];
   const env = {
     CONTACT_FROM:'contact@sender.example', CONTACT_TO:'private@example.invalid', TURNSTILE_SECRET:'fixture',
     EMAIL:{send:async message => { mail.push(message); }}
   };
   const {send} = setup({env});
-  for (const [country, provider] of [['IR','aparat'],['US','youtube'],[null,'youtube']]) {
-    const response = await send('/api/video-source',{headers:{Origin:siteOrigin}},country);
-    assert.equal((await response.json()).source,provider);
-    assert.equal(response.headers.get('Access-Control-Allow-Origin'),siteOrigin);
-    assert.equal(response.headers.get('Cache-Control'),'no-store');
-  }
+  const retired = await send('/api/video-source',{headers:{Origin:siteOrigin}});
+  assert.equal(retired.status,404);
   const preflight = await send('/api/contact',{method:'OPTIONS',headers:{Origin:siteOrigin}});
   assert.equal(preflight.status,204);
   assert.equal(preflight.headers.get('Access-Control-Allow-Origin'),siteOrigin);

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { formattingLocale } from '../../shared/localization.js';
 import { entryRoute } from '../../shared/routes.js';
 import { useLanguage } from '../i18n.jsx';
-import { Media } from './Media.jsx';
+import { AssetImage, Media } from './Media.jsx';
 import './featured-carousel.css';
 
 const labelForSample = {articles:'demoArticle', resources:'demoDownload', projects:'demo'};
@@ -13,12 +13,12 @@ export function featuredItems(items) {
   return items.filter(item => item.published && item.featured).slice(0, 4);
 }
 
-function FeaturedSlide({ item, type, action }) {
+function FeaturedSlide({ item, type, action, inactive }) {
   const { site, t, text, lang } = useLanguage();
   const category = type === 'projects' && site.categories.find(entry => entry.slug === item.category);
   const topic = text(category?.title) || text(item.topic) || text(item.eyebrow);
   const description = text(item.description);
-  return <article className="featured-panel" data-cover={Boolean(item.cover?.src)}>
+  return <article className="featured-panel" data-cover={Boolean(item.cover?.src)} aria-hidden={inactive || undefined} inert={inactive ? "" : undefined}>
     {item.cover?.src && <div className="featured-art"><Media image={item.cover} /></div>}
     <div className="featured-copy">
       {(topic || item.sample) && <div className="featured-meta">
@@ -30,7 +30,7 @@ function FeaturedSlide({ item, type, action }) {
       {type === 'articles' && item.readingTime > 0 && <p className="featured-detail">
         {item.readingTime.toLocaleString(formattingLocale(lang))} {t.minRead}
       </p>}
-      <Link className="button button-accent featured-action" to={entryRoute(type, item)}>
+      <Link className="button button-accent featured-action" to={entryRoute(type, item)} tabIndex={inactive ? -1 : undefined}>
         {action}<span aria-hidden="true">↗</span>
       </Link>
     </div>
@@ -45,7 +45,7 @@ function scrollToSlide(track, index, behavior) {
 }
 
 export default function FeaturedCarousel({ items, type, title, action, id, moreTo, autoRotate = false, navigation = 'thumbnails' }) {
-  const { lang, dir, t, text, asset, enhanced, preview } = useLanguage();
+  const { lang, dir, t, text, enhanced, preview } = useLanguage();
   const headingId = useId();
   const track = useRef(null);
   const playButton = useRef(null);
@@ -117,6 +117,11 @@ export default function FeaturedCarousel({ items, type, title, action, id, moreT
       const candidate = Math.abs(slide.getBoundingClientRect().left - left);
       if (candidate < distance) { distance = candidate; matched = position; }
     }
+    // Keep focus on the carousel if its focused link just scrolled out of view.
+    const focused = document.activeElement;
+    if (controls && focused !== element && element.contains(focused) && !element.children[matched].contains(focused)) {
+      element.focus({preventScroll: true});
+    }
     setIndex(matched);
   }
 
@@ -143,7 +148,8 @@ export default function FeaturedCarousel({ items, type, title, action, id, moreT
         role={multiple ? 'group' : undefined} aria-label={multiple ? title : undefined}
         onScroll={multiple ? onScroll : undefined} onKeyDown={controls ? keys : undefined}
         onTouchStart={rotation ? () => setPlaying(false) : undefined}>
-        {items.map(item => <FeaturedSlide key={item.slug} item={item} type={type} action={action} />)}
+        {items.map((item, position) => <FeaturedSlide key={item.slug} item={item} type={type} action={action}
+          inactive={controls && position !== current} />)}
       </div>
       {controls && <>
         <button className="featured-arrow featured-prev" type="button" aria-label={t.previousSlide}
@@ -167,8 +173,7 @@ export default function FeaturedCarousel({ items, type, title, action, id, moreT
           aria-label={controls ? slideLabel(item, position) : undefined}
           onClick={controls ? () => select(position) : undefined}>
           <span className="featured-thumbnail-art" aria-hidden="true">
-            {item.cover?.src && <img src={asset(item.cover.src)} alt="" width="56" height="36"
-              loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
+            {item.cover?.src && <AssetImage source={item.cover.src} alt="" width="56" height="36" />}
           </span>
           <bdi>{text(item.title)}</bdi>
         </Thumbnail>

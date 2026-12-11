@@ -1,6 +1,6 @@
 # راه‌اندازی BardiDev روی GitHub Pages
 
-فایل‌های عمومی روی GitHub Pages منتشر می‌شوند. Cloudflare Worker ورود مدیر، انتشار محتوا و انتخاب پخش‌کننده بر اساس IP را انجام می‌دهد. برای فرم تماس خصوصی هم می‌توانی از Cloudflare Email استفاده کنی. فروشگاه در این نسخه دانلود رایگان ارائه می‌کند. [شرایط GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [سقف Workers Free](https://developers.cloudflare.com/workers/platform/limits/) · [سقف D1](https://developers.cloudflare.com/d1/platform/limits/)
+فایل‌های عمومی روی GitHub Pages منتشر می‌شوند. Cloudflare Worker ورود مدیر و انتشار محتوا را انجام می‌دهد. برای فرم تماس خصوصی هم می‌توانی از Cloudflare Email استفاده کنی. فروشگاه در این نسخه دانلود رایگان ارائه می‌کند. [شرایط GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [سقف Workers Free](https://developers.cloudflare.com/workers/platform/limits/) · [سقف D1](https://developers.cloudflare.com/d1/platform/limits/)
 
 ## ۱. میزبانی و اتصال دامنه
 

@@ -12,7 +12,16 @@ export const builtInImages = [
   '/images/demo/environment.jpg',
   '/images/demo/lighting.jpg',
   '/images/demo/props.jpg',
-  '/images/demo/character.jpg'
+  '/images/demo/basalt-pass.svg',
+  '/images/demo/character.jpg',
+  '/images/story/pebble.jpg',
+  '/images/story/cairn.jpg',
+  '/images/story/basalt.jpg',
+  '/images/story/mountain.jpg',
+  '/images/story/little-space-rock.jpg',
+  '/images/story/damavand-dawn.jpg',
+  '/images/story/fukang.jpg',
+  '/images/story/devils-tower.jpg'
 ];
 
 export function httpsUrl(value) {
@@ -51,35 +60,26 @@ export function resumeDocumentPath(value) {
   return localResumeDocument(value) || Boolean(httpsUrl(value));
 }
 
-export function videoId(value, provider) {
+export function videoId(value) {
   const url = httpsUrl(value);
   if (!url || url.port) return '';
-  const segments = url.pathname.split('/').filter(Boolean);
+  const [section, segment] = url.pathname.split('/').filter(Boolean);
   let candidate;
-  if (provider === 'youtube') {
-    if (url.hostname === 'youtu.be') candidate = segments[0];
-    else if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
-      candidate = url.searchParams.get('v') || (['embed', 'shorts', 'live'].includes(segments[0]) && segments[1]);
-    } else if (['www.youtube-nocookie.com', 'youtube-nocookie.com'].includes(url.hostname) && segments[0] === 'embed') {
-      candidate = segments[1];
-    }
-    return /^[\w-]{11}$/.test(candidate || '') ? candidate : '';
+  if (url.hostname === 'youtu.be') candidate = section;
+  else if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+    candidate = url.searchParams.get('v') || (['embed', 'shorts', 'live'].includes(section) && segment);
+  } else if (['www.youtube-nocookie.com', 'youtube-nocookie.com'].includes(url.hostname) && section === 'embed') {
+    candidate = segment;
   }
-  if (!['aparat.com', 'www.aparat.com', 'player.aparat.com'].includes(url.hostname)) return '';
-  candidate = segments[0] === 'v' ? segments[1] : segments.join('/').startsWith('video/video/embed/videohash/') ? segments[4] : '';
-  return /^[a-zA-Z0-9]{3,24}$/.test(candidate || '') ? candidate : '';
+  return /^[\w-]{11}$/.test(candidate || '') ? candidate : '';
 }
 
-export function videoPage(value, provider) {
-  const id = videoId(value, provider);
-  if (!id) return '';
-  return provider === 'aparat' ? 'https://www.aparat.com/v/' + id : 'https://www.youtube.com/watch?v=' + id;
+export function videoPage(value) {
+  const id = videoId(value);
+  return id ? 'https://www.youtube.com/watch?v=' + id : '';
 }
 
-export function videoEmbed(value, provider) {
-  const id = videoId(value, provider);
-  if (!id) return '';
-  return provider === 'aparat'
-    ? 'https://www.aparat.com/video/video/embed/videohash/' + id + '/vt/frame'
-    : 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
+export function videoEmbed(value) {
+  const id = videoId(value);
+  return id ? 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0' : '';
 }

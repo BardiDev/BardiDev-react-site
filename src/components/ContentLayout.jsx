@@ -21,7 +21,7 @@ export function ContentHeader({ entry, profile = false }) {
   const portrait = profile && entry.cover.src === avatarPath;
   return <div className={'content-header' + (profile ? ' profile-header' : '')} data-title-position={entry.titlePosition}>
     <ContentTitle entry={entry} className="page-intro" />
-    <Media image={entry.cover} className={portrait ? 'hero-portrait' : ''} eager />
+    <Media image={entry.cover} className={portrait ? 'hero-portrait' : ''} interactive={profile} eager />
   </div>;
 }
 

@@ -49,7 +49,7 @@ Set a public email address in **Site pages → Contact → Public email for the 
 
 Edit software, skills, programming languages, and social links in **Site settings → Tools and logos**. Open an item and choose **Upload logo** or **Replace logo** to change its image. In project, category, article, or download editors, choose tools from this shared catalog and fill in labels for enabled languages. For articles and downloads, **Filter topic** defines a selectable search category.
 
-The **Tools** section includes three free ZIP templates and one external example link. To list a game, set its type to **Game** and add its store page URL.
+The **Tools** section includes three free ZIP templates and one external example link. To list a game, set its type to **Game**. Use its editor to add release information, platform requirements, and dated updates. The portfolio game card can point to that listing or to a project.
 
 See the [content editing guide (Persian)](CONTENT-GUIDE-FA.md) for uploads, previews, and block ordering.
 
@@ -65,6 +65,6 @@ The output is written to `dist/` and includes directly accessible pages, a 404 p
 
 Public-page navigation, text, images, and links are included in the generated HTML. Sliders, filters, and video previews become interactive after JavaScript loads. Upload images through the editor to avoid external image-host dependencies; the bundled fonts and graphics are served with the site.
 
-The Worker is used for optional features such as region detection and the private contact form. Region detection runs after the page is displayed, alongside other resource requests. If the Worker cannot be reached, the browser's Tehran time zone is used to prefer Aparat. Videos load only after a visitor chooses a provider. The contact form loads Turnstile only when opened.
+The Worker handles the editor and private contact form. The site uses the configured default language and saves each visitor’s language choice on their device. YouTube’s player loads only after a visitor clicks Play. The contact form loads Turnstile only when opened.
 
 The public GitHub Pages domain should use **DNS only** rather than Cloudflare's proxy. A proxy may inject challenge or analytics scripts that the site's CSP intentionally blocks. Do not weaken the policy with `unsafe-inline` or `unsafe-eval`; see the [deployment guide](deploy/DEPLOY-FA.md) for verification. The editor's Worker remains on Cloudflare and uses a per-response CSP nonce for Cloudflare's injected JavaScript. Bot Fight Mode is disabled for this zone because its JavaScript detection cannot be bypassed per path; the Worker still enforces authentication, rate limits, and the managed WAF.

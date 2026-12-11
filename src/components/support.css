@@ -66,6 +66,12 @@
   background: transparent;
   filter: drop-shadow(0 10px 13px #080e12);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .support-portrait [data-tilt] img {
+    transform: translate(var(--portrait-x, 0), var(--portrait-y, 0));
+    transition: transform .24s cubic-bezier(.22, .74, .28, 1);
+  }
+}
 .support-page > .content-blocks { margin-block: clamp(19px, 3.2vw, 34px); }
 .support-methods { margin-block-start: clamp(22px, 4vw, 40px); }
 .support-methods > h2 {

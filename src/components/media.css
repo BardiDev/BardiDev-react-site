@@ -1,0 +1,4 @@
+.asset-picture { display: contents; }
+
+/* The offscreen shelf still reserves space and retains its normal HTML images. */
+.story-marquee[data-visible="false"] .story-game-track { animation-play-state: paused; }

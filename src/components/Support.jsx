@@ -18,7 +18,7 @@ export function SupportHeader({ entry }) {
         {t.supportOptions} <span aria-hidden="true">↓</span>
       </a>
     </div>
-    <div className="support-portrait" aria-hidden="true"><Media image={portrait} eager /></div>
+    <div className="support-portrait" aria-hidden="true"><Media image={portrait} eager interactive /></div>
   </div>;
 }
 

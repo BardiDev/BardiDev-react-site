@@ -1,4 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
+import { isGameEntry } from '../../shared/game-details.js';
+import GameDetails from '../components/GameDetails.jsx';
 import { entryRoute, pageRoutes } from '../../shared/routes.js';
 import { formattingLocale } from '../../shared/localization.js';
 import { useLanguage } from '../i18n.jsx';
@@ -11,6 +13,7 @@ import Meta from '../components/Meta.jsx';
 import PortfolioDetails from '../components/PortfolioDetails.jsx';
 import { StoreCatalog, StoreNav } from '../components/StoreCatalog.jsx';
 import StoreLinks from '../components/StoreLinks.jsx';
+import { ContactCallout } from '../components/ContactCallout.jsx';
 
 export function Work({ embedded = false }) {
   const Layout = embedded ? 'div' : 'main';
@@ -19,7 +22,7 @@ export function Work({ embedded = false }) {
   const projects = site.projects.filter(item => item.published);
   const search = useCatalogSearch([...projects, ...categories]);
   const selected = categories.find(item => item.slug === search.category)?.slug || '';
-  const page = site.pages.work;
+  const page = site.pages.projects || site.pages.work;
   const items = projects.filter(item => (!selected || item.category === selected) && search.matches(item));
   const visibleCategories = categories.filter(item => (!selected || item.slug === selected) &&
     (search.matches(item) || items.some(project => project.category === item.slug)));
@@ -28,7 +31,7 @@ export function Work({ embedded = false }) {
     <ContentHeader entry={page} />
     <FeaturedCarousel items={featuredItems(projects)} type="projects" title={t.featured} action={t.viewProject} />
     <ContentBlocks blocks={page.blocks} renderSection={renderSection} />
-    <section className="catalog-results">
+    <section className="catalog-results" id="project-results">
       <div className="catalog-results-heading"><h2>{t.projects}</h2></div>
       <CatalogSearch search={search} title={t.projectSearch} hint={t.searchHint} count={items.length} categoryActive={Boolean(selected)}>
         <div className="filter-bar" role="group" aria-label={t.categories}>
@@ -85,7 +88,7 @@ function formatDate(date, language) {
   }).format(new Date(date + 'T12:00:00Z'));
 }
 
-const parentPages = {categories: 'work', projects: 'work', articles: 'journal', resources: 'store'};
+const parentPages = {categories: 'projects', projects: 'projects', articles: 'journal', resources: 'store'};
 
 function EntryMeta({ entry, type }) {
   const { lang, t } = useLanguage();
@@ -107,7 +110,14 @@ export function EntryPage({ type, kind }) {
   if (!entry) return <NotFound />;
   const parent = kind === 'game' ? 'games' : parentPages[type];
   const category = type === 'projects' && site.categories.find(item => item.slug === entry.category);
+  const contactCallout = type === 'projects' && !entry.blocks.some(block => block.type === 'section' && block.section === 'contact');
   const link = category ? entryRoute('categories', category) : pageRoutes[parent];
+  if (isGameEntry(entry, type)) return <main className="wrap-wide interior-page entry-page game-entry-page" id="main-content" tabIndex={-1}>
+    <Meta entry={entry} />
+    <GameDetails entry={entry} group={type} back={{href:link, label:t[parent]}} />
+    {contactCallout && <ContactCallout />}
+  </main>;
+
   const categoryItems = type === 'categories' ? site.projects.filter(item => item.published && item.category === entry.slug) : [];
   return <main className="wrap-wide interior-page entry-page" id="main-content" tabIndex={-1}>
     <Meta entry={entry} />
@@ -124,6 +134,7 @@ export function EntryPage({ type, kind }) {
       <div className="showcase-heading"><h2>{t.projects}</h2></div>
       <CardGrid items={categoryItems} type="projects" empty={t.emptyWork} />
     </section>}
+    {contactCallout && <ContactCallout />}
   </main>;
 }
 

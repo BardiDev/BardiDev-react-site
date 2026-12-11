@@ -16,7 +16,7 @@ function filterUrl(collection, filter, value) {
   return pageRoutes[collection] + '?' + new URLSearchParams({[filter]: value}).toString();
 }
 
-function ToolRow({ items, label, collection, heading = true }) {
+export function ToolRow({ items, label, collection, heading = true }) {
   const { text } = useLanguage();
   if (!items.length) return null;
   return <section className="portfolio-group" aria-label={label}>
@@ -37,7 +37,7 @@ function ToolRow({ items, label, collection, heading = true }) {
   </section>;
 }
 
-export default function PortfolioDetails({ entry, compact = false, collection = 'work' }) {
+export default function PortfolioDetails({ entry, compact = false, collection = 'projects' }) {
   const { site, lang, t, text } = useLanguage();
   const tools = portfolioTools(entry, site.toolCatalog).filter(tool => tool.kind !== 'social');
   const tags = compact ? [] : portfolioTags(entry, lang, site.defaultLanguage);
